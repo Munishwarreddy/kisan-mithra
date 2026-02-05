@@ -15,6 +15,13 @@ export interface IUser extends Document {
   resetPasswordExpires?: Date;
   createdAt: Date;
   updatedAt: Date;
+  // Farmer-specific fields
+  farmName?: string;
+  farmLocation?: string;
+  farmSize?: string;
+  farmingType?: string;
+  certifications?: string[];
+  bio?: string;
   comparePassword(candidatePassword: string): Promise<boolean>;
   getProfile(): any;
 }
@@ -74,6 +81,36 @@ const UserSchema: Schema<IUser> = new mongoose.Schema({
   resetPasswordExpires: {
     type: Date,
     select: false
+  },
+  // Farmer-specific fields
+  farmName: {
+    type: String,
+    trim: true,
+    maxlength: [200, 'Farm name cannot exceed 200 characters']
+  },
+  farmLocation: {
+    type: String,
+    trim: true,
+    maxlength: [300, 'Farm location cannot exceed 300 characters']
+  },
+  farmSize: {
+    type: String,
+    trim: true,
+    maxlength: [100, 'Farm size cannot exceed 100 characters']
+  },
+  farmingType: {
+    type: String,
+    trim: true,
+    maxlength: [100, 'Farming type cannot exceed 100 characters']
+  },
+  certifications: [{
+    type: String,
+    trim: true
+  }],
+  bio: {
+    type: String,
+    trim: true,
+    maxlength: [1000, 'Bio cannot exceed 1000 characters']
   }
 }, {
   timestamps: true,

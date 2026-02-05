@@ -1,7 +1,7 @@
 import { Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
-import User, { IUser } from '../models/UserModel.js';
-import { AuthRequest } from '../utils/authMiddleware.js';
+import User, { IUser } from '../models/UserModel';
+import { AuthRequest } from '../utils/authMiddleware';
 
 // Generate JWT Token
 const generateToken = (userId: string): string => {
@@ -128,10 +128,33 @@ export const getMe = async (req: AuthRequest, res: Response, next: NextFunction)
       return;
     }
 
+    const user = await User.findById(req.user.userId).select('-password');
+    if (!user) {
+      res.status(404).json({
+        success: false,
+        message: 'User not found'
+      });
+      return;
+    }
+
     res.status(200).json({
       success: true,
       data: {
-        user: req.user.getProfile()
+        user: {
+          id: user._id,
+          name: user.name,
+          email: user.email,
+          role: user.role,
+          phone: user.phone,
+          address: user.address,
+          farmName: user.farmName,
+          farmLocation: user.farmLocation,
+          farmSize: user.farmSize,
+          farmingType: user.farmingType,
+          certifications: user.certifications,
+          bio: user.bio,
+          createdAt: user.createdAt
+        }
       }
     });
   } catch (error: any) {

@@ -1,5 +1,6 @@
-import { Router } from 'express';
-import { verifyToken, authorizeRoles } from '../utils/authMiddleware.js';
+import { Router, Request, Response, NextFunction } from 'express';
+import { getProfile, updateProfile } from '../controllers/userController';
+import { verifyToken, authorizeRoles } from '../utils/authMiddleware';
 
 const router = Router();
 
@@ -11,32 +12,21 @@ router.use(verifyToken);
  * @desc    Get user profile
  * @access  Private
  */
-router.get('/profile', (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: 'User profile endpoint - to be implemented',
-    data: { user: (req as any).user?.getProfile() }
-  });
-});
+router.get('/profile', getProfile);
 
 /**
  * @route   PUT /api/users/profile
  * @desc    Update user profile
  * @access  Private
  */
-router.put('/profile', (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: 'Update profile endpoint - to be implemented'
-  });
-});
+router.put('/profile', updateProfile);
 
 /**
  * @route   GET /api/users
  * @desc    Get all users (Admin only)
  * @access  Private/Admin
  */
-router.get('/', authorizeRoles('admin'), (req, res) => {
+router.get('/', authorizeRoles('admin'), (req: Request, res: Response) => {
   res.status(200).json({
     success: true,
     message: 'Get all users endpoint - to be implemented (Admin only)'

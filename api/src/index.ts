@@ -8,15 +8,15 @@ import morgan from 'morgan';
 import rateLimit from 'express-rate-limit';
 
 // Import routes
-import authRoutes from './routes/authRoutes.js';
-import userRoutes from './routes/userRoutes.js';
-import productRoutes from './routes/productRoutes.js';
-import orderRoutes from './routes/orderRoutes.js';
-import messageRoutes from './routes/messageRoutes.js';
-import categoryRoutes from './routes/categoryRoutes.js';
+import authRoutes from './routes/authRoutes';
+import userRoutes from './routes/userRoutes';
+import productRoutes from './routes/productRoutes';
+import orderRoutes from './routes/orderRoutes';
+import messageRoutes from './routes/messageRoutes';
+import categoryRoutes from './routes/categoryRoutes';
 
 // Import database connection
-import connectDB from './db/connection.js';
+import connectDB from './db/connection';
 
 // Load environment variables
 dotenv.config();
@@ -27,7 +27,14 @@ const PORT: number = parseInt(process.env.PORT || '5000', 10);
 
 // Security middleware
 app.use(helmet({
-  crossOriginResourcePolicy: { policy: "cross-origin" }
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      styleSrc: ["'self'", "'unsafe-inline'"],
+      scriptSrc: ["'self'"],
+      imgSrc: ["'self'", "data:", "https:"]
+    }
+  }
 }));
 
 // Rate limiting

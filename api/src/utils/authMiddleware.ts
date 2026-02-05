@@ -1,9 +1,14 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
-import User, { IUser } from '../models/UserModel.js';
+import User, { IUser } from '../models/UserModel';
 
 export interface AuthRequest extends Request {
-  user?: IUser;
+  user?: {
+    userId: string;
+    email: string;
+    role: string;
+    name: string;
+  };
 }
 
 export const verifyToken = async (req: AuthRequest, res: Response, next: NextFunction): Promise<void> => {
@@ -29,12 +34,17 @@ export const verifyToken = async (req: AuthRequest, res: Response, next: NextFun
     if (!user) {
       res.status(401).json({
         success: false,
-        message: 'Invalid token. User not found.'
+        message: 'Token is not valid.'
       });
       return;
     }
 
-    req.user = user;
+    req.user = {
+      userId: decoded.userId,
+      email: user.email,
+      role: user.role,
+      name: user.name
+    };
     next();
   } catch (error: any) {
     if (error.name === 'JsonWebTokenError') {
