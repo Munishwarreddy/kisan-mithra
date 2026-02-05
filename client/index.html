@@ -2,64 +2,185 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/logo.png" />
+    <link rel="icon" type="image/png" href="/logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
       rel="stylesheet"
     />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KisanMithra - Connecting Farmers & Consumers</title>
+    <title>KisanMithra - Empowering Farmers, Connecting Communities</title>
     <meta
       name="description"
-      content="KisanMithra bridges the gap between local farmers and consumers. Get fresh, organic produce directly from trusted farmers in your area."
+      content="KisanMithra is a revolutionary digital platform connecting farmers directly with consumers. Fresh produce, fair prices, sustainable agriculture, and empowered farming communities."
     />
-    <meta name="keywords" content="farmers, organic, fresh produce, local agriculture, farm to table, KisanMithra" />
+    <meta name="keywords" content="farmers, agriculture, fresh produce, organic farming, local food, sustainable agriculture, farm to table, direct marketplace" />
     <meta name="author" content="KisanMithra Team" />
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://kisanmithra.vercel.app/" />
-    <meta property="og:title" content="KisanMithra - Connecting Farmers & Consumers" />
-    <meta property="og:description" content="Bridge the gap between local farmers and consumers. Get fresh, organic produce directly from trusted farmers." />
-    <meta property="og:image" content="/logo.png" />
+    <meta property="og:title" content="KisanMithra - Empowering Farmers, Connecting Communities" />
+    <meta property="og:description" content="Revolutionary platform connecting farmers directly with consumers for fresh produce and fair prices." />
+    <meta property="og:image" content="/og-image.png" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="https://kisanmithra.vercel.app/" />
-    <meta property="twitter:title" content="KisanMithra - Connecting Farmers & Consumers" />
-    <meta property="twitter:description" content="Bridge the gap between local farmers and consumers. Get fresh, organic produce directly from trusted farmers." />
-    <meta property="twitter:image" content="/logo.png" />
+    <meta property="twitter:title" content="KisanMithra - Empowering Farmers, Connecting Communities" />
+    <meta property="twitter:description" content="Revolutionary platform connecting farmers directly with consumers for fresh produce and fair prices." />
+    <meta property="twitter:image" content="/og-image.png" />
 
-    <!-- Favicon -->
-    <link rel="apple-touch-icon" sizes="180x180" href="/logo.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/logo.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/logo.png" />
-    
-    <!-- Theme Color -->
-    <meta name="theme-color" content="#22c55e" />
+    <!-- Additional SEO and Performance -->
+    <meta name="robots" content="index, follow" />
+    <meta name="language" content="English" />
+    <meta name="revisit-after" content="7 days" />
     
     <!-- Preload critical resources -->
     <link rel="preload" href="/src/main.jsx" as="script" />
+    
+    <!-- Theme and appearance -->
+    <meta name="theme-color" content="#10b981" />
+    <meta name="msapplication-TileColor" content="#10b981" />
+    
+    <!-- Apple touch icon -->
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    
+    <!-- Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+    
+    <style>
+      /* Critical CSS for loading */
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+      }
+      
+      #root {
+        min-height: 100vh;
+      }
+      
+      /* Loading animation */
+      .loading-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease-out;
+      }
+      
+      .loading-content {
+        text-align: center;
+        color: white;
+      }
+      
+      .loading-logo {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 20px;
+        background: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 40px;
+        color: #10b981;
+        animation: pulse 2s infinite;
+      }
+      
+      .loading-text {
+        font-size: 24px;
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+      
+      .loading-subtext {
+        font-size: 16px;
+        opacity: 0.8;
+      }
+      
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.1); opacity: 0.8; }
+      }
+      
+      /* Smooth scroll behavior */
+      html {
+        scroll-behavior: smooth;
+      }
+      
+      /* Hide loading when app is ready */
+      .app-ready .loading-container {
+        opacity: 0;
+        pointer-events: none;
+      }
+    </style>
   </head>
   <body>
+    <!-- Loading Screen -->
+    <div class="loading-container" id="loading-screen">
+      <div class="loading-content">
+        <div class="loading-logo">
+          <i class="fas fa-seedling"></i>
+        </div>
+        <div class="loading-text">KisanMithra</div>
+        <div class="loading-subtext">Empowering Farmers, Connecting Communities</div>
+      </div>
+    </div>
+    
+    <!-- Main App Container -->
     <div id="root"></div>
+    
+    <!-- Main App Script -->
     <script type="module" src="/src/main.jsx"></script>
     
-    <!-- Loading fallback -->
-    <noscript>
-      <div style="font-family: Poppins, sans-serif; text-align: center; padding: 50px; background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); color: white; min-height: 100vh; display: flex; align-items: center; justify-content: center;">
-        <div>
-          <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">KisanMithra</h1>
-          <p style="font-size: 1.2rem; opacity: 0.9;">Please enable JavaScript to use this application.</p>
-          <p style="margin-top: 2rem; opacity: 0.8;">Connecting Local Farmers with Consumers 🌾</p>
-        </div>
-      </div>
-    </noscript>
+    <!-- Loading Management Script -->
+    <script>
+      // Hide loading screen when app is ready
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          document.body.classList.add('app-ready');
+          setTimeout(function() {
+            const loadingScreen = document.getElementById('loading-screen');
+            if (loadingScreen) {
+              loadingScreen.style.display = 'none';
+            }
+          }, 500);
+        }, 1000);
+      });
+      
+      // Performance monitoring
+      window.addEventListener('DOMContentLoaded', function() {
+        const loadTime = performance.now();
+        console.log(`Page load time: ${loadTime}ms`);
+      });
+      
+      // Service Worker Registration (for PWA capabilities)
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('/sw.js')
+            .then(function(registration) {
+              console.log('SW registered: ', registration);
+            })
+            .catch(function(registrationError) {
+              console.log('SW registration failed: ', registrationError);
+            });
+        });
+      }
+    </script>
   </body>
 </html>
