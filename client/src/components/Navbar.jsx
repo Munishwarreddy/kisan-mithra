@@ -138,13 +138,57 @@ const Navbar = () => {
                     )}
 
                     {user?.role === "consumer" && (
-                      <Link
-                        to="/consumer/dashboard"
-                        className="block px-4 py-3 text-gray-700 hover:bg-gradient-to-r hover:from-green-50 hover:to-emerald-50 hover:text-green-600 transition-all duration-300 font-medium"
-                        onClick={() => setIsProfileOpen(false)}
-                      >
-                        📊 My Dashboard
-                      </Link>
+                      <>
+                        <Link
+                          to="/consumer/dashboard"
+                          className="block px-4 py-3 text-gray-700 hover:bg-gradient-to-r hover:from-green-50 hover:to-emerald-50 hover:text-green-600 transition-all duration-300 font-medium"
+                          onClick={() => setIsProfileOpen(false)}
+                        >
+                          📊 My Dashboard
+                        </Link>
+                        <Link
+                          to="/consumer/wishlist"
+                          className="block px-4 py-3 text-gray-700 hover:bg-gradient-to-r hover:from-green-50 hover:to-emerald-50 hover:text-green-600 transition-all duration-300 font-medium"
+                          onClick={() => setIsProfileOpen(false)}
+                        >
+                          ❤️ Wishlist
+                        </Link>
+                        <Link
+                          to="/consumer/recommendations"
+                          className="block px-4 py-3 text-gray-700 hover:bg-gradient-to-r hover:from-green-50 hover:to-emerald-50 hover:text-green-600 transition-all duration-300 font-medium"
+                          onClick={() => setIsProfileOpen(false)}
+                        >
+                          ⭐ For You
+                        </Link>
+                        <Link
+                          to="/consumer/saved-farmers"
+                          className="block px-4 py-3 text-gray-700 hover:bg-gradient-to-r hover:from-green-50 hover:to-emerald-50 hover:text-green-600 transition-all duration-300 font-medium"
+                          onClick={() => setIsProfileOpen(false)}
+                        >
+                          🌾 Saved Farmers
+                        </Link>
+                        <Link
+                          to="/consumer/order-history"
+                          className="block px-4 py-3 text-gray-700 hover:bg-gradient-to-r hover:from-green-50 hover:to-emerald-50 hover:text-green-600 transition-all duration-300 font-medium"
+                          onClick={() => setIsProfileOpen(false)}
+                        >
+                          📦 Order History
+                        </Link>
+                        <Link
+                          to="/consumer/subscriptions"
+                          className="block px-4 py-3 text-gray-700 hover:bg-gradient-to-r hover:from-green-50 hover:to-emerald-50 hover:text-green-600 transition-all duration-300 font-medium"
+                          onClick={() => setIsProfileOpen(false)}
+                        >
+                          🔄 Subscriptions
+                        </Link>
+                        <Link
+                          to="/consumer/notifications"
+                          className="block px-4 py-3 text-gray-700 hover:bg-gradient-to-r hover:from-green-50 hover:to-emerald-50 hover:text-green-600 transition-all duration-300 font-medium"
+                          onClick={() => setIsProfileOpen(false)}
+                        >
+                          🔔 Notifications
+                        </Link>
+                      </>
                     )}
 
                     {user?.role !== "admin" && (
@@ -300,13 +344,57 @@ const Navbar = () => {
                   )}
 
                   {user?.role === "consumer" && (
-                    <Link
-                      to="/consumer/dashboard"
-                      className="text-gray-700 hover:text-green-500 transition-colors"
-                      onClick={toggleMenu}
-                    >
-                      My Dashboard
-                    </Link>
+                    <>
+                      <Link
+                        to="/consumer/dashboard"
+                        className="text-gray-700 hover:text-green-500 transition-colors"
+                        onClick={toggleMenu}
+                      >
+                        📊 My Dashboard
+                      </Link>
+                      <Link
+                        to="/consumer/wishlist"
+                        className="text-gray-700 hover:text-green-500 transition-colors"
+                        onClick={toggleMenu}
+                      >
+                        ❤️ Wishlist
+                      </Link>
+                      <Link
+                        to="/consumer/recommendations"
+                        className="text-gray-700 hover:text-green-500 transition-colors"
+                        onClick={toggleMenu}
+                      >
+                        ⭐ For You
+                      </Link>
+                      <Link
+                        to="/consumer/saved-farmers"
+                        className="text-gray-700 hover:text-green-500 transition-colors"
+                        onClick={toggleMenu}
+                      >
+                        🌾 Saved Farmers
+                      </Link>
+                      <Link
+                        to="/consumer/order-history"
+                        className="text-gray-700 hover:text-green-500 transition-colors"
+                        onClick={toggleMenu}
+                      >
+                        📦 Order History
+                      </Link>
+                      <Link
+                        to="/consumer/subscriptions"
+                        className="text-gray-700 hover:text-green-500 transition-colors"
+                        onClick={toggleMenu}
+                      >
+                        🔄 Subscriptions
+                      </Link>
+                      <Link
+                        to="/consumer/notifications"
+                        className="text-gray-700 hover:text-green-500 transition-colors"
+                        onClick={toggleMenu}
+                      >
+                        🔔 Notifications
+                      </Link>
+                    </>
                   )}
 
                   <Link
