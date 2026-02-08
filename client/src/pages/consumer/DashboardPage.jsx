@@ -7,10 +7,13 @@ import {
   FaBox, 
   FaHeart, 
   FaUser,
-  FaChartLine,
   FaClock,
   FaCheckCircle,
-  FaTruck
+  FaTruck,
+  FaStar,
+  FaBell,
+  FaHistory,
+  FaLeaf
 } from "react-icons/fa";
 import Loader from "../../components/Loader";
 
@@ -94,32 +97,83 @@ const ConsumerDashboardPage = () => {
         </div>
 
         {/* Quick Actions */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           <Link
             to="/products"
             className="bg-gradient-to-br from-green-500 to-emerald-600 text-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 group"
           >
             <FaShoppingCart className="text-4xl mb-4 group-hover:scale-110 transition-transform" />
             <h3 className="text-xl font-bold mb-2">Browse Products</h3>
-            <p className="text-green-100">Discover fresh produce from local farmers</p>
+            <p className="text-green-100">Fresh produce from local farmers</p>
           </Link>
 
           <Link
-            to="/orders"
-            className="bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 group"
+            to="/consumer/wishlist"
+            className="bg-gradient-to-br from-pink-500 to-rose-600 text-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 group"
           >
-            <FaTruck className="text-4xl mb-4 group-hover:scale-110 transition-transform" />
-            <h3 className="text-xl font-bold mb-2">Track Orders</h3>
-            <p className="text-blue-100">Monitor your order status and delivery</p>
+            <FaHeart className="text-4xl mb-4 group-hover:scale-110 transition-transform" />
+            <h3 className="text-xl font-bold mb-2">My Wishlist</h3>
+            <p className="text-pink-100">Saved products & favorites</p>
+          </Link>
+
+          <Link
+            to="/consumer/recommendations"
+            className="bg-gradient-to-br from-orange-500 to-amber-600 text-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 group"
+          >
+            <FaStar className="text-4xl mb-4 group-hover:scale-110 transition-transform" />
+            <h3 className="text-xl font-bold mb-2">For You</h3>
+            <p className="text-orange-100">Personalized recommendations</p>
+          </Link>
+
+          <Link
+            to="/consumer/saved-farmers"
+            className="bg-gradient-to-br from-teal-500 to-cyan-600 text-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 group"
+          >
+            <FaLeaf className="text-4xl mb-4 group-hover:scale-110 transition-transform" />
+            <h3 className="text-xl font-bold mb-2">Saved Farmers</h3>
+            <p className="text-teal-100">Your favorite farmers</p>
+          </Link>
+        </div>
+
+        {/* Additional Features */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <Link
+            to="/consumer/order-history"
+            className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 group flex items-center gap-4"
+          >
+            <div className="bg-blue-100 p-4 rounded-xl">
+              <FaHistory className="text-3xl text-blue-600 group-hover:scale-110 transition-transform" />
+            </div>
+            <div>
+              <h3 className="text-lg font-bold text-gray-800 mb-1">Order History</h3>
+              <p className="text-sm text-gray-600">View all past orders</p>
+            </div>
+          </Link>
+
+          <Link
+            to="/consumer/notifications"
+            className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 group flex items-center gap-4"
+          >
+            <div className="bg-purple-100 p-4 rounded-xl">
+              <FaBell className="text-3xl text-purple-600 group-hover:scale-110 transition-transform" />
+            </div>
+            <div>
+              <h3 className="text-lg font-bold text-gray-800 mb-1">Notifications</h3>
+              <p className="text-sm text-gray-600">Manage preferences</p>
+            </div>
           </Link>
 
           <Link
             to="/profile"
-            className="bg-gradient-to-br from-purple-500 to-purple-600 text-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 group"
+            className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 group flex items-center gap-4"
           >
-            <FaUser className="text-4xl mb-4 group-hover:scale-110 transition-transform" />
-            <h3 className="text-xl font-bold mb-2">My Profile</h3>
-            <p className="text-purple-100">Update your account information</p>
+            <div className="bg-indigo-100 p-4 rounded-xl">
+              <FaUser className="text-3xl text-indigo-600 group-hover:scale-110 transition-transform" />
+            </div>
+            <div>
+              <h3 className="text-lg font-bold text-gray-800 mb-1">My Profile</h3>
+              <p className="text-sm text-gray-600">Account settings</p>
+            </div>
           </Link>
         </div>
 
@@ -128,11 +182,10 @@ const ConsumerDashboardPage = () => {
           <div className="flex justify-between items-center mb-6">
             <h2 className="text-2xl font-bold text-gray-800">Recent Orders</h2>
             <Link
-              to="/orders"
+              to="/consumer/order-history"
               className="text-green-600 hover:text-green-700 font-semibold flex items-center gap-2"
             >
-              View All
-              <FaArrowRight />
+              View All →
             </Link>
           </div>
 

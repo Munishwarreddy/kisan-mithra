@@ -34,6 +34,12 @@ import CreateContractPage from "./pages/CreateContractPage";
 
 // Consumer Pages
 import ConsumerDashboardPage from "./pages/consumer/DashboardPage";
+import WishlistPage from "./pages/consumer/WishlistPage";
+import RecommendationsPage from "./pages/consumer/RecommendationsPage";
+import SavedFarmersPage from "./pages/consumer/SavedFarmersPage";
+import OrderHistoryPage from "./pages/consumer/OrderHistoryPage";
+import NotificationsPage from "./pages/consumer/NotificationsPage";
+import SubscriptionPage from "./pages/consumer/SubscriptionPage";
 
 // Farmer Pages
 import FarmerDashboardPage from "./pages/farmer/DashboardPage";
@@ -84,6 +90,12 @@ function App() {
           {/* Consumer Routes */}
           <Route element={<ConsumerRoute />}>
             <Route path="consumer/dashboard" element={<ConsumerDashboardPage />} />
+            <Route path="consumer/wishlist" element={<WishlistPage />} />
+            <Route path="consumer/recommendations" element={<RecommendationsPage />} />
+            <Route path="consumer/saved-farmers" element={<SavedFarmersPage />} />
+            <Route path="consumer/order-history" element={<OrderHistoryPage />} />
+            <Route path="consumer/notifications" element={<NotificationsPage />} />
+            <Route path="consumer/subscriptions" element={<SubscriptionPage />} />
             <Route path="checkout" element={<CheckoutPage />} />
           </Route>
 
