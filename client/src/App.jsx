@@ -32,6 +32,9 @@ import CheckoutPage from "./pages/CheckoutPage";
 import ContractsPage from "./pages/ContractsPage";
 import CreateContractPage from "./pages/CreateContractPage";
 
+// Consumer Pages
+import ConsumerDashboardPage from "./pages/consumer/DashboardPage";
+
 // Farmer Pages
 import FarmerDashboardPage from "./pages/farmer/DashboardPage";
 import FarmerProductsPage from "./pages/farmer/ProductsPage";
@@ -80,6 +83,7 @@ function App() {
 
           {/* Consumer Routes */}
           <Route element={<ConsumerRoute />}>
+            <Route path="consumer/dashboard" element={<ConsumerDashboardPage />} />
             <Route path="checkout" element={<CheckoutPage />} />
           </Route>
 

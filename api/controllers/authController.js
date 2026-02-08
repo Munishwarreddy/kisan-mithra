@@ -123,3 +123,59 @@ exports.getMe = async (req, res) => {
       .json({ success: false, message: "Server error", error: error.message });
   }
 };
+
+// @desc    Google OAuth login
+// @route   POST /api/auth/google
+// @access  Public
+exports.googleLogin = async (req, res) => {
+  try {
+    const { email, name, googleId, picture } = req.body;
+
+    // Check if user exists
+    let user = await User.findOne({ email });
+
+    if (user) {
+      // User exists, log them in
+      return res.json({
+        success: true,
+        user: {
+          _id: user._id,
+          name: user.name,
+          email: user.email,
+          role: user.role,
+          phone: user.phone,
+          address: user.address,
+        },
+        token: generateToken(user._id),
+      });
+    }
+
+    // Create new user with Google data
+    user = await User.create({
+      name,
+      email,
+      password: Math.random().toString(36).slice(-8) + "Aa1!", // Random password
+      role: "consumer", // Default role for Google sign-in
+      googleId,
+      picture,
+    });
+
+    res.status(201).json({
+      success: true,
+      user: {
+        _id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        phone: user.phone,
+        address: user.address,
+      },
+      token: generateToken(user._id),
+    });
+  } catch (error) {
+    console.error(error);
+    res
+      .status(500)
+      .json({ success: false, message: "Google authentication failed", error: error.message });
+  }
+};

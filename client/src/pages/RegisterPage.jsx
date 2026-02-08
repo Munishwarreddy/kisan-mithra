@@ -16,6 +16,7 @@ import {
   FaCheckCircle,
 } from "react-icons/fa";
 import Loader from "../components/Loader";
+import GoogleSignInButton from "../components/GoogleSignInButton";
 
 const RegisterPage = () => {
   const [formData, setFormData] = useState({
@@ -120,12 +121,6 @@ const RegisterPage = () => {
           backgroundSize: "40px 40px",
         }}
       />
-
-      {/* Floating Icons */}
-      <div className="absolute top-10 left-10 text-6xl animate-bounce animation-delay-1000 opacity-20">🌾</div>
-      <div className="absolute top-20 right-20 text-5xl animate-bounce animation-delay-2000 opacity-20">🥕</div>
-      <div className="absolute bottom-20 left-20 text-6xl animate-bounce animation-delay-3000 opacity-20">🍅</div>
-      <div className="absolute bottom-10 right-10 text-5xl animate-bounce animation-delay-4000 opacity-20">🌽</div>
 
       <div className="max-w-2xl w-full space-y-8 relative z-10">
         {/* Card with 3D Effect */}
@@ -435,6 +430,19 @@ const RegisterPage = () => {
                 )}
               </button>
             </div>
+
+            {/* Divider */}
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-gray-300"></div>
+              </div>
+              <div className="relative flex justify-center text-sm">
+                <span className="px-4 bg-white text-gray-500 font-medium">Or sign up with</span>
+              </div>
+            </div>
+
+            {/* Google Sign-In Button */}
+            <GoogleSignInButton />
           </form>
 
           {/* Additional Info */}
