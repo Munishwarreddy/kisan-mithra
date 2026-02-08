@@ -29,6 +29,8 @@ import ConversationPage from "./pages/ConversationPage";
 import OrdersPage from "./pages/OrdersPage";
 import OrderDetailPage from "./pages/OrderDetailPage";
 import CheckoutPage from "./pages/CheckoutPage";
+import ContractsPage from "./pages/ContractsPage";
+import CreateContractPage from "./pages/CreateContractPage";
 
 // Farmer Pages
 import FarmerDashboardPage from "./pages/farmer/DashboardPage";
@@ -72,6 +74,8 @@ function App() {
             <Route path="messages/:userId" element={<ConversationPage />} />
             <Route path="orders" element={<OrdersPage />} />
             <Route path="orders/:id" element={<OrderDetailPage />} />
+            <Route path="contracts" element={<ContractsPage />} />
+            <Route path="contracts/create" element={<CreateContractPage />} />
           </Route>
 
           {/* Consumer Routes */}

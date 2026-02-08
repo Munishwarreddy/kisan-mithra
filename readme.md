@@ -52,6 +52,9 @@ Tailwind CSS 3.4.17    🎨  Styling Framework
 Vite 6.3.5            ⚡  Build Tool
 React Icons 5.5.0      🎭  Icon Library
 React Toastify 11.0.5   🔔  Notifications
+Framer Motion          🎬  3D Animations
+AOS                    ✨  Scroll Animations
+React Parallax Tilt    🎯  3D Tilt Effects
 ```
 
 ### Backend Technology Stack
@@ -200,11 +203,24 @@ PUT    /api/orders/:id/status # Update Order Status
 ## 🎨 UI/UX Features
 
 ### Design System
-- **Modern Design**: Clean, intuitive interface with gradient accents
+- **Modern 3D Design**: Stunning 3D animations and depth effects throughout the platform
+- **Glassmorphism**: Beautiful frosted glass effects with backdrop blur
+- **Gradient Animations**: Dynamic color transitions and animated gradients
+- **Floating Elements**: 3D floating animations for visual appeal
 - **Responsive Layout**: Mobile-first approach with seamless device adaptation
 - **Dark Mode Support**: Eye-friendly interface for low-light environments
 - **Accessibility**: WCAG 2.1 compliant with keyboard navigation
-- **Micro-interactions**: Subtle animations and hover effects
+- **Micro-interactions**: Subtle animations and hover effects with 3D transforms
+
+### 3D Animation Features
+- **3D Card Effects**: Perspective transforms and depth shadows
+- **Parallax Scrolling**: Multi-layer depth effects on scroll
+- **Hover Animations**: 3D tilt and lift effects on interactive elements
+- **Loading Animations**: Engaging 3D spinners and transitions
+- **Scroll Reveals**: Elements animate into view with 3D transforms
+- **Floating Blobs**: Animated background elements with blur effects
+- **Glow Effects**: Neon-style glows and shadow animations
+- **Morphing Shapes**: Dynamic shape transformations
 
 ### Advanced Features
 - **Real-time Updates**: Live notifications and status updates
@@ -213,6 +229,9 @@ PUT    /api/orders/:id/status # Update Order Status
 - **Rating System**: 5-star rating with detailed reviews
 - **Wishlist**: Save favorite products and farmers
 - **Order History**: Comprehensive purchase tracking
+- **Contract Farming**: Assured contract agreements with transparent terms
+- **Price Negotiation**: Fair and transparent negotiation tools
+- **Messaging System**: Real-time communication between farmers and consumers
 
 ## 🔒 Security Features
 

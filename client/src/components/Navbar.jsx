@@ -12,6 +12,7 @@ import {
   FaUser,
   FaSignOutAlt,
 } from "react-icons/fa";
+import "../styles/animations.css";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -37,48 +38,68 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="bg-white shadow-md sticky top-0 z-50">
-      <div className="container mx-auto px-4 py-3">
+    <nav className="bg-white/80 backdrop-blur-xl shadow-3d sticky top-0 z-50 border-b border-gray-100">
+      <div className="container mx-auto px-4 py-4">
         <div className="flex justify-between items-center">
-          <Link to="/" className="flex items-center space-x-2">
-            <FaLeaf className="text-green-500 text-2xl" />
-            <span className="text-xl font-bold text-green-600">KisanBazar</span>
+          <Link to="/" className="flex items-center space-x-2 group">
+            <div className="relative">
+              <div className="absolute inset-0 bg-gradient-to-r from-green-400 to-emerald-500 rounded-full blur-md opacity-30 group-hover:opacity-50 transition-opacity"></div>
+              <FaLeaf className="relative text-green-500 text-3xl group-hover:text-green-600 transition-all duration-300 animate-pulse-3d" />
+            </div>
+            <span className="text-2xl font-bold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">
+              KisanMithra
+            </span>
           </Link>
 
-          <div className="hidden md:flex items-center space-x-6">
+          <div className="hidden md:flex items-center space-x-8">
             <Link
               to="/"
-              className="text-gray-700 hover:text-green-500 transition-colors"
+              className="relative text-gray-700 hover:text-green-500 transition-all duration-300 font-semibold group"
             >
-              Home
+              <span>Home</span>
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-green-500 to-emerald-500 group-hover:w-full transition-all duration-300"></span>
             </Link>
             <Link
               to="/products"
-              className="text-gray-700 hover:text-green-500 transition-colors"
+              className="relative text-gray-700 hover:text-green-500 transition-all duration-300 font-semibold group"
             >
-              Products
+              <span>Products</span>
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-green-500 to-emerald-500 group-hover:w-full transition-all duration-300"></span>
             </Link>
             <Link
               to="/farmers"
-              className="text-gray-700 hover:text-green-500 transition-colors"
+              className="relative text-gray-700 hover:text-green-500 transition-all duration-300 font-semibold group"
             >
-              Farmers
+              <span>Farmers</span>
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-green-500 to-emerald-500 group-hover:w-full transition-all duration-300"></span>
             </Link>
+            {isAuthenticated && (
+              <Link
+                to="/contracts"
+                className="relative text-gray-700 hover:text-green-500 transition-all duration-300 font-semibold group"
+              >
+                <span>Contracts</span>
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-green-500 to-emerald-500 group-hover:w-full transition-all duration-300"></span>
+              </Link>
+            )}
             <Link
               to="/about"
-              className="text-gray-700 hover:text-green-500 transition-colors"
+              className="relative text-gray-700 hover:text-green-500 transition-all duration-300 font-semibold group"
             >
-              About
+              <span>About</span>
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-green-500 to-emerald-500 group-hover:w-full transition-all duration-300"></span>
             </Link>
 
             {isAuthenticated && user?.role === "consumer" && (
-            <Link to="/checkout" className="relative">
-                <FaShoppingCart className="text-gray-700 hover:text-green-500 text-xl transition-colors" />
-                {cartItems.length > 0 && (
-                  <span className="absolute -top-2 -right-2 bg-green-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
-                    {cartItems.length}
-                  </span>
-                )}
+              <Link to="/checkout" className="relative group">
+                <div className="relative">
+                  <FaShoppingCart className="text-gray-700 group-hover:text-green-500 text-2xl transition-all duration-300 transform group-hover:scale-110" />
+                  {cartItems.length > 0 && (
+                    <span className="absolute -top-2 -right-2 bg-gradient-to-r from-green-500 to-emerald-600 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center shadow-glow-green animate-pulse-3d">
+                      {cartItems.length}
+                    </span>
+                  )}
+                </div>
               </Link>
             )}
 
@@ -86,33 +107,33 @@ const Navbar = () => {
               <div className="relative">
                 <button
                   onClick={toggleProfile}
-                  className="flex items-center space-x-2 text-gray-700 hover:text-green-500 transition-colors focus:outline-none"
+                  className="flex items-center space-x-2 bg-gradient-to-r from-green-500 to-emerald-600 text-white px-4 py-2 rounded-xl font-semibold shadow-lg hover:shadow-glow-green transform hover:-translate-y-1 transition-all duration-300 focus:outline-none"
                 >
-                  <FaUser className="text-xl" />
-                  <span className="font-medium">
+                  <FaUser className="text-lg" />
+                  <span>
                     {user?.name?.split(" ")[0]}
                   </span>
                 </button>
 
                 {isProfileOpen && (
-                  <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-10">
+                  <div className="absolute right-0 mt-3 w-56 bg-white/90 backdrop-blur-xl rounded-2xl shadow-3d py-2 z-10 border border-gray-100 animate-fade-in-scale">
                     {user?.role === "admin" && (
                       <Link
                         to="/admin/dashboard"
-                        className="block px-4 py-2 text-gray-700 hover:bg-green-50 hover:text-green-500"
+                        className="block px-4 py-3 text-gray-700 hover:bg-gradient-to-r hover:from-green-50 hover:to-emerald-50 hover:text-green-600 transition-all duration-300 font-medium"
                         onClick={() => setIsProfileOpen(false)}
                       >
-                        Admin Dashboard
+                        🎯 Admin Dashboard
                       </Link>
                     )}
 
                     {user?.role === "farmer" && (
                       <Link
                         to="/farmer/dashboard"
-                        className="block px-4 py-2 text-gray-700 hover:bg-green-50 hover:text-green-500"
+                        className="block px-4 py-3 text-gray-700 hover:bg-gradient-to-r hover:from-green-50 hover:to-emerald-50 hover:text-green-600 transition-all duration-300 font-medium"
                         onClick={() => setIsProfileOpen(false)}
                       >
-                        Farmer Dashboard
+                        🚜 Farmer Dashboard
                       </Link>
                     )}
 
@@ -120,36 +141,38 @@ const Navbar = () => {
                       <>
                         <Link
                           to="/profile"
-                          className="block px-4 py-2 text-gray-700 hover:bg-green-50 hover:text-green-500"
+                          className="block px-4 py-3 text-gray-700 hover:bg-gradient-to-r hover:from-green-50 hover:to-emerald-50 hover:text-green-600 transition-all duration-300 font-medium"
                           onClick={() => setIsProfileOpen(false)}
                         >
-                          Profile
+                          👤 Profile
                         </Link>
 
                         <Link
                           to="/orders"
-                          className="block px-4 py-2 text-gray-700 hover:bg-green-50 hover:text-green-500"
+                          className="block px-4 py-3 text-gray-700 hover:bg-gradient-to-r hover:from-green-50 hover:to-emerald-50 hover:text-green-600 transition-all duration-300 font-medium"
                           onClick={() => setIsProfileOpen(false)}
                         >
-                          Orders
+                          📦 Orders
                         </Link>
                       </>
                     )}
 
                     <Link
                       to="/messages"
-                      className="block px-4 py-2 text-gray-700 hover:bg-green-50 hover:text-green-500"
+                      className="block px-4 py-3 text-gray-700 hover:bg-gradient-to-r hover:from-green-50 hover:to-emerald-50 hover:text-green-600 transition-all duration-300 font-medium"
                       onClick={() => setIsProfileOpen(false)}
                     >
-                      Messages
+                      💬 Messages
                     </Link>
+
+                    <div className="border-t border-gray-200 my-2"></div>
 
                     <button
                       onClick={() => {
                         handleLogout();
                         setIsProfileOpen(false);
                       }}
-                      className="block w-full text-left px-4 py-2 text-gray-700 hover:bg-green-50 hover:text-green-500"
+                      className="block w-full text-left px-4 py-3 text-red-600 hover:bg-red-50 transition-all duration-300 font-medium rounded-b-2xl"
                     >
                       <div className="flex items-center space-x-2">
                         <FaSignOutAlt />
@@ -163,13 +186,13 @@ const Navbar = () => {
               <div className="flex items-center space-x-4">
                 <Link
                   to="/login"
-                  className="text-gray-700 hover:text-green-500 transition-colors"
+                  className="text-gray-700 hover:text-green-500 transition-all duration-300 font-semibold"
                 >
                   Login
                 </Link>
                 <Link
                   to="/register"
-                  className="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition-colors"
+                  className="bg-gradient-to-r from-green-500 to-emerald-600 text-white px-6 py-2.5 rounded-xl font-bold shadow-lg hover:shadow-glow-green transform hover:-translate-y-1 transition-all duration-300"
                 >
                   Register
                 </Link>
@@ -194,8 +217,8 @@ const Navbar = () => {
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="md:hidden mt-4 pb-4">
-            <div className="flex flex-col space-y-4">
+          <div className="md:hidden mt-4 pb-4 bg-white/90 backdrop-blur-xl rounded-2xl shadow-3d p-4 animate-slide-up">
+            <div className="flex flex-col space-y-3">
               <Link
                 to="/"
                 className="text-gray-700 hover:text-green-500 transition-colors"
@@ -217,6 +240,15 @@ const Navbar = () => {
               >
                 Farmers
               </Link>
+              {isAuthenticated && (
+                <Link
+                  to="/contracts"
+                  className="text-gray-700 hover:text-green-500 transition-colors"
+                  onClick={toggleMenu}
+                >
+                  Contracts
+                </Link>
+              )}
               <Link
                 to="/about"
                 className="text-gray-700 hover:text-green-500 transition-colors"

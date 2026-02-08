@@ -11,6 +11,9 @@ import {
   FaPhone,
   FaMapMarkerAlt,
   FaLeaf,
+  FaTractor,
+  FaShoppingCart,
+  FaCheckCircle,
 } from "react-icons/fa";
 import Loader from "../components/Loader";
 
@@ -99,176 +102,249 @@ const RegisterPage = () => {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full space-y-8 glass p-10 rounded-xl">
-        <div className="text-center">
-          <div className="flex justify-center">
-            <FaLeaf className="text-green-500 text-4xl" />
+    <div className="min-h-screen flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-emerald-50 via-green-50 to-teal-50 py-12 px-4 sm:px-6 lg:px-8">
+      {/* 3D Animated Background Elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute top-20 left-10 w-96 h-96 bg-gradient-to-br from-green-200 to-emerald-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-float"></div>
+        <div className="absolute top-40 right-10 w-96 h-96 bg-gradient-to-br from-emerald-200 to-teal-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-float animation-delay-2000"></div>
+        <div className="absolute bottom-20 left-1/2 w-96 h-96 bg-gradient-to-br from-teal-200 to-cyan-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-float animation-delay-4000"></div>
+      </div>
+
+      {/* Grid Pattern Overlay */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(16, 185, 129, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(16, 185, 129, 0.03) 1px, transparent 1px)",
+          backgroundSize: "40px 40px",
+        }}
+      />
+
+      {/* Floating Icons */}
+      <div className="absolute top-10 left-10 text-6xl animate-bounce animation-delay-1000 opacity-20">🌾</div>
+      <div className="absolute top-20 right-20 text-5xl animate-bounce animation-delay-2000 opacity-20">🥕</div>
+      <div className="absolute bottom-20 left-20 text-6xl animate-bounce animation-delay-3000 opacity-20">🍅</div>
+      <div className="absolute bottom-10 right-10 text-5xl animate-bounce animation-delay-4000 opacity-20">🌽</div>
+
+      <div className="max-w-2xl w-full space-y-8 relative z-10">
+        {/* Card with 3D Effect */}
+        <div className="bg-white/80 backdrop-blur-xl p-10 rounded-3xl shadow-3d hover:shadow-3d-hover transition-all duration-500 border border-white/20">
+          <div className="text-center">
+            {/* Logo with Glow Effect */}
+            <div className="flex justify-center mb-6">
+              <div className="relative">
+                <div className="absolute inset-0 bg-gradient-to-r from-green-400 to-emerald-500 rounded-full blur-xl opacity-50 animate-pulse"></div>
+                <div className="relative bg-gradient-to-br from-green-500 to-emerald-600 p-4 rounded-2xl shadow-glow-green">
+                  <FaLeaf className="text-white text-4xl" />
+                </div>
+              </div>
+            </div>
+            
+            <h2 className="text-4xl font-extrabold bg-gradient-to-r from-green-600 via-emerald-600 to-teal-600 bg-clip-text text-transparent mb-3">
+              Join KisanMithra
+            </h2>
+            <p className="text-gray-600 text-lg">
+              Start your journey towards sustainable farming
+            </p>
+            <p className="mt-3 text-sm text-gray-500">
+              Already have an account?{" "}
+              <Link
+                to="/login"
+                className="font-semibold text-green-600 hover:text-green-700 transition-colors"
+              >
+                Sign in here →
+              </Link>
+            </p>
           </div>
-          <h2 className="mt-6 text-3xl font-extrabold text-gray-900">
-            Create your account
-          </h2>
-          <p className="mt-2 text-sm text-gray-600">
-            Or{" "}
-            <Link
-              to="/login"
-              className="font-medium text-green-600 hover:text-green-500"
+
+          {error && (
+            <div
+              className="mt-6 bg-red-50 border-l-4 border-red-500 text-red-700 px-4 py-3 rounded-lg shadow-sm animate-slide-up"
+              role="alert"
             >
-              sign in to your existing account
-            </Link>
-          </p>
-        </div>
+              <span className="block sm:inline font-medium">{error}</span>
+            </div>
+          )}
 
-        {error && (
-          <div
-            className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative"
-            role="alert"
-          >
-            <span className="block sm:inline">{error}</span>
-          </div>
-        )}
+          {passwordError && (
+            <div
+              className="mt-6 bg-red-50 border-l-4 border-red-500 text-red-700 px-4 py-3 rounded-lg shadow-sm animate-slide-up"
+              role="alert"
+            >
+              <span className="block sm:inline font-medium">{passwordError}</span>
+            </div>
+          )}
 
-        {passwordError && (
-          <div
-            className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative"
-            role="alert"
-          >
-            <span className="block sm:inline">{passwordError}</span>
-          </div>
-        )}
-
-        <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
-          <div className="rounded-md shadow-sm">
-            <div className="mb-4">
-              <label
-                htmlFor="name"
-                className="block text-sm font-medium text-gray-700 mb-1"
-              >
-                Full Name
+          <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
+            {/* Role Selection - Prominent */}
+            <div className="mb-6">
+              <label className="block text-sm font-semibold text-gray-700 mb-3">
+                I want to join as:
               </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <FaUser className="text-gray-400" />
-                </div>
-                <input
-                  id="name"
-                  name="name"
-                  type="text"
-                  required
-                  value={formData.name}
-                  onChange={handleChange}
-                  className="form-input pl-10"
-                  placeholder="Full name"
-                />
+              <div className="grid grid-cols-2 gap-4">
+                <button
+                  type="button"
+                  onClick={() => setFormData({ ...formData, role: "consumer" })}
+                  className={`relative p-6 rounded-2xl border-2 transition-all duration-300 ${
+                    formData.role === "consumer"
+                      ? "border-green-500 bg-green-50 shadow-lg"
+                      : "border-gray-200 bg-white hover:border-green-300"
+                  }`}
+                >
+                  <div className="flex flex-col items-center">
+                    <FaShoppingCart className={`text-4xl mb-3 ${formData.role === "consumer" ? "text-green-600" : "text-gray-400"}`} />
+                    <span className={`font-semibold ${formData.role === "consumer" ? "text-green-700" : "text-gray-600"}`}>
+                      Consumer
+                    </span>
+                    <span className="text-xs text-gray-500 mt-1">Buy fresh produce</span>
+                  </div>
+                  {formData.role === "consumer" && (
+                    <div className="absolute top-2 right-2">
+                      <FaCheckCircle className="text-green-500 text-xl" />
+                    </div>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setFormData({ ...formData, role: "farmer" })}
+                  className={`relative p-6 rounded-2xl border-2 transition-all duration-300 ${
+                    formData.role === "farmer"
+                      ? "border-green-500 bg-green-50 shadow-lg"
+                      : "border-gray-200 bg-white hover:border-green-300"
+                  }`}
+                >
+                  <div className="flex flex-col items-center">
+                    <FaTractor className={`text-4xl mb-3 ${formData.role === "farmer" ? "text-green-600" : "text-gray-400"}`} />
+                    <span className={`font-semibold ${formData.role === "farmer" ? "text-green-700" : "text-gray-600"}`}>
+                      Farmer
+                    </span>
+                    <span className="text-xs text-gray-500 mt-1">Sell your products</span>
+                  </div>
+                  {formData.role === "farmer" && (
+                    <div className="absolute top-2 right-2">
+                      <FaCheckCircle className="text-green-500 text-xl" />
+                    </div>
+                  )}
+                </button>
               </div>
             </div>
 
-            <div className="mb-4">
-              <label
-                htmlFor="email"
-                className="block text-sm font-medium text-gray-700 mb-1"
-              >
-                Email Address
-              </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <FaEnvelope className="text-gray-400" />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <label
+                  htmlFor="name"
+                  className="block text-sm font-semibold text-gray-700 mb-2"
+                >
+                  Full Name
+                </label>
+                <div className="relative group">
+                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <FaUser className="text-gray-400 group-focus-within:text-green-500 transition-colors" />
+                  </div>
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    required
+                    value={formData.name}
+                    onChange={handleChange}
+                    className="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300 bg-white/50 backdrop-blur-sm hover:border-green-300"
+                    placeholder="John Doe"
+                  />
                 </div>
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  required
-                  value={formData.email}
-                  onChange={handleChange}
-                  className="form-input pl-10"
-                  placeholder="Email address"
-                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="email"
+                  className="block text-sm font-semibold text-gray-700 mb-2"
+                >
+                  Email Address
+                </label>
+                <div className="relative group">
+                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <FaEnvelope className="text-gray-400 group-focus-within:text-green-500 transition-colors" />
+                  </div>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    required
+                    value={formData.email}
+                    onChange={handleChange}
+                    className="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300 bg-white/50 backdrop-blur-sm hover:border-green-300"
+                    placeholder="john@example.com"
+                  />
+                </div>
               </div>
             </div>
 
-            <div className="mb-4">
-              <label
-                htmlFor="password"
-                className="block text-sm font-medium text-gray-700 mb-1"
-              >
-                Password
-              </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <FaLock className="text-gray-400" />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <label
+                  htmlFor="password"
+                  className="block text-sm font-semibold text-gray-700 mb-2"
+                >
+                  Password
+                </label>
+                <div className="relative group">
+                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <FaLock className="text-gray-400 group-focus-within:text-green-500 transition-colors" />
+                  </div>
+                  <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    required
+                    value={formData.password}
+                    onChange={handleChange}
+                    className="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300 bg-white/50 backdrop-blur-sm hover:border-green-300"
+                    placeholder="••••••••"
+                    minLength="6"
+                  />
                 </div>
-                <input
-                  id="password"
-                  name="password"
-                  type="password"
-                  required
-                  value={formData.password}
-                  onChange={handleChange}
-                  className="form-input pl-10"
-                  placeholder="Password"
-                  minLength="6"
-                />
               </div>
-            </div>
 
-            <div className="mb-4">
-              <label
-                htmlFor="confirmPassword"
-                className="block text-sm font-medium text-gray-700 mb-1"
-              >
-                Confirm Password
-              </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <FaLock className="text-gray-400" />
+              <div>
+                <label
+                  htmlFor="confirmPassword"
+                  className="block text-sm font-semibold text-gray-700 mb-2"
+                >
+                  Confirm Password
+                </label>
+                <div className="relative group">
+                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <FaLock className="text-gray-400 group-focus-within:text-green-500 transition-colors" />
+                  </div>
+                  <input
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    type="password"
+                    required
+                    value={formData.confirmPassword}
+                    onChange={handleChange}
+                    className="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300 bg-white/50 backdrop-blur-sm hover:border-green-300"
+                    placeholder="••••••••"
+                    minLength="6"
+                  />
                 </div>
-                <input
-                  id="confirmPassword"
-                  name="confirmPassword"
-                  type="password"
-                  required
-                  value={formData.confirmPassword}
-                  onChange={handleChange}
-                  className="form-input pl-10"
-                  placeholder="Confirm password"
-                  minLength="6"
-                />
               </div>
-            </div>
-
-            <div className="mb-4">
-              <label
-                htmlFor="role"
-                className="block text-sm font-medium text-gray-700 mb-1"
-              >
-                I am a:
-              </label>
-              <select
-                id="role"
-                name="role"
-                value={formData.role}
-                onChange={handleChange}
-                className="form-input"
-                required
-              >
-                <option value="consumer">Consumer</option>
-                <option value="farmer">Farmer</option>
-              </select>
             </div>
 
             {formData.role === "farmer" && (
-              <div className="mb-4">
+              <div>
                 <label
                   htmlFor="phone"
-                  className="block text-sm font-medium text-gray-700 mb-1"
+                  className="block text-sm font-semibold text-gray-700 mb-2"
                 >
                   Phone Number
                 </label>
-                <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <FaPhone className="text-gray-400" />
+                <div className="relative group">
+                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <FaPhone className="text-gray-400 group-focus-within:text-green-500 transition-colors" />
                   </div>
                   <input
                     id="phone"
@@ -276,22 +352,22 @@ const RegisterPage = () => {
                     type="tel"
                     value={formData.phone}
                     onChange={handleChange}
-                    className="form-input pl-10"
-                    placeholder="Phone number"
+                    className="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300 bg-white/50 backdrop-blur-sm hover:border-green-300"
+                    placeholder="+91 98765 43210"
                     required={formData.role === "farmer"}
                   />
                 </div>
               </div>
             )}
 
-            <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+            <div>
+              <label className="block text-sm font-semibold text-gray-700 mb-3">
                 Address
               </label>
-              <div className="grid grid-cols-1 gap-3">
-                <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <FaMapMarkerAlt className="text-gray-400" />
+              <div className="space-y-3">
+                <div className="relative group">
+                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <FaMapMarkerAlt className="text-gray-400 group-focus-within:text-green-500 transition-colors" />
                   </div>
                   <input
                     id="street"
@@ -299,7 +375,7 @@ const RegisterPage = () => {
                     type="text"
                     value={formData.address.street}
                     onChange={handleChange}
-                    className="form-input pl-10"
+                    className="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300 bg-white/50 backdrop-blur-sm hover:border-green-300"
                     placeholder="Street address"
                   />
                 </div>
@@ -311,7 +387,7 @@ const RegisterPage = () => {
                     type="text"
                     value={formData.address.city}
                     onChange={handleChange}
-                    className="form-input pl-3"
+                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300 bg-white/50 backdrop-blur-sm hover:border-green-300"
                     placeholder="City"
                   />
                   <input
@@ -320,7 +396,7 @@ const RegisterPage = () => {
                     type="text"
                     value={formData.address.state}
                     onChange={handleChange}
-                    className="form-input pl-3"
+                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300 bg-white/50 backdrop-blur-sm hover:border-green-300"
                     placeholder="State"
                   />
                 </div>
@@ -331,23 +407,62 @@ const RegisterPage = () => {
                   type="text"
                   value={formData.address.zipCode}
                   onChange={handleChange}
-                  className="form-input pl-3"
+                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300 bg-white/50 backdrop-blur-sm hover:border-green-300"
                   placeholder="ZIP / Postal code"
                 />
               </div>
             </div>
-          </div>
 
-          <div>
-            <button
-              type="submit"
-              className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500"
-              disabled={loading}
-            >
-              {loading ? "Creating Account..." : "Create Account"}
-            </button>
+            <div>
+              <button
+                type="submit"
+                className="group relative w-full flex justify-center items-center py-4 px-4 border border-transparent text-base font-bold rounded-xl text-white bg-gradient-to-r from-green-500 via-emerald-600 to-teal-600 hover:from-green-600 hover:via-emerald-700 hover:to-teal-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 shadow-lg hover:shadow-glow-green transform hover:-translate-y-1 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                disabled={loading}
+              >
+                <span className="absolute left-0 inset-y-0 flex items-center pl-3">
+                  <FaLeaf className="h-5 w-5 text-green-200 group-hover:text-white transition-colors" />
+                </span>
+                {loading ? (
+                  <span className="flex items-center">
+                    <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    Creating Account...
+                  </span>
+                ) : (
+                  "Create My Account"
+                )}
+              </button>
+            </div>
+          </form>
+
+          {/* Additional Info */}
+          <div className="mt-6 text-center">
+            <p className="text-xs text-gray-500">
+              By creating an account, you agree to our{" "}
+              <a href="#" className="text-green-600 hover:text-green-700">Terms</a>
+              {" "}and{" "}
+              <a href="#" className="text-green-600 hover:text-green-700">Privacy Policy</a>
+            </p>
           </div>
-        </form>
+        </div>
+
+        {/* Benefits Section */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+          <div className="bg-white/60 backdrop-blur-sm p-4 rounded-2xl shadow-lg">
+            <div className="text-3xl mb-2">🌱</div>
+            <p className="text-sm font-semibold text-gray-700">Fresh & Organic</p>
+          </div>
+          <div className="bg-white/60 backdrop-blur-sm p-4 rounded-2xl shadow-lg">
+            <div className="text-3xl mb-2">🤝</div>
+            <p className="text-sm font-semibold text-gray-700">Direct Connection</p>
+          </div>
+          <div className="bg-white/60 backdrop-blur-sm p-4 rounded-2xl shadow-lg">
+            <div className="text-3xl mb-2">💰</div>
+            <p className="text-sm font-semibold text-gray-700">Fair Prices</p>
+          </div>
+        </div>
       </div>
     </div>
   );
