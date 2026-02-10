@@ -39,7 +39,7 @@ const { emitToUser } = require("./services/socketService");
 // Connect to test database
 const connectDB = async () => {
   try {
-    await mongoose.connect(process.env.MONGODB_URI || "mongodb://localhost:27017/kisanmithra_test", {
+    await mongoose.connect(process.env.MONGO_URI || "mongodb://localhost:27017/kisanmithra_test", {
       useNewUrlParser: true,
       useUnifiedTopology: true,
     });
