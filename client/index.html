@@ -3,59 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/logo.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-      rel="stylesheet"
-    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KisanMithra - Empowering Farmers, Connecting Communities</title>
-    <meta
-      name="description"
-      content="KisanMithra is a revolutionary digital platform connecting farmers directly with consumers. Fresh produce, fair prices, sustainable agriculture, and empowered farming communities."
-    />
-    <meta name="keywords" content="farmers, agriculture, fresh produce, organic farming, local food, sustainable agriculture, farm to table, direct marketplace" />
-    <meta name="author" content="KisanMithra Team" />
-    
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://kisanmithra.vercel.app/" />
-    <meta property="og:title" content="KisanMithra - Empowering Farmers, Connecting Communities" />
-    <meta property="og:description" content="Revolutionary platform connecting farmers directly with consumers for fresh produce and fair prices." />
-    <meta property="og:image" content="/og-image.png" />
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://kisanmithra.vercel.app/" />
-    <meta property="twitter:title" content="KisanMithra - Empowering Farmers, Connecting Communities" />
-    <meta property="twitter:description" content="Revolutionary platform connecting farmers directly with consumers for fresh produce and fair prices." />
-    <meta property="twitter:image" content="/og-image.png" />
-
-    <!-- Additional SEO and Performance -->
-    <meta name="robots" content="index, follow" />
-    <meta name="language" content="English" />
-    <meta name="revisit-after" content="7 days" />
-    
-    <!-- Preload critical resources -->
-    <link rel="preload" href="/src/main.jsx" as="script" />
-    
-    <!-- Theme and appearance -->
+    <meta name="description" content="KisanMithra - Direct farm-to-consumer platform empowering farmers and connecting communities" />
     <meta name="theme-color" content="#10b981" />
-    <meta name="msapplication-TileColor" content="#10b981" />
-    
-    <!-- Apple touch icon -->
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    
-    <!-- Manifest -->
-    <link rel="manifest" href="/manifest.json" />
+    <title>KisanMithra - Empowering Farmers, Connecting Communities</title>
     
     <style>
-      /* Critical CSS for loading with 3D effects */
       * {
         margin: 0;
         padding: 0;
@@ -63,389 +16,252 @@
       }
       
       body {
-        margin: 0;
-        padding: 0;
-        font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
-        background: linear-gradient(135deg, #10b981 0%, #059669 50%, #047857 100%);
-        min-height: 100vh;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+        background: linear-gradient(135deg, #0f766e 0%, #10b981 50%, #34d399 100%);
         overflow-x: hidden;
       }
       
       #root {
         min-height: 100vh;
-        position: relative;
       }
       
-      /* 3D Animated Background for entire app */
-      #root::before {
-        content: '';
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: 
-          radial-gradient(circle at 20% 50%, rgba(16, 185, 129, 0.1) 0%, transparent 50%),
-          radial-gradient(circle at 80% 80%, rgba(5, 150, 105, 0.1) 0%, transparent 50%),
-          radial-gradient(circle at 40% 20%, rgba(4, 120, 87, 0.1) 0%, transparent 50%);
-        z-index: -1;
-        animation: background-shift 20s ease-in-out infinite;
-      }
-      
-      @keyframes background-shift {
-        0%, 100% {
-          transform: scale(1) rotate(0deg);
-        }
-        50% {
-          transform: scale(1.1) rotate(5deg);
-        }
-      }
-      
-      /* Enhanced 3D Loading animation with agriculture theme */
+      /* 3D Animated Loading Screen */
       .loading-container {
         position: fixed;
         top: 0;
         left: 0;
         width: 100%;
         height: 100%;
-        background: linear-gradient(135deg, #10b981 0%, #059669 50%, #047857 100%);
+        background: linear-gradient(135deg, #064e3b 0%, #047857 50%, #10b981 100%);
         display: flex;
+        flex-direction: column;
         justify-content: center;
         align-items: center;
         z-index: 9999;
-        transition: opacity 0.5s ease-out;
-        perspective: 1500px;
+        animation: gradientShift 3s ease infinite;
         overflow: hidden;
       }
       
-      /* Animated agriculture-themed background elements */
-      .loading-container::before,
-      .loading-container::after {
-        content: '';
+      @keyframes gradientShift {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+      }
+      
+      /* Animated Background Particles */
+      .particles {
         position: absolute;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      
+      .particle {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.1);
         border-radius: 50%;
-        filter: blur(100px);
-        opacity: 0.25;
-        animation: float-blob 10s ease-in-out infinite;
+        animation: float 15s infinite ease-in-out;
       }
       
-      .loading-container::before {
-        width: 500px;
-        height: 500px;
-        background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
-        top: -10%;
-        left: -10%;
-        animation-delay: 0s;
+      .particle:nth-child(1) { width: 80px; height: 80px; left: 10%; animation-delay: 0s; }
+      .particle:nth-child(2) { width: 60px; height: 60px; left: 30%; animation-delay: 2s; }
+      .particle:nth-child(3) { width: 100px; height: 100px; left: 50%; animation-delay: 4s; }
+      .particle:nth-child(4) { width: 70px; height: 70px; left: 70%; animation-delay: 1s; }
+      .particle:nth-child(5) { width: 90px; height: 90px; left: 85%; animation-delay: 3s; }
+      
+      @keyframes float {
+        0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+        10% { opacity: 0.3; }
+        90% { opacity: 0.3; }
+        100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
       }
       
-      .loading-container::after {
-        width: 600px;
-        height: 600px;
-        background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
-        bottom: -15%;
-        right: -15%;
-        animation-delay: 3s;
-      }
-      
-      /* Floating leaves animation */
-      .leaf-particle {
-        position: absolute;
-        font-size: 24px;
-        color: rgba(255, 255, 255, 0.3);
-        animation: float-leaf 15s linear infinite;
-        pointer-events: none;
-      }
-      
-      @keyframes float-leaf {
-        0% {
-          transform: translateY(100vh) rotate(0deg);
-          opacity: 0;
-        }
-        10% {
-          opacity: 1;
-        }
-        90% {
-          opacity: 1;
-        }
-        100% {
-          transform: translateY(-100vh) rotate(720deg);
-          opacity: 0;
-        }
-      }
-      
-      .loading-content {
-        text-align: center;
-        color: white;
-        position: relative;
-        z-index: 10;
-        transform-style: preserve-3d;
-      }
-      
-      .loading-logo {
+      /* 3D Logo Animation */
+      .logo-3d {
         width: 120px;
         height: 120px;
-        margin: 0 auto 30px;
-        background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 60px;
-        color: #10b981;
-        animation: pulse-3d-enhanced 3s infinite, rotate-slow 15s linear infinite;
-        box-shadow: 
-          0 15px 50px rgba(0, 0, 0, 0.4),
-          0 0 80px rgba(255, 255, 255, 0.3),
-          inset 0 0 30px rgba(16, 185, 129, 0.15);
+        margin-bottom: 30px;
+        position: relative;
+        animation: rotate3d 3s ease-in-out infinite;
         transform-style: preserve-3d;
+        perspective: 1000px;
+      }
+      
+      .logo-3d::before {
+        content: '🌾';
+        font-size: 80px;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        animation: pulse 2s ease-in-out infinite;
+        filter: drop-shadow(0 10px 20px rgba(16, 185, 129, 0.5));
+      }
+      
+      @keyframes rotate3d {
+        0%, 100% { transform: rotateY(0deg) rotateX(0deg); }
+        25% { transform: rotateY(180deg) rotateX(10deg); }
+        50% { transform: rotateY(360deg) rotateX(0deg); }
+        75% { transform: rotateY(180deg) rotateX(-10deg); }
+      }
+      
+      @keyframes pulse {
+        0%, 100% { transform: translate(-50%, -50%) scale(1); }
+        50% { transform: translate(-50%, -50%) scale(1.1); }
+      }
+      
+      /* Loading Text */
+      .loading-text {
+        color: white;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-align: center;
+        animation: fadeInOut 2s ease-in-out infinite;
+        text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        margin-bottom: 20px;
+      }
+      
+      @keyframes fadeInOut {
+        0%, 100% { opacity: 0.5; }
+        50% { opacity: 1; }
+      }
+      
+      /* Progress Bar */
+      .progress-container {
+        width: 300px;
+        height: 6px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 10px;
+        overflow: hidden;
         position: relative;
       }
       
-      .loading-logo::before {
-        content: '';
-        position: absolute;
-        inset: -10px;
-        border-radius: 50%;
-        background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(5, 150, 105, 0.3));
-        filter: blur(20px);
-        z-index: -1;
-        animation: glow-pulse 2s ease-in-out infinite;
-      }
-      
-      @keyframes glow-pulse {
-        0%, 100% {
-          opacity: 0.5;
-          transform: scale(1);
-        }
-        50% {
-          opacity: 1;
-          transform: scale(1.2);
-        }
-      }
-      
-      .loading-text {
-        font-size: 36px;
-        font-weight: 800;
-        margin-bottom: 15px;
-        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-        animation: fade-in-up 1s ease-out;
-        letter-spacing: 1px;
-      }
-      
-      .loading-subtext {
-        font-size: 18px;
-        opacity: 0.95;
-        font-weight: 400;
-        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-        animation: fade-in-up 1s ease-out 0.2s backwards;
-        letter-spacing: 0.5px;
-      }
-      
-      .loading-progress {
-        width: 200px;
-        height: 4px;
-        background: rgba(255, 255, 255, 0.2);
-        border-radius: 2px;
-        margin: 25px auto 0;
-        overflow: hidden;
-        animation: fade-in-up 1s ease-out 0.4s backwards;
-      }
-      
-      .loading-progress-bar {
+      .progress-bar {
         height: 100%;
-        background: linear-gradient(90deg, #ffffff, #f0fdf4);
-        border-radius: 2px;
-        animation: progress-fill 2s ease-in-out infinite;
-        box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        background: linear-gradient(90deg, #34d399, #10b981, #059669);
+        border-radius: 10px;
+        animation: loading 2s ease-in-out infinite;
+        box-shadow: 0 0 20px rgba(16, 185, 129, 0.8);
       }
       
-      @keyframes progress-fill {
-        0% {
-          width: 0%;
-          transform: translateX(0);
-        }
-        50% {
-          width: 100%;
-          transform: translateX(0);
-        }
-        100% {
-          width: 100%;
-          transform: translateX(100%);
-        }
+      @keyframes loading {
+        0% { width: 0%; }
+        50% { width: 70%; }
+        100% { width: 100%; }
       }
       
-      /* Enhanced 3D Pulse Animation */
-      @keyframes pulse-3d-enhanced {
-        0%, 100% { 
-          transform: scale(1) translateZ(0) rotateY(0deg);
-          box-shadow: 
-            0 15px 50px rgba(0, 0, 0, 0.4),
-            0 0 80px rgba(255, 255, 255, 0.3);
-        }
-        50% { 
-          transform: scale(1.15) translateZ(40px) rotateY(180deg);
-          box-shadow: 
-            0 25px 70px rgba(0, 0, 0, 0.5),
-            0 0 100px rgba(255, 255, 255, 0.4);
-        }
+      /* Tagline */
+      .tagline {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 16px;
+        margin-top: 20px;
+        font-weight: 300;
+        letter-spacing: 1px;
+        animation: slideUp 1s ease-out;
       }
       
-      /* Slow Rotation */
-      @keyframes rotate-slow {
-        0% { transform: rotateZ(0deg); }
-        100% { transform: rotateZ(360deg); }
+      @keyframes slideUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
       }
       
-      /* Floating Blobs */
-      @keyframes float-blob {
-        0%, 100% {
-          transform: translate(0, 0) scale(1) rotate(0deg);
-        }
-        25% {
-          transform: translate(50px, -50px) scale(1.1) rotate(90deg);
-        }
-        50% {
-          transform: translate(-30px, 30px) scale(0.9) rotate(180deg);
-        }
-        75% {
-          transform: translate(40px, 40px) scale(1.05) rotate(270deg);
-        }
+      /* Fade out animation */
+      .loading-container.fade-out {
+        animation: fadeOut 0.8s ease-out forwards;
       }
       
-      /* Fade In Up */
-      @keyframes fade-in-up {
-        from {
-          opacity: 0;
-          transform: translateY(30px);
-        }
+      @keyframes fadeOut {
         to {
-          opacity: 1;
-          transform: translateY(0);
+          opacity: 0;
+          visibility: hidden;
         }
       }
       
-      /* Smooth scroll behavior */
-      html {
-        scroll-behavior: smooth;
+      /* Feature Icons Animation */
+      .feature-icons {
+        display: flex;
+        gap: 30px;
+        margin-top: 40px;
+        animation: slideUp 1.5s ease-out;
       }
       
-      /* Hide loading when app is ready */
-      .app-ready .loading-container {
-        opacity: 0;
-        pointer-events: none;
+      .feature-icon {
+        font-size: 40px;
+        animation: bounce 2s ease-in-out infinite;
+        filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.3));
       }
       
-      /* Custom Scrollbar with agriculture theme */
-      ::-webkit-scrollbar {
-        width: 14px;
-      }
+      .feature-icon:nth-child(1) { animation-delay: 0s; }
+      .feature-icon:nth-child(2) { animation-delay: 0.3s; }
+      .feature-icon:nth-child(3) { animation-delay: 0.6s; }
       
-      ::-webkit-scrollbar-track {
-        background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%);
-      }
-      
-      ::-webkit-scrollbar-thumb {
-        background: linear-gradient(180deg, #10b981, #059669);
-        border-radius: 7px;
-        border: 2px solid #f0fdf4;
-      }
-      
-      ::-webkit-scrollbar-thumb:hover {
-        background: linear-gradient(180deg, #059669, #047857);
-      }
-      
-      /* Selection Color */
-      ::selection {
-        background: #10b981;
-        color: white;
-      }
-      
-      ::-moz-selection {
-        background: #10b981;
-        color: white;
-      }
-      
-      /* Accessibility - Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
-          animation-duration: 0.01ms !important;
-          animation-iteration-count: 1 !important;
-          transition-duration: 0.01ms !important;
-        }
+      @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
       }
     </style>
   </head>
   <body>
-    <!-- Loading Screen with Enhanced 3D Agriculture Theme -->
     <div class="loading-container" id="loading-screen">
-      <!-- Floating Leaf Particles -->
-      <div class="leaf-particle" style="left: 10%; animation-delay: 0s;">🌿</div>
-      <div class="leaf-particle" style="left: 30%; animation-delay: 2s;">🍃</div>
-      <div class="leaf-particle" style="left: 50%; animation-delay: 4s;">🌱</div>
-      <div class="leaf-particle" style="left: 70%; animation-delay: 6s;">🌾</div>
-      <div class="leaf-particle" style="left: 90%; animation-delay: 8s;">🌿</div>
+      <!-- Animated Background Particles -->
+      <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+      </div>
       
-      <div class="loading-content">
-        <div class="loading-logo">
-          <i class="fas fa-seedling"></i>
-        </div>
-        <div class="loading-text">KisanMithra</div>
-        <div class="loading-subtext">Empowering Farmers, Connecting Communities</div>
-        <div class="loading-progress">
-          <div class="loading-progress-bar"></div>
-        </div>
+      <!-- 3D Logo -->
+      <div class="logo-3d"></div>
+      
+      <!-- Loading Text -->
+      <div class="loading-text">KisanMithra</div>
+      
+      <!-- Progress Bar -->
+      <div class="progress-container">
+        <div class="progress-bar"></div>
+      </div>
+      
+      <!-- Tagline -->
+      <div class="tagline">Empowering Farmers, Connecting Communities</div>
+      
+      <!-- Feature Icons -->
+      <div class="feature-icons">
+        <div class="feature-icon">🚜</div>
+        <div class="feature-icon">🌱</div>
+        <div class="feature-icon">🤝</div>
       </div>
     </div>
     
-    <!-- Main App Container -->
     <div id="root"></div>
     
-    <!-- Main App Script -->
     <script type="module" src="/src/main.jsx"></script>
     
-    <!-- Loading Management Script -->
     <script>
-      // Hide loading screen when app is ready
+      // Enhanced loading screen with smooth fade out
       window.addEventListener('load', function() {
         setTimeout(function() {
-          document.body.classList.add('app-ready');
-          setTimeout(function() {
-            const loadingScreen = document.getElementById('loading-screen');
-            if (loadingScreen) {
-              loadingScreen.style.display = 'none';
-            }
-          }, 500);
-        }, 500); // Reduced from 1000ms to 500ms
+          const loading = document.getElementById('loading-screen');
+          if (loading) {
+            loading.classList.add('fade-out');
+            setTimeout(function() {
+              loading.style.display = 'none';
+            }, 800);
+          }
+        }, 2000);
       });
       
-      // Also hide loading screen after a maximum timeout (fallback)
+      // Fallback: Hide loading screen after 5 seconds
       setTimeout(function() {
-        const loadingScreen = document.getElementById('loading-screen');
-        if (loadingScreen) {
-          loadingScreen.style.display = 'none';
+        const loading = document.getElementById('loading-screen');
+        if (loading && loading.style.display !== 'none') {
+          loading.classList.add('fade-out');
+          setTimeout(function() {
+            loading.style.display = 'none';
+          }, 800);
         }
-      }, 3000); // Force hide after 3 seconds
-      
-      // Performance monitoring
-      window.addEventListener('DOMContentLoaded', function() {
-        const loadTime = performance.now();
-        console.log(`Page load time: ${loadTime}ms`);
-      });
-      
-      // Service Worker Registration (for PWA capabilities)
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', function() {
-          navigator.serviceWorker.register('/sw.js')
-            .then(function(registration) {
-              console.log('SW registered: ', registration);
-            })
-            .catch(function(registrationError) {
-              console.log('SW registration failed: ', registrationError);
-            });
-        });
-      }
+      }, 5000);
     </script>
   </body>
 </html>
