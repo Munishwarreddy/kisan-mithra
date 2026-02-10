@@ -1,10 +1,38 @@
 const User = require("../models/UserModel");
 const jwt = require("jsonwebtoken");
 
-const generateToken = (id) => {
-  return jwt.sign({ id }, process.env.JWT_SECRET, {
-    expiresIn: process.env.JWT_EXPIRE,
-  });
+// Generate JWT token with user ID and role
+const generateToken = (id, role) => {
+  // Verify JWT_SECRET is configured
+  if (!process.env.JWT_SECRET) {
+    throw new Error("JWT_SECRET is not configured");
+  }
+
+  const expiresIn = process.env.JWT_EXPIRE || "90d";
+
+  return jwt.sign(
+    { 
+      id, 
+      role,
+      iat: Math.floor(Date.now() / 1000) // issued at timestamp
+    }, 
+    process.env.JWT_SECRET, 
+    {
+      expiresIn,
+    }
+  );
+};
+
+// Verify and decode JWT token
+const verifyToken = (token) => {
+  try {
+    if (!process.env.JWT_SECRET) {
+      throw new Error("JWT_SECRET is not configured");
+    }
+    return jwt.verify(token, process.env.JWT_SECRET);
+  } catch (error) {
+    throw error;
+  }
 };
 
 // @desc    Register user
@@ -42,7 +70,7 @@ exports.register = async (req, res) => {
           phone: user.phone,
           address: user.address,
         },
-        token: generateToken(user._id),
+        token: generateToken(user._id, user.role),
       });
     } else {
       res.status(400).json({ success: false, message: "Invalid user data" });
@@ -70,6 +98,13 @@ exports.login = async (req, res) => {
         .json({ success: false, message: "Invalid credentials" });
     }
 
+    // Check if user account is active
+    if (!user.isActive) {
+      return res
+        .status(401)
+        .json({ success: false, message: "Account is deactivated" });
+    }
+
     const isMatch = await user.matchPassword(password);
 
     if (!isMatch) {
@@ -88,7 +123,7 @@ exports.login = async (req, res) => {
         phone: user.phone,
         address: user.address,
       },
-      token: generateToken(user._id),
+      token: generateToken(user._id, user.role),
     });
   } catch (error) {
     console.error(error);
@@ -124,6 +159,116 @@ exports.getMe = async (req, res) => {
   }
 };
 
+// @desc    Refresh JWT token
+// @route   POST /api/auth/refresh-token
+// @access  Private
+exports.refreshToken = async (req, res) => {
+  try {
+    // User is already authenticated via verifyToken middleware
+    const user = await User.findById(req.user._id);
+
+    if (!user) {
+      return res
+        .status(404)
+        .json({ success: false, message: "User not found" });
+    }
+
+    if (!user.isActive) {
+      return res
+        .status(401)
+        .json({ success: false, message: "Account is deactivated" });
+    }
+
+    // Generate new token
+    const newToken = generateToken(user._id, user.role);
+
+    res.json({
+      success: true,
+      token: newToken,
+      user: {
+        _id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+      },
+    });
+  } catch (error) {
+    console.error(error);
+    res
+      .status(500)
+      .json({ success: false, message: "Server error", error: error.message });
+  }
+};
+
+// @desc    Verify token validity
+// @route   POST /api/auth/verify-token
+// @access  Public
+exports.verifyTokenEndpoint = async (req, res) => {
+  try {
+    const { token } = req.body;
+
+    if (!token) {
+      return res
+        .status(400)
+        .json({ success: false, message: "Token is required" });
+    }
+
+    // Verify the token
+    const decoded = verifyToken(token);
+
+    // Check if user exists and is active
+    const user = await User.findById(decoded.id).select("-password");
+
+    if (!user) {
+      return res
+        .status(401)
+        .json({ success: false, message: "User not found", valid: false });
+    }
+
+    if (!user.isActive) {
+      return res
+        .status(401)
+        .json({ success: false, message: "Account is deactivated", valid: false });
+    }
+
+    res.json({
+      success: true,
+      valid: true,
+      user: {
+        _id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+      },
+      expiresAt: new Date(decoded.exp * 1000),
+    });
+  } catch (error) {
+    if (error.name === "TokenExpiredError") {
+      return res
+        .status(401)
+        .json({ 
+          success: false, 
+          valid: false,
+          message: "Token has expired",
+          code: "TOKEN_EXPIRED"
+        });
+    } else if (error.name === "JsonWebTokenError") {
+      return res
+        .status(401)
+        .json({ 
+          success: false, 
+          valid: false,
+          message: "Invalid token",
+          code: "INVALID_TOKEN"
+        });
+    }
+
+    res
+      .status(500)
+      .json({ success: false, message: "Server error", error: error.message });
+  }
+};
+
 // @desc    Google OAuth login
 // @route   POST /api/auth/google
 // @access  Public
@@ -135,6 +280,13 @@ exports.googleLogin = async (req, res) => {
     let user = await User.findOne({ email });
 
     if (user) {
+      // Check if user account is active
+      if (!user.isActive) {
+        return res
+          .status(401)
+          .json({ success: false, message: "Account is deactivated" });
+      }
+
       // User exists, log them in
       return res.json({
         success: true,
@@ -146,7 +298,7 @@ exports.googleLogin = async (req, res) => {
           phone: user.phone,
           address: user.address,
         },
-        token: generateToken(user._id),
+        token: generateToken(user._id, user.role),
       });
     }
 
@@ -170,7 +322,7 @@ exports.googleLogin = async (req, res) => {
         phone: user.phone,
         address: user.address,
       },
-      token: generateToken(user._id),
+      token: generateToken(user._id, user.role),
     });
   } catch (error) {
     console.error(error);

@@ -14,15 +14,64 @@ exports.verifyToken = async (req, res, next) => {
       // Get token from header
       token = req.headers.authorization.split(" ")[1];
 
+      // Verify JWT_SECRET is configured
+      if (!process.env.JWT_SECRET) {
+        console.error("JWT_SECRET is not configured");
+        return res
+          .status(500)
+          .json({ success: false, message: "Server configuration error" });
+      }
+
       // Verify token
       const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
       // Get user from the token
       req.user = await User.findById(decoded.id).select("-password");
 
+      // Check if user exists and is active
+      if (!req.user) {
+        return res
+          .status(401)
+          .json({ success: false, message: "User not found or token invalid" });
+      }
+
+      if (!req.user.isActive) {
+        return res
+          .status(401)
+          .json({ success: false, message: "User account is deactivated" });
+      }
+
       next();
     } catch (error) {
-      console.error(error);
+      console.error("Token verification error:", error.message);
+      
+      // Handle specific JWT errors
+      if (error.name === "TokenExpiredError") {
+        return res
+          .status(401)
+          .json({ 
+            success: false, 
+            message: "Token has expired", 
+            code: "TOKEN_EXPIRED" 
+          });
+      } else if (error.name === "JsonWebTokenError") {
+        return res
+          .status(401)
+          .json({ 
+            success: false, 
+            message: "Invalid token", 
+            code: "INVALID_TOKEN" 
+          });
+      } else if (error.name === "NotBeforeError") {
+        return res
+          .status(401)
+          .json({ 
+            success: false, 
+            message: "Token not yet valid", 
+            code: "TOKEN_NOT_ACTIVE" 
+          });
+      }
+      
       return res
         .status(401)
         .json({ success: false, message: "Not authorized, token failed" });

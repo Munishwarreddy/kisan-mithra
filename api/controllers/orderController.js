@@ -1,5 +1,7 @@
 const Order = require("../models/OrderModel");
 const Product = require("../models/ProductModel");
+const Notification = require("../models/NotificationModel");
+const { emitToUser } = require("../services/socketService");
 
 // @desc    Create an order
 // @route   POST /api/orders
@@ -145,13 +147,15 @@ exports.getOrder = async (req, res) => {
 };
 
 // @desc    Update order status
-// @route   PUT /api/orders/:id
+// @route   PUT /api/orders/:id/status
 // @access  Private (Farmer or Admin only)
 exports.updateOrderStatus = async (req, res) => {
   try {
-    const { status } = req.body;
+    const { status, trackingInfo, deliveryDate } = req.body;
 
-    const order = await Order.findById(req.params.id);
+    const order = await Order.findById(req.params.id)
+      .populate("consumer", "name email")
+      .populate("farmer", "name");
 
     if (!order) {
       return res
@@ -160,7 +164,7 @@ exports.updateOrderStatus = async (req, res) => {
     }
 
     if (
-      order.farmer.toString() !== req.user._id.toString() &&
+      order.farmer._id.toString() !== req.user._id.toString() &&
       req.user.role !== "admin"
     ) {
       return res.status(403).json({
@@ -169,8 +173,91 @@ exports.updateOrderStatus = async (req, res) => {
       });
     }
 
+    // Update status
+    const oldStatus = order.status;
     order.status = status;
+
+    // Auto-update to completed when delivered (Requirement 11.8)
+    if (status === "delivered") {
+      order.status = "completed";
+    }
+
+    // Update tracking info if provided
+    if (trackingInfo) {
+      if (!order.trackingInfo) {
+        order.trackingInfo = [];
+      }
+      order.trackingInfo.push({
+        status: trackingInfo.status || status,
+        location: trackingInfo.location || "",
+        timestamp: new Date(),
+      });
+    }
+
+    // Update delivery date when order is shipped
+    if (status === "shipped" && deliveryDate) {
+      order.deliveryDate = new Date(deliveryDate);
+    }
+
     await order.save();
+
+    // Send notification to consumer about status change
+    try {
+      const notification = await Notification.create({
+        user: order.consumer._id,
+        type: "order",
+        title: `Order ${order.orderNumber} ${order.status}`,
+        message: `Your order has been ${order.status}. ${
+          status === "shipped" && order.deliveryDate
+            ? `Expected delivery: ${order.deliveryDate.toLocaleDateString()}`
+            : ""
+        }`,
+        link: `/orders/${order._id}`,
+        metadata: {
+          orderId: order._id,
+          orderNumber: order.orderNumber,
+          status: order.status,
+          oldStatus,
+        },
+      });
+
+      // Emit real-time notification if user is online
+      emitToUser(order.consumer._id.toString(), "notification:new", {
+        notification,
+      });
+    } catch (notifError) {
+      console.error("Error creating notification:", notifError);
+      // Don't fail the request if notification fails
+    }
+
+    // Send review prompt notification when order is completed (Requirement 11.8)
+    if (status === "delivered" || order.status === "completed") {
+      try {
+        // Get product names for the review prompt
+        const productNames = order.items.map(item => item.name).join(", ");
+
+        const reviewNotification = await Notification.create({
+          user: order.consumer._id,
+          type: "review",
+          title: "How was your order?",
+          message: `Please share your experience with ${productNames}`,
+          link: `/orders/${order._id}/review`,
+          metadata: {
+            orderId: order._id,
+            orderNumber: order.orderNumber,
+            productIds: order.items.map(item => item.product),
+          },
+        });
+
+        // Emit real-time notification if user is online
+        emitToUser(order.consumer._id.toString(), "notification:new", {
+          notification: reviewNotification,
+        });
+      } catch (reviewNotifError) {
+        console.error("Error creating review notification:", reviewNotifError);
+        // Don't fail the request if notification fails
+      }
+    }
 
     res.json({
       success: true,
@@ -198,6 +285,143 @@ exports.getAllOrders = async (req, res) => {
       success: true,
       count: orders.length,
       data: orders,
+    });
+  } catch (error) {
+    console.error(error);
+    res
+      .status(500)
+      .json({ success: false, message: "Server error", error: error.message });
+  }
+};
+
+// @desc    Reorder from existing order
+// @route   POST /api/orders/reorder/:id
+// @access  Private (Consumer only)
+exports.reorderFromOrder = async (req, res) => {
+  try {
+    const originalOrder = await Order.findById(req.params.id)
+      .populate("items.product");
+
+    if (!originalOrder) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Original order not found" });
+    }
+
+    // Verify the consumer owns this order
+    if (originalOrder.consumer.toString() !== req.user._id.toString()) {
+      return res.status(403).json({
+        success: false,
+        message: "Not authorized to reorder this order",
+      });
+    }
+
+    // Validate all products are still available
+    const items = [];
+    let subtotal = 0;
+
+    for (const item of originalOrder.items) {
+      const product = await Product.findById(item.product._id);
+      
+      if (!product) {
+        return res.status(404).json({
+          success: false,
+          message: `Product ${item.name} is no longer available`,
+        });
+      }
+
+      if (!product.inStock || product.quantityAvailable < item.quantity) {
+        return res.status(400).json({
+          success: false,
+          message: `Not enough quantity available for ${product.name}. Available: ${product.quantityAvailable}`,
+        });
+      }
+
+      // Use current price (may have changed)
+      const itemTotal = product.price * item.quantity;
+      subtotal += itemTotal;
+
+      items.push({
+        product: product._id,
+        name: product.name,
+        quantity: item.quantity,
+        price: product.price,
+        unit: product.unit,
+      });
+    }
+
+    // Calculate totals (reuse same delivery fee and tax calculation)
+    const deliveryFee = originalOrder.deliveryFee || 0;
+    const tax = originalOrder.tax || 0;
+    const totalAmount = subtotal + deliveryFee + tax;
+
+    // Create new order
+    const newOrder = await Order.create({
+      consumer: req.user._id,
+      farmer: originalOrder.farmer,
+      items,
+      subtotal,
+      deliveryFee,
+      tax,
+      totalAmount,
+      deliveryAddress: originalOrder.deliveryAddress,
+      paymentMethod: originalOrder.paymentMethod,
+      notes: `Reorder from ${originalOrder.orderNumber}`,
+    });
+
+    // Populate the new order
+    await newOrder.populate("farmer", "name");
+    await newOrder.populate("items.product", "name images");
+
+    res.status(201).json({
+      success: true,
+      message: "Order created successfully from previous order",
+      data: newOrder,
+    });
+  } catch (error) {
+    console.error(error);
+    res
+      .status(500)
+      .json({ success: false, message: "Server error", error: error.message });
+  }
+};
+
+// @desc    Get order tracking info
+// @route   GET /api/orders/:id/tracking
+// @access  Private
+exports.getOrderTracking = async (req, res) => {
+  try {
+    const order = await Order.findById(req.params.id)
+      .select("orderNumber status trackingInfo deliveryDate consumer farmer")
+      .populate("consumer", "name")
+      .populate("farmer", "name");
+
+    if (!order) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Order not found" });
+    }
+
+    // Verify authorization
+    if (
+      order.consumer._id.toString() !== req.user._id.toString() &&
+      order.farmer._id.toString() !== req.user._id.toString() &&
+      req.user.role !== "admin"
+    ) {
+      return res.status(403).json({
+        success: false,
+        message: "Not authorized to view this order tracking",
+      });
+    }
+
+    res.json({
+      success: true,
+      data: {
+        orderNumber: order.orderNumber,
+        status: order.status,
+        trackingInfo: order.trackingInfo || [],
+        deliveryDate: order.deliveryDate,
+      },
     });
   } catch (error) {
     console.error(error);

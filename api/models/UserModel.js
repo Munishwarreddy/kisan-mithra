@@ -34,15 +34,28 @@ const UserSchema = new mongoose.Schema(
         return this.role === "farmer";
       },
     },
+    photo: {
+      type: String,
+    },
     address: {
       street: String,
       city: String,
       state: String,
-      zipCode: String,
+      pincode: String,
+      country: String,
+      zipCode: String, // Keep for backward compatibility
       coordinates: {
         lat: Number,
         lng: Number,
       },
+    },
+    isActive: {
+      type: Boolean,
+      default: true,
+    },
+    isVerified: {
+      type: Boolean,
+      default: false,
     },
     createdAt: {
       type: Date,
@@ -68,5 +81,12 @@ UserSchema.pre("save", async function (next) {
 UserSchema.methods.matchPassword = async function (enteredPassword) {
   return await bcrypt.compare(enteredPassword, this.password);
 };
+
+// Indexes
+UserSchema.index({ email: 1 }, { unique: true });
+UserSchema.index({ role: 1 });
+UserSchema.index({ isActive: 1 });
+// Text index for search (farmer names)
+UserSchema.index({ name: 'text' });
 
 module.exports = mongoose.model("User", UserSchema);

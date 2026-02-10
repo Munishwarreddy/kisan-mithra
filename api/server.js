@@ -1,12 +1,33 @@
 const express = require('express');
+const http = require('http');
 const cors = require('cors');
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
+const { initializeSubscriptionAutomation } = require('./services/subscriptionService');
+const { initializeContractAutomation } = require('./services/contractService');
+const { initializeSocketIO, setSocketIO } = require('./services/socketService');
 
 // Load environment variables
 dotenv.config();
 
+// Import routes
+const authRoutes = require('./routes/authRoutes');
+const userRoutes = require('./routes/userRoutes');
+const productRoutes = require('./routes/productRoutes');
+const orderRoutes = require('./routes/orderRoutes');
+const categoryRoutes = require('./routes/categoryRoutes');
+const messageRoutes = require('./routes/messageRoutes');
+const subscriptionRoutes = require('./routes/subscriptionRoutes');
+const contractRoutes = require('./routes/contractRoutes');
+const reviewRoutes = require('./routes/reviewRoutes');
+const wishlistRoutes = require('./routes/wishlistRoutes');
+const savedFarmerRoutes = require('./routes/savedFarmerRoutes');
+const notificationRoutes = require('./routes/notificationRoutes');
+const searchRoutes = require('./routes/searchRoutes');
+const paymentRoutes = require('./routes/paymentRoutes');
+
 const app = express();
+const server = http.createServer(app);
 const PORT = process.env.PORT || 5000;
 
 // Middleware
@@ -16,6 +37,23 @@ app.use(cors({
 }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// Database connection
+mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/kisanmithra', {
+  useNewUrlParser: true,
+  useUnifiedTopology: true,
+})
+.then(() => {
+  console.log('✅ MongoDB connected successfully');
+  // Initialize subscription automation after database connection
+  initializeSubscriptionAutomation();
+  // Initialize contract automation after database connection
+  initializeContractAutomation();
+  // Initialize Socket.io after database connection
+  const io = initializeSocketIO(server);
+  setSocketIO(io);
+})
+.catch((err) => console.error('❌ MongoDB connection error:', err));
 
 // Basic routes
 app.get('/', (req, res) => {
@@ -35,59 +73,21 @@ app.get('/api/test', (req, res) => {
   });
 });
 
-// Auth routes (simplified for now)
-app.post('/api/auth/register', (req, res) => {
-  const { name, email, password, role } = req.body;
-  
-  // Basic validation
-  if (!name || !email || !password) {
-    return res.status(400).json({
-      success: false,
-      message: 'Please provide name, email, and password'
-    });
-  }
-
-  // Mock response for now
-  res.status(201).json({
-    success: true,
-    message: 'User registered successfully',
-    data: {
-      user: {
-        id: 'mock_id_' + Date.now(),
-        name,
-        email,
-        role: role || 'consumer',
-        createdAt: new Date().toISOString()
-      }
-    }
-  });
-});
-
-app.post('/api/auth/login', (req, res) => {
-  const { email, password } = req.body;
-  
-  if (!email || !password) {
-    return res.status(400).json({
-      success: false,
-      message: 'Please provide email and password'
-    });
-  }
-
-  // Mock response for now
-  res.status(200).json({
-    success: true,
-    message: 'Login successful',
-    data: {
-      token: 'mock_token_' + Date.now(),
-      user: {
-        id: 'mock_id_' + Date.now(),
-        name: 'Test User',
-        email,
-        role: 'consumer'
-      }
-    }
-  });
-});
+// API Routes with role-based authorization
+app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
+app.use('/api/products', productRoutes);
+app.use('/api/orders', orderRoutes);
+app.use('/api/categories', categoryRoutes);
+app.use('/api/messages', messageRoutes);
+app.use('/api/subscriptions', subscriptionRoutes);
+app.use('/api/contracts', contractRoutes);
+app.use('/api', reviewRoutes);
+app.use('/api/wishlist', wishlistRoutes);
+app.use('/api/farmers', savedFarmerRoutes);
+app.use('/api/notifications', notificationRoutes);
+app.use('/api/search', searchRoutes);
+app.use('/api/payments', paymentRoutes);
 
 // Error handling middleware
 app.use((err, req, res, next) => {
@@ -108,9 +108,10 @@ app.use((req, res) => {
 });
 
 // Start server
-app.listen(PORT, () => {
+server.listen(PORT, () => {
   console.log(`🚀 KisanMithra API Server running on port ${PORT}`);
   console.log(`📱 Environment: ${process.env.NODE_ENV || 'development'}`);
   console.log(`🌐 Base URL: http://localhost:${PORT}`);
   console.log(`🔗 API Health: http://localhost:${PORT}/api/test`);
+  console.log(`🔌 Socket.io: Ready for real-time connections`);
 });

@@ -1,5 +1,7 @@
 const Product = require("../models/ProductModel");
 const User = require("../models/UserModel");
+const SavedFarmer = require("../models/SavedFarmerModel");
+const Notification = require("../models/NotificationModel");
 
 // @desc    Create a product
 // @route   POST /api/products
@@ -10,9 +12,47 @@ exports.createProduct = async (req, res) => {
 
     const product = await Product.create(req.body);
 
+    // Send response immediately without waiting for notifications
     res.status(201).json({
       success: true,
       data: product,
+    });
+
+    // Handle notifications asynchronously (non-blocking)
+    // This runs after the response is sent
+    setImmediate(async () => {
+      try {
+        // Find all consumers who have saved this farmer
+        const savedFarmerDocs = await SavedFarmer.find({
+          'farmers.farmer': req.user._id
+        }).select('consumer');
+
+        if (savedFarmerDocs.length > 0) {
+          // Get farmer name for notification
+          const farmer = await User.findById(req.user._id).select('name');
+          const farmerName = farmer ? farmer.name : 'A farmer';
+
+          // Create notifications for each consumer who saved this farmer
+          const notifications = savedFarmerDocs.map(doc => ({
+            user: doc.consumer,
+            type: 'product',
+            title: `New Product from ${farmerName}`,
+            message: `${farmerName} has added a new product: ${product.name}`,
+            link: `/products/${product._id}`,
+            metadata: {
+              farmerId: req.user._id,
+              productId: product._id,
+              productName: product.name,
+            }
+          }));
+
+          // Bulk insert notifications
+          await Notification.insertMany(notifications);
+        }
+      } catch (notificationError) {
+        // Log error but don't affect the product creation response
+        console.error('Error creating notifications for new product:', notificationError);
+      }
     });
   } catch (error) {
     console.error(error);
@@ -22,12 +62,12 @@ exports.createProduct = async (req, res) => {
   }
 };
 
-// @desc    Get all products
+// @desc    Get all products with filtering and sorting
 // @route   GET /api/products
 // @access  Public
 exports.getAllProducts = async (req, res) => {
   try {
-    const query = {};
+    const query = { isActive: true };
 
     // Search filter by name
     if (req.query.search) {
@@ -35,24 +75,96 @@ exports.getAllProducts = async (req, res) => {
       query.$or = [{ name: searchRegex }];
     }
 
+    // Filter by category
     if (req.query.category) {
       query.category = req.query.category;
     }
 
+    // Filter by farmer
     if (req.query.farmer) {
       query.farmer = req.query.farmer;
     }
 
-    query.isActive = true;
+    // Filter by price range
+    if (req.query.minPrice || req.query.maxPrice) {
+      query.price = {};
+      if (req.query.minPrice) {
+        query.price.$gte = parseFloat(req.query.minPrice);
+      }
+      if (req.query.maxPrice) {
+        query.price.$lte = parseFloat(req.query.maxPrice);
+      }
+    }
 
-    const products = await Product.find(query)
-      .populate("farmer", "name")
+    // Filter by farming practice
+    if (req.query.farmingPractice) {
+      query.farmingPractice = req.query.farmingPractice;
+    }
+
+    // Filter by location (city or state from farmer's address)
+    // This requires a more complex query with population
+    let locationFilter = null;
+    if (req.query.location) {
+      locationFilter = req.query.location;
+    }
+
+    // Build the base query
+    let productQuery = Product.find(query)
+      .populate("farmer", "name address")
       .populate("category", "name");
+
+    // Apply sorting
+    let sortOption = {};
+    switch (req.query.sortBy) {
+      case 'price-asc':
+        sortOption = { price: 1 };
+        break;
+      case 'price-desc':
+        sortOption = { price: -1 };
+        break;
+      case 'popularity':
+        sortOption = { totalSales: -1 };
+        break;
+      case 'newest':
+        sortOption = { createdAt: -1 };
+        break;
+      case 'rating':
+        sortOption = { rating: -1 };
+        break;
+      default:
+        sortOption = { createdAt: -1 }; // Default to newest
+    }
+
+    productQuery = productQuery.sort(sortOption);
+
+    // Execute query
+    let products = await productQuery;
+
+    // Apply location filter after population (if needed)
+    if (locationFilter) {
+      const locationRegex = new RegExp(locationFilter, "i");
+      products = products.filter(product => {
+        if (!product.farmer || !product.farmer.address) return false;
+        const address = product.farmer.address;
+        return (
+          (address.city && locationRegex.test(address.city)) ||
+          (address.state && locationRegex.test(address.state))
+        );
+      });
+    }
 
     res.json({
       success: true,
       count: products.length,
       data: products,
+      filters: {
+        category: req.query.category,
+        minPrice: req.query.minPrice,
+        maxPrice: req.query.maxPrice,
+        location: req.query.location,
+        farmingPractice: req.query.farmingPractice,
+        sortBy: req.query.sortBy || 'newest'
+      }
     });
   } catch (error) {
     console.error(error);
