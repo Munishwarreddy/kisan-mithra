@@ -7,6 +7,11 @@ import orderReducer from "./slices/orderSlice"
 import messageReducer from "./slices/messageSlice"
 import farmerReducer from "./slices/farmerSlice"
 import userReducer from "./slices/userSlice"
+import subscriptionReducer from "./slices/subscriptionSlice"
+import contractReducer from "./slices/contractSlice"
+import wishlistReducer from "./slices/wishlistSlice"
+import notificationReducer from "./slices/notificationSlice"
+import savedFarmersReducer from "./slices/savedFarmersSlice"
 
 export const store = configureStore({
   reducer: {
@@ -18,5 +23,10 @@ export const store = configureStore({
     messages: messageReducer,
     farmers: farmerReducer,
     users: userReducer,
+    subscriptions: subscriptionReducer,
+    contracts: contractReducer,
+    wishlist: wishlistReducer,
+    notifications: notificationReducer,
+    savedFarmers: savedFarmersReducer,
   },
 })
