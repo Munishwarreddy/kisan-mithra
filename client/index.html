@@ -417,8 +417,16 @@
               loadingScreen.style.display = 'none';
             }
           }, 500);
-        }, 1000);
+        }, 500); // Reduced from 1000ms to 500ms
       });
+      
+      // Also hide loading screen after a maximum timeout (fallback)
+      setTimeout(function() {
+        const loadingScreen = document.getElementById('loading-screen');
+        if (loadingScreen) {
+          loadingScreen.style.display = 'none';
+        }
+      }, 3000); // Force hide after 3 seconds
       
       // Performance monitoring
       window.addEventListener('DOMContentLoaded', function() {

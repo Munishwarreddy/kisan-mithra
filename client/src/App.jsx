@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, lazy, Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
