@@ -84,6 +84,20 @@ const DashboardPage = () => {
 
         <div className="glass p-6 rounded-xl">
           <div className="flex items-center justify-between mb-4">
+            <h3 className="text-lg font-semibold">Total Products</h3>
+            <FaBox className="text-green-500 text-xl" />
+          </div>
+          <p className="text-3xl font-bold">{products.length}</p>
+          <Link
+            to="/admin/products"
+            className="text-green-500 hover:text-green-700 text-sm mt-2 inline-block"
+          >
+            Manage Products
+          </Link>
+        </div>
+
+        <div className="glass p-6 rounded-xl">
+          <div className="flex items-center justify-between mb-4">
             <h3 className="text-lg font-semibold">Total Orders</h3>
             <FaShoppingCart className="text-orange-500 text-xl" />
           </div>
@@ -93,20 +107,6 @@ const DashboardPage = () => {
             className="text-green-500 hover:text-green-700 text-sm mt-2 inline-block"
           >
             View All Orders
-          </Link>
-        </div>
-
-        <div className="glass p-6 rounded-xl">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold">Categories</h3>
-            <FaList className="text-purple-500 text-xl" />
-          </div>
-          <p className="text-3xl font-bold">{categories.length}</p>
-          <Link
-            to="/admin/categories"
-            className="text-green-500 hover:text-green-700 text-sm mt-2 inline-block"
-          >
-            Manage Categories
           </Link>
         </div>
 
@@ -122,6 +122,61 @@ const DashboardPage = () => {
             From completed orders
           </span>
         </div>
+      </div>
+
+      {/* Quick Links */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <Link
+          to="/admin/users"
+          className="glass p-6 rounded-xl hover:shadow-lg transition-shadow"
+        >
+          <div className="flex items-center space-x-3">
+            <FaUsers className="text-blue-500 text-2xl" />
+            <div>
+              <h3 className="font-semibold">User Management</h3>
+              <p className="text-sm text-gray-600">Manage all users</p>
+            </div>
+          </div>
+        </Link>
+
+        <Link
+          to="/admin/products"
+          className="glass p-6 rounded-xl hover:shadow-lg transition-shadow"
+        >
+          <div className="flex items-center space-x-3">
+            <FaBox className="text-green-500 text-2xl" />
+            <div>
+              <h3 className="font-semibold">Product Management</h3>
+              <p className="text-sm text-gray-600">Manage all products</p>
+            </div>
+          </div>
+        </Link>
+
+        <Link
+          to="/admin/reviews"
+          className="glass p-6 rounded-xl hover:shadow-lg transition-shadow"
+        >
+          <div className="flex items-center space-x-3">
+            <FaList className="text-purple-500 text-2xl" />
+            <div>
+              <h3 className="font-semibold">Review Moderation</h3>
+              <p className="text-sm text-gray-600">Moderate reviews</p>
+            </div>
+          </div>
+        </Link>
+
+        <Link
+          to="/admin/categories"
+          className="glass p-6 rounded-xl hover:shadow-lg transition-shadow"
+        >
+          <div className="flex items-center space-x-3">
+            <FaList className="text-indigo-500 text-2xl" />
+            <div>
+              <h3 className="font-semibold">Categories</h3>
+              <p className="text-sm text-gray-600">Manage categories</p>
+            </div>
+          </div>
+        </Link>
       </div>
 
       <div className="glass p-6 rounded-xl mb-8">

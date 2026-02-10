@@ -9,6 +9,7 @@ import {
 } from "../redux/slices/farmerSlice";
 import { getProducts } from "../redux/slices/productSlice";
 import { sendMessage } from "../redux/slices/messageSlice";
+import { saveFarmer, unsaveFarmer } from "../redux/slices/savedFarmersSlice";
 import ProductCard from "../components/ProductCard";
 import Loader from "../components/Loader";
 import {
@@ -22,6 +23,8 @@ import {
   FaTwitter,
   FaArrowLeft,
   FaComment,
+  FaHeart,
+  FaRegHeart,
 } from "react-icons/fa";
 
 const FarmerDetailPage = () => {
@@ -37,6 +40,9 @@ const FarmerDetailPage = () => {
     (state) => state.products
   );
   const { isAuthenticated, user } = useSelector((state) => state.auth);
+  const { farmers: savedFarmers } = useSelector((state) => state.savedFarmers);
+  
+  const isSaved = savedFarmers.some(sf => sf.farmer._id === id);
 
   useEffect(() => {
     dispatch(getFarmerProfile(id));
@@ -68,6 +74,24 @@ const FarmerDetailPage = () => {
 
     setMessage("");
     setShowMessageForm(false);
+  };
+
+  const handleSaveFarmer = () => {
+    if (!isAuthenticated) {
+      navigate("/login");
+      return;
+    }
+    
+    if (user.role !== "consumer") {
+      alert("Only consumers can save farmers");
+      return;
+    }
+    
+    if (isSaved) {
+      dispatch(unsaveFarmer(id));
+    } else {
+      dispatch(saveFarmer(id));
+    }
   };
 
   if (loading || productsLoading) {
@@ -184,9 +208,22 @@ const FarmerDetailPage = () => {
             )}
 
             {isAuthenticated && user?.role !== "farmer" && (
-              <div>
+              <div className="flex gap-4">
+                <button
+                  onClick={handleSaveFarmer}
+                  className={`flex items-center space-x-2 px-4 py-2 rounded-lg font-semibold transition-all ${
+                    isSaved
+                      ? "bg-red-500 hover:bg-red-600 text-white"
+                      : "bg-green-500 hover:bg-green-600 text-white"
+                  }`}
+                  title={isSaved ? "Unsave farmer" : "Save farmer"}
+                >
+                  {isSaved ? <FaHeart /> : <FaRegHeart />}
+                  <span>{isSaved ? "Saved" : "Save Farmer"}</span>
+                </button>
+                
                 {showMessageForm ? (
-                  <form onSubmit={handleSendMessage} className="mt-4">
+                  <form onSubmit={handleSendMessage} className="flex-1">
                     <textarea
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}

@@ -168,6 +168,62 @@ const HomePage = () => {
         </div>
       </section>
 
+      {/* How It Works Section */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-800">
+              How It Works
+            </h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              From farm to your table in three simple steps
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-5xl mx-auto">
+            {[
+              {
+                step: "01",
+                title: "Browse & Select",
+                description: "Explore fresh produce from local farmers. Filter by location, farming practices, and product type to find exactly what you need.",
+                icon: FaShoppingBasket,
+                color: "from-green-500 to-emerald-600"
+              },
+              {
+                step: "02",
+                title: "Connect with Farmers",
+                description: "Message farmers directly, learn about their practices, and build relationships. Set up subscriptions or contracts for regular deliveries.",
+                icon: FaHandshake,
+                color: "from-emerald-500 to-teal-600"
+              },
+              {
+                step: "03",
+                title: "Receive Fresh Produce",
+                description: "Get farm-fresh products delivered to your doorstep. Track your order in real-time and enjoy quality produce at fair prices.",
+                icon: FaTruck,
+                color: "from-teal-500 to-cyan-600"
+              }
+            ].map((item, index) => (
+              <div key={index} className="relative">
+                <div className="text-center">
+                  <div className={`w-20 h-20 bg-gradient-to-br ${item.color} rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-xl transform hover:scale-110 transition-transform duration-300`}>
+                    <item.icon className="text-white text-3xl" />
+                  </div>
+                  <div className="absolute top-8 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-8xl font-bold text-gray-100 -z-10">
+                    {item.step}
+                  </div>
+                  <h3 className="text-2xl font-bold mb-4 text-gray-800">{item.title}</h3>
+                  <p className="text-gray-600 leading-relaxed">{item.description}</p>
+                </div>
+                {index < 2 && (
+                  <div className="hidden md:block absolute top-10 left-full w-full h-0.5 bg-gradient-to-r from-green-300 to-transparent"></div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Stats Section */}
       <section className="py-16 bg-gradient-to-r from-green-600 to-emerald-600 text-white">
         <div className="container mx-auto px-4">
@@ -276,6 +332,53 @@ const HomePage = () => {
                 </p>
               </div>
             )}
+          </div>
+        </div>
+      </section>
+
+      {/* Farmer Stories */}
+      <section className="py-20 bg-gradient-to-br from-gray-50 to-green-50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-800">
+              Meet Our Farmers
+            </h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              Real stories of transformation and success
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {farmerLoading ? (
+              <div className="col-span-full flex justify-center py-12">
+                <Loader />
+              </div>
+            ) : farmers.length > 0 ? (
+              farmers.slice(0, 3).map((farmer) => (
+                <FarmerCard key={farmer._id} farmer={farmer} />
+              ))
+            ) : (
+              <div className="col-span-full text-center py-12">
+                <FaTractor className="text-6xl text-gray-300 mx-auto mb-4" />
+                <h3 className="text-2xl font-semibold text-gray-700 mb-2">
+                  Farmers Joining Soon
+                </h3>
+                <p className="text-gray-500">
+                  We're onboarding amazing farmers to serve you
+                </p>
+              </div>
+            )}
+          </div>
+
+          <div className="text-center mt-12">
+            <Link
+              to="/farmers"
+              className="inline-flex items-center gap-2 bg-green-600 text-white px-8 py-4 rounded-xl font-semibold hover:bg-green-700 transition-colors shadow-lg hover:shadow-xl transform hover:-translate-y-1 duration-300"
+            >
+              <FaUsers />
+              View All Farmers
+              <FaArrowRight />
+            </Link>
           </div>
         </div>
       </section>

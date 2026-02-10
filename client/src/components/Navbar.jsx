@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { logout } from "../redux/slices/authSlice";
+import { fetchNotifications } from "../redux/slices/notificationSlice";
 import {
   FaLeaf,
   FaShoppingCart,
@@ -11,6 +12,7 @@ import {
   FaTimes,
   FaUser,
   FaSignOutAlt,
+  FaBell,
 } from "react-icons/fa";
 import "../styles/animations.css";
 
@@ -23,6 +25,21 @@ const Navbar = () => {
 
   const { isAuthenticated, user } = useSelector((state) => state.auth);
   const { cartItems } = useSelector((state) => state.cart);
+  const { unreadCount } = useSelector((state) => state.notifications);
+
+  // Fetch notifications when user is authenticated
+  useEffect(() => {
+    if (isAuthenticated) {
+      dispatch(fetchNotifications());
+      
+      // Poll for new notifications every 30 seconds
+      const interval = setInterval(() => {
+        dispatch(fetchNotifications());
+      }, 30000);
+      
+      return () => clearInterval(interval);
+    }
+  }, [isAuthenticated, dispatch]);
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -91,16 +108,29 @@ const Navbar = () => {
             </Link>
 
             {isAuthenticated && user?.role === "consumer" && (
-              <Link to="/checkout" className="relative group">
-                <div className="relative">
-                  <FaShoppingCart className="text-gray-700 group-hover:text-green-500 text-2xl transition-all duration-300 transform group-hover:scale-110" />
-                  {cartItems.length > 0 && (
-                    <span className="absolute -top-2 -right-2 bg-gradient-to-r from-green-500 to-emerald-600 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center shadow-glow-green animate-pulse-3d">
-                      {cartItems.length}
-                    </span>
-                  )}
-                </div>
-              </Link>
+              <>
+                <Link to="/consumer/notifications" className="relative group">
+                  <div className="relative">
+                    <FaBell className="text-gray-700 group-hover:text-green-500 text-2xl transition-all duration-300 transform group-hover:scale-110" />
+                    {unreadCount > 0 && (
+                      <span className="absolute -top-2 -right-2 bg-gradient-to-r from-red-500 to-orange-600 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center shadow-lg animate-pulse-3d">
+                        {unreadCount > 99 ? '99+' : unreadCount}
+                      </span>
+                    )}
+                  </div>
+                </Link>
+                
+                <Link to="/checkout" className="relative group">
+                  <div className="relative">
+                    <FaShoppingCart className="text-gray-700 group-hover:text-green-500 text-2xl transition-all duration-300 transform group-hover:scale-110" />
+                    {cartItems.length > 0 && (
+                      <span className="absolute -top-2 -right-2 bg-gradient-to-r from-green-500 to-emerald-600 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center shadow-glow-green animate-pulse-3d">
+                        {cartItems.length}
+                      </span>
+                    )}
+                  </div>
+                </Link>
+              </>
             )}
 
             {isAuthenticated ? (
@@ -312,14 +342,25 @@ const Navbar = () => {
               </Link>
 
               {isAuthenticated && user?.role === "consumer" && (
-                <Link
-                  to="/checkout"
-                  className="flex items-center space-x-2 text-gray-700 hover:text-green-500 transition-colors"
-                  onClick={toggleMenu}
-                >
-                  <FaShoppingCart />
-                  <span>Cart ({cartItems.length})</span>
-                </Link>
+                <>
+                  <Link
+                    to="/consumer/notifications"
+                    className="flex items-center space-x-2 text-gray-700 hover:text-green-500 transition-colors"
+                    onClick={toggleMenu}
+                  >
+                    <FaBell />
+                    <span>Notifications {unreadCount > 0 && `(${unreadCount})`}</span>
+                  </Link>
+                  
+                  <Link
+                    to="/checkout"
+                    className="flex items-center space-x-2 text-gray-700 hover:text-green-500 transition-colors"
+                    onClick={toggleMenu}
+                  >
+                    <FaShoppingCart />
+                    <span>Cart ({cartItems.length})</span>
+                  </Link>
+                </>
               )}
               {isAuthenticated ? (
                 <>

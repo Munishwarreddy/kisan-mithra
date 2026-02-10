@@ -473,9 +473,39 @@ const CheckoutPage = () => {
                   required
                 >
                   <option value="cash">Cash on Pickup/Delivery</option>
+                  <option value="card">Credit/Debit Card (Stripe)</option>
                   <option value="bank_transfer">Bank Transfer</option>
+                  <option value="upi">UPI Payment</option>
+                  <option value="wallet">Digital Wallet</option>
                   <option value="other">Other</option>
                 </select>
+                
+                {orderDetails.paymentMethod === "card" && (
+                  <div className="mt-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                    <p className="text-sm text-blue-800 mb-2">
+                      💳 Secure payment powered by Stripe
+                    </p>
+                    <p className="text-xs text-gray-600">
+                      You will be redirected to Stripe's secure payment page after placing your order.
+                    </p>
+                  </div>
+                )}
+                
+                {orderDetails.paymentMethod === "upi" && (
+                  <div className="mt-4 p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                    <p className="text-sm text-purple-800">
+                      📱 UPI payment details will be provided after order confirmation
+                    </p>
+                  </div>
+                )}
+                
+                {orderDetails.paymentMethod === "wallet" && (
+                  <div className="mt-4 p-4 bg-indigo-50 border border-indigo-200 rounded-lg">
+                    <p className="text-sm text-indigo-800">
+                      💰 Digital wallet payment options will be shown after order confirmation
+                    </p>
+                  </div>
+                )}
               </div>
 
               <div className="mt-4">

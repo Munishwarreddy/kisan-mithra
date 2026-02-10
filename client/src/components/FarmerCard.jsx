@@ -1,8 +1,37 @@
-import { Link } from "react-router-dom";
-import { FaMapMarkerAlt, FaLeaf, FaStar, FaTractor, FaArrowRight } from "react-icons/fa";
+import { Link, useNavigate } from "react-router-dom";
+import { useSelector, useDispatch } from "react-redux";
+import { saveFarmer, unsaveFarmer } from "../redux/slices/savedFarmersSlice";
+import { FaMapMarkerAlt, FaLeaf, FaStar, FaTractor, FaArrowRight, FaHeart, FaRegHeart } from "react-icons/fa";
 import "../styles/animations.css";
 
 const FarmerCard = ({ farmer }) => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const { isAuthenticated, user } = useSelector((state) => state.auth);
+  const { farmers: savedFarmers } = useSelector((state) => state.savedFarmers);
+  
+  const isSaved = savedFarmers.some(sf => sf.farmer._id === farmer._id);
+
+  const handleSaveFarmer = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    if (!isAuthenticated) {
+      navigate("/login");
+      return;
+    }
+    
+    if (user.role !== "consumer") {
+      alert("Only consumers can save farmers");
+      return;
+    }
+    
+    if (isSaved) {
+      dispatch(unsaveFarmer(farmer._id));
+    } else {
+      dispatch(saveFarmer(farmer._id));
+    }
+  };
   return (
     <div className="group relative bg-white/80 backdrop-blur-xl rounded-3xl shadow-3d hover:shadow-3d-hover transition-all duration-500 border border-white/20 overflow-hidden transform hover:-translate-y-2">
       {/* Gradient Overlay on Hover */}
@@ -10,6 +39,19 @@ const FarmerCard = ({ farmer }) => {
       
       {/* Animated Background Blob */}
       <div className="absolute -top-10 -right-10 w-32 h-32 bg-gradient-to-br from-green-200 to-emerald-300 rounded-full blur-3xl opacity-20 group-hover:opacity-40 transition-opacity duration-500"></div>
+      
+      {/* Save Farmer Button */}
+      <button
+        onClick={handleSaveFarmer}
+        className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-110 z-20"
+        title={isSaved ? "Unsave farmer" : "Save farmer"}
+      >
+        {isSaved ? (
+          <FaHeart className="text-red-500 text-lg" />
+        ) : (
+          <FaRegHeart className="text-gray-600 text-lg hover:text-red-500 transition-colors" />
+        )}
+      </button>
       
       <div className="relative z-10 p-6">
         {/* Header Section */}

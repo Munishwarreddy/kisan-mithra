@@ -1,12 +1,42 @@
-import { Link } from "react-router-dom";
-import { FaShoppingCart, FaLeaf, FaStar, FaArrowRight, FaCheckCircle } from "react-icons/fa";
+import { Link, useNavigate } from "react-router-dom";
+import { useSelector, useDispatch } from "react-redux";
+import { addToWishlist, removeFromWishlist } from "../redux/slices/wishlistSlice";
+import { FaShoppingCart, FaLeaf, FaStar, FaArrowRight, FaCheckCircle, FaHeart, FaRegHeart } from "react-icons/fa";
 import { placeholder } from "../assets";
 import "../styles/animations.css";
 
 const ProductCard = ({ product }) => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const { isAuthenticated, user } = useSelector((state) => state.auth);
+  const { items: wishlistItems } = useSelector((state) => state.wishlist);
+  
+  const isInWishlist = wishlistItems.some(item => item.product._id === product._id);
+
   const handleImageError = (e) => {
     e.target.onerror = null;
     e.target.src = placeholder;
+  };
+
+  const handleWishlistToggle = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    if (!isAuthenticated) {
+      navigate("/login");
+      return;
+    }
+    
+    if (user.role !== "consumer") {
+      alert("Only consumers can add items to wishlist");
+      return;
+    }
+    
+    if (isInWishlist) {
+      dispatch(removeFromWishlist(product._id));
+    } else {
+      dispatch(addToWishlist(product._id));
+    }
   };
 
   return (
@@ -49,6 +79,19 @@ const ProductCard = ({ product }) => {
             </span>
           )}
         </div>
+        
+        {/* Wishlist Button */}
+        <button
+          onClick={handleWishlistToggle}
+          className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-110 z-10"
+          title={isInWishlist ? "Remove from wishlist" : "Add to wishlist"}
+        >
+          {isInWishlist ? (
+            <FaHeart className="text-red-500 text-lg" />
+          ) : (
+            <FaRegHeart className="text-gray-600 text-lg hover:text-red-500 transition-colors" />
+          )}
+        </button>
 
         {/* Quick View Button */}
         <div className="absolute bottom-3 left-1/2 transform -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">

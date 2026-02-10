@@ -9,6 +9,8 @@ import {
 } from "../redux/slices/productSlice";
 import { addToCart } from "../redux/slices/cartSlice";
 import { sendMessage } from "../redux/slices/messageSlice";
+import { addToWishlist, removeFromWishlist } from "../redux/slices/wishlistSlice";
+import { createSubscription } from "../redux/slices/subscriptionSlice";
 import Loader from "../components/Loader";
 import {
   FaLeaf,
@@ -17,6 +19,10 @@ import {
   FaUser,
   FaComment,
   FaArrowLeft,
+  FaHeart,
+  FaRegHeart,
+  FaSync,
+  FaTimes,
 } from "react-icons/fa";
 import { placeholder } from "../assets";
 
@@ -29,10 +35,19 @@ const ProductDetailPage = () => {
   const [activeImage, setActiveImage] = useState(0);
   const [showMessageForm, setShowMessageForm] = useState(false);
   const [message, setMessage] = useState("");
+  const [showSubscriptionModal, setShowSubscriptionModal] = useState(false);
+  const [subscriptionData, setSubscriptionData] = useState({
+    frequency: "weekly",
+    quantity: 1,
+    startDate: new Date().toISOString().split('T')[0],
+  });
 
   const { product, loading, error } = useSelector((state) => state.products);
   const { isAuthenticated, user } = useSelector((state) => state.auth);
   const { cartItems, farmerId } = useSelector((state) => state.cart);
+  const { items: wishlistItems } = useSelector((state) => state.wishlist);
+  
+  const isInWishlist = wishlistItems.some(item => item.product._id === product?._id);
 
   useEffect(() => {
     dispatch(getProductDetails(id));
@@ -92,6 +107,53 @@ const ProductDetailPage = () => {
 
     setMessage("");
     setShowMessageForm(false);
+  };
+
+  const handleWishlistToggle = () => {
+    if (!isAuthenticated) {
+      navigate("/login");
+      return;
+    }
+    
+    if (user.role !== "consumer") {
+      alert("Only consumers can add items to wishlist");
+      return;
+    }
+    
+    if (isInWishlist) {
+      dispatch(removeFromWishlist(product._id));
+    } else {
+      dispatch(addToWishlist(product._id));
+    }
+  };
+
+  const handleSubscriptionSubmit = (e) => {
+    e.preventDefault();
+    
+    if (!isAuthenticated) {
+      navigate("/login");
+      return;
+    }
+    
+    if (user.role !== "consumer") {
+      alert("Only consumers can create subscriptions");
+      return;
+    }
+    
+    dispatch(createSubscription({
+      product: product._id,
+      ...subscriptionData,
+    })).then((result) => {
+      if (result.type === "subscriptions/create/fulfilled") {
+        alert("Subscription created successfully!");
+        setShowSubscriptionModal(false);
+        setSubscriptionData({
+          frequency: "weekly",
+          quantity: 1,
+          startDate: new Date().toISOString().split('T')[0],
+        });
+      }
+    });
   };
 
   const handleImageError = (e) => {
@@ -239,42 +301,71 @@ const ProductDetailPage = () => {
           </div>
 
           {user?.role !== "farmer" && (
-            <div className="flex flex-col sm:flex-row gap-4 mb-6">
-              <div className="w-full sm:w-1/3">
-                <label
-                  htmlFor="quantity"
-                  className="block text-sm font-medium text-gray-700 mb-1"
-                >
-                  Quantity
-                </label>
-                <input
-                  type="number"
-                  id="quantity"
-                  min="1"
-                  max={product.quantityAvailable}
-                  value={quantity}
-                  onChange={handleQuantityChange}
-                  className="form-input pl-3"
-                />
+            <>
+              <div className="flex flex-col sm:flex-row gap-4 mb-6">
+                <div className="w-full sm:w-1/4">
+                  <label
+                    htmlFor="quantity"
+                    className="block text-sm font-medium text-gray-700 mb-1"
+                  >
+                    Quantity
+                  </label>
+                  <input
+                    type="number"
+                    id="quantity"
+                    min="1"
+                    max={product.quantityAvailable}
+                    value={quantity}
+                    onChange={handleQuantityChange}
+                    className="form-input pl-3"
+                  />
+                </div>
+                <div className="w-full sm:w-1/2">
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    &nbsp;
+                  </label>
+                  <button
+                    onClick={handleAddToCart}
+                    className="w-full btn btn-primary flex items-center justify-center space-x-2"
+                    disabled={product.quantityAvailable === 0}
+                  >
+                    <FaShoppingCart />
+                    <span>
+                      {product.quantityAvailable === 0
+                        ? "Out of Stock"
+                        : "Add to Cart"}
+                    </span>
+                  </button>
+                </div>
+                <div className="w-full sm:w-1/4">
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    &nbsp;
+                  </label>
+                  <button
+                    onClick={handleWishlistToggle}
+                    className={`w-full btn flex items-center justify-center space-x-2 ${
+                      isInWishlist 
+                        ? "bg-red-500 hover:bg-red-600 text-white" 
+                        : "btn-outline"
+                    }`}
+                    title={isInWishlist ? "Remove from wishlist" : "Add to wishlist"}
+                  >
+                    {isInWishlist ? <FaHeart /> : <FaRegHeart />}
+                    <span>{isInWishlist ? "Saved" : "Save"}</span>
+                  </button>
+                </div>
               </div>
-              <div className="w-full sm:w-2/3">
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  &nbsp;
-                </label>
+              
+              <div className="mb-6">
                 <button
-                  onClick={handleAddToCart}
-                  className="w-full btn btn-primary flex items-center justify-center space-x-2"
-                  disabled={product.quantityAvailable === 0}
+                  onClick={() => setShowSubscriptionModal(true)}
+                  className="w-full btn bg-purple-500 hover:bg-purple-600 text-white flex items-center justify-center space-x-2"
                 >
-                  <FaShoppingCart />
-                  <span>
-                    {product.quantityAvailable === 0
-                      ? "Out of Stock"
-                      : "Add to Cart"}
-                  </span>
+                  <FaSync />
+                  <span>Subscribe for Regular Delivery</span>
                 </button>
               </div>
-            </div>
+            </>
           )}
 
           {isAuthenticated && user?.role !== "farmer" && (
@@ -322,6 +413,97 @@ const ProductDetailPage = () => {
           )}
         </div>
       </div>
+      
+      {/* Subscription Modal */}
+      {showSubscriptionModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg max-w-md w-full p-6">
+            <div className="flex justify-between items-center mb-4">
+              <h3 className="text-xl font-bold text-gray-800">Create Subscription</h3>
+              <button
+                onClick={() => setShowSubscriptionModal(false)}
+                className="text-gray-500 hover:text-gray-700"
+              >
+                <FaTimes className="text-xl" />
+              </button>
+            </div>
+            
+            <form onSubmit={handleSubscriptionSubmit}>
+              <div className="mb-4">
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Delivery Frequency
+                </label>
+                <select
+                  value={subscriptionData.frequency}
+                  onChange={(e) => setSubscriptionData({...subscriptionData, frequency: e.target.value})}
+                  className="form-input pl-3"
+                  required
+                >
+                  <option value="weekly">Weekly</option>
+                  <option value="biweekly">Bi-weekly</option>
+                  <option value="monthly">Monthly</option>
+                </select>
+              </div>
+              
+              <div className="mb-4">
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Quantity per Delivery
+                </label>
+                <input
+                  type="number"
+                  min="1"
+                  value={subscriptionData.quantity}
+                  onChange={(e) => setSubscriptionData({...subscriptionData, quantity: Number(e.target.value)})}
+                  className="form-input pl-3"
+                  required
+                />
+              </div>
+              
+              <div className="mb-4">
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Start Date
+                </label>
+                <input
+                  type="date"
+                  min={new Date().toISOString().split('T')[0]}
+                  value={subscriptionData.startDate}
+                  onChange={(e) => setSubscriptionData({...subscriptionData, startDate: e.target.value})}
+                  className="form-input pl-3"
+                  required
+                />
+              </div>
+              
+              <div className="bg-gray-50 rounded-lg p-4 mb-4">
+                <p className="text-sm text-gray-600 mb-2">
+                  <strong>Product:</strong> {product.name}
+                </p>
+                <p className="text-sm text-gray-600 mb-2">
+                  <strong>Price per delivery:</strong> ₹{(product.price * subscriptionData.quantity).toFixed(2)}
+                </p>
+                <p className="text-sm text-gray-600">
+                  <strong>Next delivery:</strong> {new Date(subscriptionData.startDate).toLocaleDateString()}
+                </p>
+              </div>
+              
+              <div className="flex space-x-3">
+                <button
+                  type="submit"
+                  className="flex-1 btn btn-primary"
+                >
+                  Create Subscription
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowSubscriptionModal(false)}
+                  className="flex-1 btn btn-outline"
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

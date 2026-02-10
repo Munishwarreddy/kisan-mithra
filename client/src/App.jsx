@@ -1,80 +1,97 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, lazy, Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { loadUser } from "./redux/slices/authSlice";
+import { fetchWishlist } from "./redux/slices/wishlistSlice";
+import { fetchSavedFarmers } from "./redux/slices/savedFarmersSlice";
 import Layout from "./components/Layout";
 import PrivateRoute from "./components/PrivateRoute";
 import AdminRoute from "./components/AdminRoute";
 import FarmerRoute from "./components/FarmerRoute";
 import ConsumerRoute from "./components/ConsumerRoute";
 import ScrollToTop from "./components/ScrollToTop";
+import Loader from "./components/Loader";
 
-// Public Pages
+// Public Pages (loaded immediately)
 import HomePage from "./pages/HomePage";
-import AboutPage from "./pages/AboutPage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
-import FarmersPage from "./pages/FarmersPage";
-import FarmerDetailPage from "./pages/FarmerDetailPage";
-import ProductsPage from "./pages/ProductsPage";
-import ProductDetailPage from "./pages/ProductDetailPage";
-import NotFoundPage from "./pages/NotFoundPage";
+
+// Lazy-loaded pages for better performance
+const AboutPage = lazy(() => import("./pages/AboutPage"));
+const FarmersPage = lazy(() => import("./pages/FarmersPage"));
+const FarmerDetailPage = lazy(() => import("./pages/FarmerDetailPage"));
+const ProductsPage = lazy(() => import("./pages/ProductsPage"));
+const ProductDetailPage = lazy(() => import("./pages/ProductDetailPage"));
+const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
 // Protected Pages
-import ProfilePage from "./pages/ProfilePage";
-import MessagesPage from "./pages/MessagesPage";
-import ConversationPage from "./pages/ConversationPage";
-import OrdersPage from "./pages/OrdersPage";
-import OrderDetailPage from "./pages/OrderDetailPage";
-import CheckoutPage from "./pages/CheckoutPage";
-import ContractsPage from "./pages/ContractsPage";
-import CreateContractPage from "./pages/CreateContractPage";
+const ProfilePage = lazy(() => import("./pages/ProfilePage"));
+const MessagesPage = lazy(() => import("./pages/MessagesPage"));
+const ConversationPage = lazy(() => import("./pages/ConversationPage"));
+const OrdersPage = lazy(() => import("./pages/OrdersPage"));
+const OrderDetailPage = lazy(() => import("./pages/OrderDetailPage"));
+const CheckoutPage = lazy(() => import("./pages/CheckoutPage"));
+const ContractsPage = lazy(() => import("./pages/ContractsPage"));
+const CreateContractPage = lazy(() => import("./pages/CreateContractPage"));
 
 // Consumer Pages
-import ConsumerDashboardPage from "./pages/consumer/DashboardPage";
-import WishlistPage from "./pages/consumer/WishlistPage";
-import RecommendationsPage from "./pages/consumer/RecommendationsPage";
-import SavedFarmersPage from "./pages/consumer/SavedFarmersPage";
-import OrderHistoryPage from "./pages/consumer/OrderHistoryPage";
-import NotificationsPage from "./pages/consumer/NotificationsPage";
-import SubscriptionPage from "./pages/consumer/SubscriptionPage";
+const ConsumerDashboardPage = lazy(() => import("./pages/consumer/DashboardPage"));
+const WishlistPage = lazy(() => import("./pages/consumer/WishlistPage"));
+const RecommendationsPage = lazy(() => import("./pages/consumer/RecommendationsPage"));
+const SavedFarmersPage = lazy(() => import("./pages/consumer/SavedFarmersPage"));
+const OrderHistoryPage = lazy(() => import("./pages/consumer/OrderHistoryPage"));
+const NotificationsPage = lazy(() => import("./pages/consumer/NotificationsPage"));
+const SubscriptionPage = lazy(() => import("./pages/consumer/SubscriptionPage"));
 
 // Farmer Pages
-import FarmerDashboardPage from "./pages/farmer/DashboardPage";
-import FarmerProductsPage from "./pages/farmer/ProductsPage";
-import FarmerAddProductPage from "./pages/farmer/AddProductPage";
-import FarmerEditProductPage from "./pages/farmer/EditProductPage";
-import FarmerOrdersPage from "./pages/farmer/OrdersPage";
-import FarmerProfilePage from "./pages/farmer/ProfilePage";
+const FarmerDashboardPage = lazy(() => import("./pages/farmer/DashboardPage"));
+const FarmerProductsPage = lazy(() => import("./pages/farmer/ProductsPage"));
+const FarmerAddProductPage = lazy(() => import("./pages/farmer/AddProductPage"));
+const FarmerEditProductPage = lazy(() => import("./pages/farmer/EditProductPage"));
+const FarmerOrdersPage = lazy(() => import("./pages/farmer/OrdersPage"));
+const FarmerProfilePage = lazy(() => import("./pages/farmer/ProfilePage"));
 
 // Admin Pages
-import AdminDashboardPage from "./pages/admin/DashboardPage";
-import AdminUsersPage from "./pages/admin/UsersPage";
-import AdminCategoriesPage from "./pages/admin/CategoriesPage";
-import AdminOrdersPage from "./pages/admin/OrdersPage";
+const AdminDashboardPage = lazy(() => import("./pages/admin/DashboardPage"));
+const AdminUsersPage = lazy(() => import("./pages/admin/UsersPage"));
+const AdminCategoriesPage = lazy(() => import("./pages/admin/CategoriesPage"));
+const AdminOrdersPage = lazy(() => import("./pages/admin/OrdersPage"));
+const AdminProductsPage = lazy(() => import("./pages/admin/ProductsPage"));
+const AdminReviewsPage = lazy(() => import("./pages/admin/ReviewsPage"));
 
 function App() {
   const dispatch = useDispatch();
+  const { isAuthenticated, user } = useSelector((state) => state.auth);
 
   useEffect(() => {
     dispatch(loadUser());
   }, [dispatch]);
 
+  // Fetch wishlist and saved farmers when user is authenticated as consumer
+  useEffect(() => {
+    if (isAuthenticated && user?.role === "consumer") {
+      dispatch(fetchWishlist());
+      dispatch(fetchSavedFarmers());
+    }
+  }, [isAuthenticated, user, dispatch]);
+
   return (
     <>
       <ScrollToTop />
-      <Routes>
-        <Route path="/" element={<Layout />}>
-          <Route index element={<HomePage />} />
-          <Route path="about" element={<AboutPage />} />
-          <Route path="login" element={<LoginPage />} />
-          <Route path="register" element={<RegisterPage />} />
-          <Route path="farmers" element={<FarmersPage />} />
-          <Route path="farmers/:id" element={<FarmerDetailPage />} />
-          <Route path="products" element={<ProductsPage />} />
-          <Route path="products/:id" element={<ProductDetailPage />} />
+      <Suspense fallback={<Loader />}>
+        <Routes>
+          <Route path="/" element={<Layout />}>
+            <Route index element={<HomePage />} />
+            <Route path="about" element={<AboutPage />} />
+            <Route path="login" element={<LoginPage />} />
+            <Route path="register" element={<RegisterPage />} />
+            <Route path="farmers" element={<FarmersPage />} />
+            <Route path="farmers/:id" element={<FarmerDetailPage />} />
+            <Route path="products" element={<ProductsPage />} />
+            <Route path="products/:id" element={<ProductDetailPage />} />
 
           {/* Protected Routes */}
           <Route element={<PrivateRoute />}>
@@ -119,6 +136,8 @@ function App() {
           <Route element={<AdminRoute />}>
             <Route path="admin/dashboard" element={<AdminDashboardPage />} />
             <Route path="admin/users" element={<AdminUsersPage />} />
+            <Route path="admin/products" element={<AdminProductsPage />} />
+            <Route path="admin/reviews" element={<AdminReviewsPage />} />
             <Route path="admin/categories" element={<AdminCategoriesPage />} />
             <Route path="admin/orders" element={<AdminOrdersPage />} />
           </Route>
@@ -127,6 +146,7 @@ function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
+      </Suspense>
     </>
   );
 }
