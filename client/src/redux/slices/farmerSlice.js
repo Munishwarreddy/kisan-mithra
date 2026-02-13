@@ -1,15 +1,28 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit"
 import axios from "axios"
 import { toast } from "react-toastify"
+import { allFarmers as mockFarmers } from "../../data/mockData"
 
 const API_URL = import.meta.env.VITE_API_URL
+const USE_MOCK_DATA = true; // Set to false when API is ready
 
 // Get all farmers
 export const getAllFarmers = createAsyncThunk("farmers/getAllFarmers", async (_, { rejectWithValue }) => {
   try {
+    // Use mock data if enabled
+    if (USE_MOCK_DATA) {
+      await new Promise(resolve => setTimeout(resolve, 500));
+      return { data: mockFarmers };
+    }
+
     const { data } = await axios.get(`${API_URL}/users/farmers`)
     return data
   } catch (error) {
+    // Fallback to mock data on error
+    if (!USE_MOCK_DATA) {
+      console.log("API failed, using mock data");
+      return { data: mockFarmers };
+    }
     const message = error.response && error.response.data.message ? error.response.data.message : error.message
     return rejectWithValue(message)
   }
@@ -18,9 +31,26 @@ export const getAllFarmers = createAsyncThunk("farmers/getAllFarmers", async (_,
 // Get farmer profile
 export const getFarmerProfile = createAsyncThunk("farmers/getFarmerProfile", async (id, { rejectWithValue }) => {
   try {
+    // Use mock data if enabled
+    if (USE_MOCK_DATA) {
+      await new Promise(resolve => setTimeout(resolve, 300));
+      const farmer = mockFarmers.find(f => f._id === id);
+      if (farmer) {
+        return { data: farmer };
+      }
+      return rejectWithValue("Farmer not found");
+    }
+
     const { data } = await axios.get(`${API_URL}/users/farmers/${id}`)
     return data
   } catch (error) {
+    // Fallback to mock data on error
+    if (!USE_MOCK_DATA) {
+      const farmer = mockFarmers.find(f => f._id === id);
+      if (farmer) {
+        return { data: farmer };
+      }
+    }
     const message = error.response && error.response.data.message ? error.response.data.message : error.message
     return rejectWithValue(message)
   }

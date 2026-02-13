@@ -1,17 +1,30 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 import { toast } from "react-toastify";
+import { categories as mockCategories } from "../../data/mockData";
 
 const API_URL = import.meta.env.VITE_API_URL;
+const USE_MOCK_DATA = true; // Set to false when API is ready
 
 // Get all categories
 export const getCategories = createAsyncThunk(
   "categories/getCategories",
   async (_, { rejectWithValue }) => {
     try {
+      // Use mock data if enabled
+      if (USE_MOCK_DATA) {
+        await new Promise(resolve => setTimeout(resolve, 300));
+        return { data: mockCategories };
+      }
+
       const { data } = await axios.get(`${API_URL}/categories`);
       return data;
     } catch (error) {
+      // Fallback to mock data on error
+      if (!USE_MOCK_DATA) {
+        console.log("API failed, using mock data");
+        return { data: mockCategories };
+      }
       const message =
         error.response && error.response.data.message
           ? error.response.data.message

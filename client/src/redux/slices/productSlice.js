@@ -1,13 +1,22 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 import { toast } from "react-toastify";
+import { products as mockProducts } from "../../data/mockData";
 
 const API_URL = import.meta.env.VITE_API_URL;
+const USE_MOCK_DATA = true; // Set to false when API is ready
 
 export const getProducts = createAsyncThunk(
   "products/getProducts",
   async (params = {}, { rejectWithValue }) => {
     try {
+      // Use mock data if enabled
+      if (USE_MOCK_DATA) {
+        // Simulate API delay
+        await new Promise(resolve => setTimeout(resolve, 500));
+        return { data: mockProducts };
+      }
+
       let url = `${API_URL}/products`;
 
       if (Object.keys(params).length > 0) {
@@ -23,6 +32,11 @@ export const getProducts = createAsyncThunk(
       const { data } = await axios.get(url);
       return data;
     } catch (error) {
+      // Fallback to mock data on error
+      if (!USE_MOCK_DATA) {
+        console.log("API failed, using mock data");
+        return { data: mockProducts };
+      }
       const message =
         error.response && error.response.data.message
           ? error.response.data.message
@@ -36,9 +50,26 @@ export const getProductDetails = createAsyncThunk(
   "products/getProductDetails",
   async (id, { rejectWithValue }) => {
     try {
+      // Use mock data if enabled
+      if (USE_MOCK_DATA) {
+        await new Promise(resolve => setTimeout(resolve, 300));
+        const product = mockProducts.find(p => p._id === id);
+        if (product) {
+          return { data: product };
+        }
+        return rejectWithValue("Product not found");
+      }
+
       const { data } = await axios.get(`${API_URL}/products/${id}`);
       return data;
     } catch (error) {
+      // Fallback to mock data on error
+      if (!USE_MOCK_DATA) {
+        const product = mockProducts.find(p => p._id === id);
+        if (product) {
+          return { data: product };
+        }
+      }
       const message =
         error.response && error.response.data.message
           ? error.response.data.message
