@@ -168,58 +168,210 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* How It Works Section */}
-      <section className="py-20 bg-white">
+      {/* How KisanMithra Works Section */}
+      <section className="py-20 bg-gradient-to-b from-white to-green-50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-800">
-              How It Works
+              How KisanMithra Works
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              From farm to your table in three simple steps
+              Get started in just 4 simple steps and start trading within minutes
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-5xl mx-auto">
-            {[
-              {
-                step: "01",
-                title: "Browse & Select",
-                description: "Explore fresh produce from local farmers. Filter by location, farming practices, and product type to find exactly what you need.",
-                icon: FaShoppingBasket,
-                color: "from-green-500 to-emerald-600"
-              },
-              {
-                step: "02",
-                title: "Connect with Farmers",
-                description: "Message farmers directly, learn about their practices, and build relationships. Set up subscriptions or contracts for regular deliveries.",
-                icon: FaHandshake,
-                color: "from-emerald-500 to-teal-600"
-              },
-              {
-                step: "03",
-                title: "Receive Fresh Produce",
-                description: "Get farm-fresh products delivered to your doorstep. Track your order in real-time and enjoy quality produce at fair prices.",
-                icon: FaTruck,
-                color: "from-teal-500 to-cyan-600"
-              }
-            ].map((item, index) => (
-              <div key={index} className="relative">
-                <div className="text-center">
-                  <div className={`w-20 h-20 bg-gradient-to-br ${item.color} rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-xl transform hover:scale-110 transition-transform duration-300`}>
-                    <item.icon className="text-white text-3xl" />
-                  </div>
-                  <div className="absolute top-8 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-8xl font-bold text-gray-100 -z-10">
-                    {item.step}
-                  </div>
-                  <h3 className="text-2xl font-bold mb-4 text-gray-800">{item.title}</h3>
-                  <p className="text-gray-600 leading-relaxed">{item.description}</p>
+          <div className="max-w-6xl mx-auto space-y-16">
+            {/* Step 1 - Register Your Account */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+              <div className="order-2 lg:order-1">
+                <div className="bg-white rounded-2xl shadow-xl overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                  <img 
+                    src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop" 
+                    alt="Farmer registering on mobile"
+                    className="w-full h-80 object-cover"
+                  />
                 </div>
-                {index < 2 && (
-                  <div className="hidden md:block absolute top-10 left-full w-full h-0.5 bg-gradient-to-r from-green-300 to-transparent"></div>
-                )}
               </div>
-            ))}
+              <div className="order-1 lg:order-2">
+                <div className="inline-block bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-semibold mb-4">
+                  Step 1
+                </div>
+                <h3 className="text-3xl font-bold text-gray-800 mb-4">
+                  Register Your Account
+                </h3>
+                <p className="text-gray-600 mb-6 leading-relaxed">
+                  Create your free account as a farmer or buyer in under 2 minutes. 
+                  Provide basic details and get instant verification through our secure 
+                  KYC process.
+                </p>
+                <ul className="space-y-3">
+                  <li className="flex items-start gap-3">
+                    <FaCheckCircle className="text-green-600 mt-1 flex-shrink-0" />
+                    <span className="text-gray-700">Simple registration form with minimal details required</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <FaCheckCircle className="text-green-600 mt-1 flex-shrink-0" />
+                    <span className="text-gray-700">Aadhaar-based verification for security</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <FaCheckCircle className="text-green-600 mt-1 flex-shrink-0" />
+                    <span className="text-gray-700">Complete profile setup with farm or business details</span>
+                  </li>
+                </ul>
+                <div className="mt-6">
+                  <div className="inline-flex items-center justify-center w-16 h-16 bg-green-600 text-white rounded-full text-2xl font-bold shadow-lg">
+                    01
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Step 2 - List Your Products */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+              <div className="order-1">
+                <div className="inline-block bg-orange-100 text-orange-700 px-4 py-2 rounded-full text-sm font-semibold mb-4">
+                  Step 2
+                </div>
+                <h3 className="text-3xl font-bold text-gray-800 mb-4">
+                  List Your Products
+                </h3>
+                <p className="text-gray-600 mb-6 leading-relaxed">
+                  Farmers can easily list their produce with photos, quantities, and 
+                  prices. Our smart system helps you set competitive prices based on 
+                  current market rates.
+                </p>
+                <ul className="space-y-3">
+                  <li className="flex items-start gap-3">
+                    <FaCheckCircle className="text-orange-600 mt-1 flex-shrink-0" />
+                    <span className="text-gray-700">Upload product photos with quality descriptions</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <FaCheckCircle className="text-orange-600 mt-1 flex-shrink-0" />
+                    <span className="text-gray-700">AI-powered price recommendations for best returns</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <FaCheckCircle className="text-orange-600 mt-1 flex-shrink-0" />
+                    <span className="text-gray-700">Bulk listing options for multiple products</span>
+                  </li>
+                </ul>
+                <div className="mt-6">
+                  <div className="inline-flex items-center justify-center w-16 h-16 bg-orange-500 text-white rounded-full text-2xl font-bold shadow-lg">
+                    02
+                  </div>
+                </div>
+              </div>
+              <div className="order-2">
+                <div className="bg-white rounded-2xl shadow-xl overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                  <img 
+                    src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=600&h=400&fit=crop" 
+                    alt="Fresh vegetables on mobile app"
+                    className="w-full h-80 object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Step 3 - Connect & Negotiate */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+              <div className="order-2 lg:order-1">
+                <div className="bg-white rounded-2xl shadow-xl overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                  <img 
+                    src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=600&h=400&fit=crop" 
+                    alt="Farmers negotiating"
+                    className="w-full h-80 object-cover"
+                  />
+                </div>
+              </div>
+              <div className="order-1 lg:order-2">
+                <div className="inline-block bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-semibold mb-4">
+                  Step 3
+                </div>
+                <h3 className="text-3xl font-bold text-gray-800 mb-4">
+                  Connect & Negotiate
+                </h3>
+                <p className="text-gray-600 mb-6 leading-relaxed">
+                  Buyers browse products and connect directly with farmers. Use our 
+                  built-in chat and negotiation tools to finalize the best deal for both 
+                  parties.
+                </p>
+                <ul className="space-y-3">
+                  <li className="flex items-start gap-3">
+                    <FaCheckCircle className="text-green-600 mt-1 flex-shrink-0" />
+                    <span className="text-gray-700">Real-time messaging with translation support</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <FaCheckCircle className="text-green-600 mt-1 flex-shrink-0" />
+                    <span className="text-gray-700">Smart negotiation tools for fair pricing</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <FaCheckCircle className="text-green-600 mt-1 flex-shrink-0" />
+                    <span className="text-gray-700">Video call option for product inspection</span>
+                  </li>
+                </ul>
+                <div className="mt-6">
+                  <div className="inline-flex items-center justify-center w-16 h-16 bg-green-600 text-white rounded-full text-2xl font-bold shadow-lg">
+                    03
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Step 4 - Complete Transaction */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+              <div className="order-1">
+                <div className="inline-block bg-orange-100 text-orange-700 px-4 py-2 rounded-full text-sm font-semibold mb-4">
+                  Step 4
+                </div>
+                <h3 className="text-3xl font-bold text-gray-800 mb-4">
+                  Complete Transaction
+                </h3>
+                <p className="text-gray-600 mb-6 leading-relaxed">
+                  Once agreed, complete the transaction through our secure payment 
+                  gateway. Track delivery in real-time and receive instant payment 
+                  confirmation.
+                </p>
+                <ul className="space-y-3">
+                  <li className="flex items-start gap-3">
+                    <FaCheckCircle className="text-orange-600 mt-1 flex-shrink-0" />
+                    <span className="text-gray-700">Multi-payment options for protection</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <FaCheckCircle className="text-orange-600 mt-1 flex-shrink-0" />
+                    <span className="text-gray-700">Real-time delivery tracking with GPS</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <FaCheckCircle className="text-orange-600 mt-1 flex-shrink-0" />
+                    <span className="text-gray-700">Instant payment release after delivery confirmation</span>
+                  </li>
+                </ul>
+                <div className="mt-6">
+                  <div className="inline-flex items-center justify-center w-16 h-16 bg-orange-500 text-white rounded-full text-2xl font-bold shadow-lg">
+                    04
+                  </div>
+                </div>
+              </div>
+              <div className="order-2">
+                <div className="bg-white rounded-2xl shadow-xl overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                  <img 
+                    src="https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?w=600&h=400&fit=crop" 
+                    alt="Farmer with delivery truck"
+                    className="w-full h-80 object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* CTA Button */}
+          <div className="text-center mt-16">
+            <Link
+              to="/register"
+              className="inline-flex items-center justify-center px-10 py-4 text-lg font-bold text-white bg-gradient-to-r from-green-600 to-emerald-600 rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300"
+            >
+              <FaSeedling className="mr-2" />
+              Start Your Journey Today
+              <FaArrowRight className="ml-2" />
+            </Link>
           </div>
         </div>
       </section>
