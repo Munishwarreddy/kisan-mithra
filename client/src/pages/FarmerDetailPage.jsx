@@ -25,6 +25,10 @@ import {
   FaComment,
   FaHeart,
   FaRegHeart,
+  FaTractor,
+  FaSeedling,
+  FaAward,
+  FaCertificate,
 } from "react-icons/fa";
 
 const FarmerDetailPage = () => {
@@ -119,6 +123,9 @@ const FarmerDetailPage = () => {
 
   const { farmer, profile } = farmerProfile;
 
+  // Get farmer's products for this farmer
+  const farmerProducts = products.filter(p => p.farmer === id || p.farmer === farmer._id);
+
   return (
     <div className="container mx-auto px-4 py-8">
       <Link
@@ -130,88 +137,100 @@ const FarmerDetailPage = () => {
       </Link>
 
       <div className="glass p-6 rounded-xl mb-8">
-        <div className="flex flex-col md:flex-row">
-          <div className="md:w-1/4 mb-6 md:mb-0 flex justify-center">
-            <div className="w-32 h-32 bg-green-100 rounded-full flex items-center justify-center">
-              <FaLeaf className="text-green-500 text-4xl" />
+        <div className="flex flex-col md:flex-row gap-6">
+          <div className="md:w-1/4 flex flex-col items-center">
+            <div className="w-40 h-40 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center shadow-xl mb-4">
+              {farmerProfile.image ? (
+                <img 
+                  src={farmerProfile.image} 
+                  alt={farmerProfile.name}
+                  className="w-full h-full rounded-full object-cover"
+                />
+              ) : (
+                <FaLeaf className="text-white text-5xl" />
+              )}
             </div>
+            {farmerProfile.rating && (
+              <div className="flex items-center gap-2 bg-yellow-50 px-4 py-2 rounded-full">
+                <span className="text-yellow-500 text-xl">★</span>
+                <span className="font-bold text-gray-800">{farmerProfile.rating}</span>
+                <span className="text-gray-600 text-sm">Rating</span>
+              </div>
+            )}
           </div>
+          
           <div className="md:w-3/4">
-            <h1 className="text-3xl font-bold mb-2">
-              {profile?.farmName || farmer.name}
-            </h1>
-            <div className="flex flex-wrap items-center text-gray-600 mb-4">
-              {farmer.address && (
-                <div className="flex items-center mr-6 mb-2">
-                  <FaMapMarkerAlt className="text-green-500 mr-2" />
-                  <span>
-                    {farmer.address.city}, {farmer.address.state}
-                  </span>
+            <div className="flex items-start justify-between mb-4">
+              <div>
+                <h1 className="text-4xl font-bold mb-2 text-gray-800">
+                  {farmerProfile.name}
+                </h1>
+                <div className="flex items-center gap-2 text-green-600 font-semibold text-lg">
+                  <FaSeedling />
+                  <span>{farmerProfile.specialization} Specialist</span>
                 </div>
-              )}
-              {farmer.phone && (
-                <div className="flex items-center mr-6 mb-2">
-                  <FaPhone className="text-green-500 mr-2" />
-                  <span>{farmer.phone}</span>
-                </div>
-              )}
-              <div className="flex items-center mb-2">
-                <FaEnvelope className="text-green-500 mr-2" />
-                <span>{farmer.email}</span>
               </div>
             </div>
 
-            {profile?.description && (
-              <p className="text-gray-700 mb-4">{profile.description}</p>
-            )}
-
-            {profile?.establishedYear && (
-              <div className="flex items-center text-gray-600 mb-4">
-                <FaCalendarAlt className="text-green-500 mr-2" />
-                <span>Established in {profile.establishedYear}</span>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+              <div className="flex items-center text-gray-700">
+                <FaMapMarkerAlt className="text-green-500 mr-3 text-xl" />
+                <div>
+                  <div className="text-sm text-gray-500">Location</div>
+                  <div className="font-semibold">{farmerProfile.farmLocation}</div>
+                </div>
               </div>
-            )}
+              
+              <div className="flex items-center text-gray-700">
+                <FaTractor className="text-green-500 mr-3 text-xl" />
+                <div>
+                  <div className="text-sm text-gray-500">Farm Size</div>
+                  <div className="font-semibold">{farmerProfile.farmSize} Acres</div>
+                </div>
+              </div>
+              
+              <div className="flex items-center text-gray-700">
+                <FaCalendarAlt className="text-green-500 mr-3 text-xl" />
+                <div>
+                  <div className="text-sm text-gray-500">Experience</div>
+                  <div className="font-semibold">{farmerProfile.experience} Years</div>
+                </div>
+              </div>
+              
+              <div className="flex items-center text-gray-700">
+                <FaLeaf className="text-green-500 mr-3 text-xl" />
+                <div>
+                  <div className="text-sm text-gray-500">Total Products</div>
+                  <div className="font-semibold">{farmerProfile.totalProducts || farmerProducts.length} Products</div>
+                </div>
+              </div>
+            </div>
 
-            {profile?.socialMedia && (
-              <div className="flex space-x-4 mb-4">
-                {profile.socialMedia.facebook && (
-                  <a
-                    href={profile.socialMedia.facebook}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-600 hover:text-blue-800"
-                  >
-                    <FaFacebook className="text-xl" />
-                  </a>
-                )}
-                {profile.socialMedia.instagram && (
-                  <a
-                    href={profile.socialMedia.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-pink-600 hover:text-pink-800"
-                  >
-                    <FaInstagram className="text-xl" />
-                  </a>
-                )}
-                {profile.socialMedia.twitter && (
-                  <a
-                    href={profile.socialMedia.twitter}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-400 hover:text-blue-600"
-                  >
-                    <FaTwitter className="text-xl" />
-                  </a>
-                )}
+            <div className="flex flex-wrap items-center text-gray-600 mb-4 gap-4">
+              {farmerProfile.phone && (
+                <div className="flex items-center">
+                  <FaPhone className="text-green-500 mr-2" />
+                  <span>{farmerProfile.phone}</span>
+                </div>
+              )}
+              <div className="flex items-center">
+                <FaEnvelope className="text-green-500 mr-2" />
+                <span>{farmerProfile.email}</span>
+              </div>
+            </div>
+
+            {farmerProfile.bio && (
+              <div className="bg-green-50 p-4 rounded-lg mb-4">
+                <h3 className="font-semibold text-gray-800 mb-2">About the Farmer</h3>
+                <p className="text-gray-700 leading-relaxed">{farmerProfile.bio}</p>
               </div>
             )}
 
             {isAuthenticated && user?.role !== "farmer" && (
-              <div className="flex gap-4">
+              <div className="flex gap-4 mt-6">
                 <button
                   onClick={handleSaveFarmer}
-                  className={`flex items-center space-x-2 px-4 py-2 rounded-lg font-semibold transition-all ${
+                  className={`flex items-center space-x-2 px-6 py-3 rounded-lg font-semibold transition-all shadow-md ${
                     isSaved
                       ? "bg-red-500 hover:bg-red-600 text-white"
                       : "bg-green-500 hover:bg-green-600 text-white"
@@ -227,7 +246,7 @@ const FarmerDetailPage = () => {
                     <textarea
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      className="form-input mb-2"
+                      className="form-input mb-2 w-full"
                       placeholder="Write your message here..."
                       rows="3"
                       required
@@ -248,7 +267,7 @@ const FarmerDetailPage = () => {
                 ) : (
                   <button
                     onClick={() => setShowMessageForm(true)}
-                    className="flex items-center space-x-2 text-green-500 hover:text-green-700"
+                    className="flex items-center space-x-2 px-6 py-3 bg-white border-2 border-green-500 text-green-600 hover:bg-green-50 rounded-lg font-semibold transition-all shadow-md"
                   >
                     <FaComment />
                     <span>Message Farmer</span>
@@ -257,6 +276,51 @@ const FarmerDetailPage = () => {
               </div>
             )}
           </div>
+        </div>
+      </div>
+
+      {/* Farming Details Section */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div className="glass p-6 rounded-xl">
+          <div className="flex items-center mb-4">
+            <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4">
+              <FaSeedling className="text-green-600 text-2xl" />
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-gray-800">Primary Crop</h3>
+              <p className="text-gray-600">Main Specialization</p>
+            </div>
+          </div>
+          <p className="text-2xl font-bold text-green-600">{farmerProfile.specialization}</p>
+          <p className="text-sm text-gray-500 mt-2">Grown on {farmerProfile.farmSize} acres of land</p>
+        </div>
+
+        <div className="glass p-6 rounded-xl">
+          <div className="flex items-center mb-4">
+            <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+              <FaTractor className="text-blue-600 text-2xl" />
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-gray-800">Farm Size</h3>
+              <p className="text-gray-600">Total Land Area</p>
+            </div>
+          </div>
+          <p className="text-2xl font-bold text-blue-600">{farmerProfile.farmSize} Acres</p>
+          <p className="text-sm text-gray-500 mt-2">Cultivated farmland</p>
+        </div>
+
+        <div className="glass p-6 rounded-xl">
+          <div className="flex items-center mb-4">
+            <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
+              <FaAward className="text-purple-600 text-2xl" />
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-gray-800">Experience</h3>
+              <p className="text-gray-600">Years in Farming</p>
+            </div>
+          </div>
+          <p className="text-2xl font-bold text-purple-600">{farmerProfile.experience} Years</p>
+          <p className="text-sm text-gray-500 mt-2">Professional farming experience</p>
         </div>
       </div>
 
@@ -299,18 +363,23 @@ const FarmerDetailPage = () => {
       )}
 
       <div className="mb-8">
-        <h2 className="text-2xl font-bold mb-6">Available Products</h2>
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-3xl font-bold text-gray-800">Available Products</h2>
+          <div className="bg-green-100 px-4 py-2 rounded-full">
+            <span className="text-green-700 font-semibold">{farmerProducts.length} Products</span>
+          </div>
+        </div>
 
-        {products.length > 0 ? (
+        {farmerProducts.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {products.map((product) => (
+            {farmerProducts.map((product) => (
               <ProductCard key={product._id} product={product} />
             ))}
           </div>
         ) : (
-          <div className="text-center py-8 glass rounded-xl">
-            <FaLeaf className="text-green-500 text-4xl mx-auto mb-4" />
-            <h3 className="text-xl font-semibold mb-2">
+          <div className="text-center py-12 glass rounded-xl">
+            <FaLeaf className="text-green-500 text-5xl mx-auto mb-4" />
+            <h3 className="text-2xl font-semibold mb-2 text-gray-800">
               No Products Available
             </h3>
             <p className="text-gray-600">
