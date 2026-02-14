@@ -10,6 +10,7 @@ import {
 } from "../../redux/slices/productSlice";
 import { getCategories } from "../../redux/slices/categorySlice";
 import Loader from "../../components/Loader";
+import PricePredictionPanel from "../../components/PricePredictionPanel";
 import { FaArrowLeft, FaUpload, FaTimes } from "react-icons/fa";
 
 const EditProductPage = () => {
@@ -38,6 +39,11 @@ const EditProductPage = () => {
 
   const [imagePreviewUrls, setImagePreviewUrls] = useState([]);
   const [errors, setErrors] = useState({});
+  const [showPricePrediction, setShowPricePrediction] = useState(false);
+  
+  // Get user region from auth state
+  const { user } = useSelector((state) => state.auth);
+  const userRegion = user?.region || user?.address?.city || "Unknown";
 
   useEffect(() => {
     dispatch(getProductDetails(id));
@@ -64,6 +70,11 @@ const EditProductPage = () => {
         isActive: product.isActive !== undefined ? product.isActive : true,
       });
       setImagePreviewUrls(product.images || []);
+      
+      // Show price prediction if product has name and category
+      if (product.name && product.category?._id) {
+        setShowPricePrediction(true);
+      }
     }
   }, [product]);
 
@@ -80,6 +91,13 @@ const EditProductPage = () => {
       ...formData,
       [name]: type === "checkbox" ? checked : value,
     });
+    
+    // Show price prediction when product name and category are filled
+    if ((name === "name" || name === "category") && value) {
+      if (formData.name && formData.category) {
+        setShowPricePrediction(true);
+      }
+    }
   };
 
   const handleImageChange = (e) => {
@@ -327,6 +345,17 @@ const EditProductPage = () => {
               )}
             </div>
           </div>
+
+          {/* Price Prediction Panel - Task 19.1, 19.2, 19.3 */}
+          {showPricePrediction && formData.name && formData.category && (
+            <div className="mb-6">
+              <PricePredictionPanel
+                productName={formData.name}
+                category={formData.category}
+                region={userRegion}
+              />
+            </div>
+          )}
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
             <div>

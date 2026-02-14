@@ -148,6 +148,54 @@ exports.updateUserProfile = async (req, res) => {
   }
 };
 
+// @desc    Update user preferences (language, AI features)
+// @route   PUT /api/users/preferences
+// @access  Private
+exports.updateUserPreferences = async (req, res) => {
+  try {
+    const { language, enableSmartReplies, enableSentimentAnalysis } = req.body;
+
+    const user = await User.findById(req.user._id);
+
+    if (!user) {
+      return res.status(404).json({ success: false, message: "User not found" });
+    }
+
+    // Initialize preferences if not exists
+    if (!user.preferences) {
+      user.preferences = {};
+    }
+
+    // Update preferences
+    if (language && ['en', 'te', 'hi'].includes(language)) {
+      user.preferences.language = language;
+    }
+    
+    if (typeof enableSmartReplies === 'boolean') {
+      user.preferences.enableSmartReplies = enableSmartReplies;
+    }
+    
+    if (typeof enableSentimentAnalysis === 'boolean') {
+      user.preferences.enableSentimentAnalysis = enableSentimentAnalysis;
+    }
+
+    const updatedUser = await user.save();
+
+    res.json({
+      success: true,
+      data: {
+        preferences: updatedUser.preferences
+      },
+      message: 'Preferences updated successfully'
+    });
+  } catch (error) {
+    console.error(error);
+    res
+      .status(500)
+      .json({ success: false, message: "Server error", error: error.message });
+  }
+};
+
 // @desc    Get all users (admin only)
 // @route   GET /api/users
 // @access  Private (Admin only)

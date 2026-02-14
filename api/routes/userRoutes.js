@@ -4,6 +4,7 @@ const {
   getFarmerProfile,
   updateFarmerProfile,
   updateUserProfile,
+  updateUserPreferences,
   getAllUsers,
   deleteUser,
 } = require("../controllers/userController");
@@ -17,6 +18,7 @@ router.get("/farmers/:id", getFarmerProfile);
 
 // Private routes
 router.put("/profile", verifyToken, updateUserProfile);
+router.put("/preferences", verifyToken, updateUserPreferences);
 router.put("/farmers/profile", verifyToken, isFarmer, updateFarmerProfile);
 
 // Admin routes

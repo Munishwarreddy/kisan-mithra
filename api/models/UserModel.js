@@ -57,6 +57,21 @@ const UserSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
+    preferences: {
+      language: {
+        type: String,
+        enum: ['en', 'te', 'hi'],
+        default: 'en'
+      },
+      enableSmartReplies: {
+        type: Boolean,
+        default: true
+      },
+      enableSentimentAnalysis: {
+        type: Boolean,
+        default: true
+      }
+    },
     createdAt: {
       type: Date,
       default: Date.now,

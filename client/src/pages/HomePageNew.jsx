@@ -87,83 +87,151 @@ const HomePage = () => {
 
   return (
     <div className="overflow-hidden">
-      {/* Hero Section - Modern & Professional */}
-      <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-gradient-to-br from-emerald-50 via-white to-green-50">
-        {/* Animated 3D Background Elements */}
+      {/* Hero Section - Bridging the Gap Design */}
+      <section className="relative min-h-[90vh] flex items-center overflow-hidden bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50">
+        {/* Decorative Background Elements */}
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-20 left-10 w-96 h-96 bg-gradient-to-br from-green-200/30 to-emerald-300/30 rounded-full blur-3xl animate-float-3d"></div>
-          <div className="absolute bottom-20 right-10 w-96 h-96 bg-gradient-to-br from-emerald-200/30 to-teal-300/30 rounded-full blur-3xl animate-float-3d animation-delay-2000"></div>
-          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-br from-teal-200/20 to-green-300/20 rounded-full blur-3xl animate-pulse-3d"></div>
+          <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-bl from-green-100/40 to-transparent rounded-bl-[100px]"></div>
+          <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-emerald-200/30 to-transparent rounded-tr-full blur-3xl"></div>
         </div>
         
-        {/* Grid Pattern Overlay */}
-        <div
-          className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage: "linear-gradient(#10b981 1px, transparent 1px), linear-gradient(90deg, #10b981 1px, transparent 1px)",
-            backgroundSize: "50px 50px",
-          }}
-        />
-        
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 py-20">
-          <div className="text-center">
-            {/* Badge */}
-            <div className="inline-flex items-center bg-white/80 backdrop-blur-sm text-green-700 text-sm font-semibold rounded-full px-6 py-2.5 mb-8 shadow-lg border border-green-100">
-              <FaSeedling className="mr-2 text-green-600" />
-              <span>Connecting Farmers & Consumers Since 2024</span>
-            </div>
-            
-            {/* Main Heading */}
-            <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
-              <span className="bg-gradient-to-r from-green-600 via-emerald-600 to-teal-600 bg-clip-text text-transparent">
-                Farm Fresh Produce
-              </span>
-              <br />
-              <span className="text-gray-800">Delivered to Your Door</span>
-            </h1>
-            
-            {/* Subheading */}
-            <p className="text-xl md:text-2xl text-gray-600 mb-12 max-w-3xl mx-auto leading-relaxed">
-              Connect directly with local farmers for the freshest organic produce. 
-              Support sustainable agriculture while enjoying quality food at fair prices.
-            </p>
-            
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row justify-center gap-4 mb-16">
-              <Link
-                to="/products"
-                className="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-white bg-gradient-to-r from-green-600 to-emerald-600 rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300"
-              >
-                <FaShoppingBasket className="mr-2" />
-                Browse Products
-                <FaArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-              </Link>
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 py-16">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            {/* Left Content */}
+            <div className="space-y-8">
+              {/* Trust Badge */}
+              <div className="inline-flex items-center bg-white/90 backdrop-blur-sm text-green-700 text-sm font-semibold rounded-full px-5 py-2 shadow-md">
+                <FaStar className="mr-2 text-green-600" />
+                <span>Trusted by 50,000+ Farmers & Buyers</span>
+              </div>
               
-              <Link
-                to="/farmers"
-                className="group inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-green-700 bg-white border-2 border-green-200 rounded-xl shadow-lg hover:shadow-xl hover:border-green-300 hover:bg-green-50 transform hover:-translate-y-1 transition-all duration-300"
-              >
-                <FaUsers className="mr-2" />
-                Meet Our Farmers
-                <FaArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-              </Link>
+              {/* Main Heading */}
+              <h1 className="text-5xl md:text-6xl font-bold leading-tight">
+                <span className="text-gray-900">Bridging the Gap</span>
+                <br />
+                <span className="text-gray-900">Between </span>
+                <span className="text-green-600">Farmers</span>
+                <br />
+                <span className="text-gray-900">and </span>
+                <span className="text-green-600">Buyers</span>
+              </h1>
+              
+              {/* Description */}
+              <p className="text-lg md:text-xl text-gray-600 leading-relaxed max-w-xl">
+                KisanMithra empowers farmers to sell directly to buyers, eliminating middlemen and ensuring fair prices. Join thousands who are transforming agriculture commerce.
+              </p>
+              
+              {/* CTA Buttons */}
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Link
+                  to="/register"
+                  className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-white bg-green-600 hover:bg-green-700 rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300"
+                >
+                  Start Selling Now
+                </Link>
+                
+                <Link
+                  to="/products"
+                  className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-green-700 bg-white border-2 border-green-200 hover:border-green-300 hover:bg-green-50 rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300"
+                >
+                  Explore Marketplace
+                </Link>
+              </div>
+
+              {/* Stats */}
+              <div className="grid grid-cols-3 gap-6 pt-8">
+                <div>
+                  <div className="text-3xl md:text-4xl font-bold text-green-600">50K+</div>
+                  <div className="text-sm text-gray-600 font-medium">Active Farmers</div>
+                </div>
+                <div>
+                  <div className="text-3xl md:text-4xl font-bold text-green-600">15K+</div>
+                  <div className="text-sm text-gray-600 font-medium">Verified Buyers</div>
+                </div>
+                <div>
+                  <div className="text-3xl md:text-4xl font-bold text-green-600">₹500Cr+</div>
+                  <div className="text-sm text-gray-600 font-medium">Transactions</div>
+                </div>
+              </div>
             </div>
 
-            {/* Trust Indicators */}
-            <div className="flex flex-wrap justify-center items-center gap-8 text-gray-600">
-              <div className="flex items-center gap-2">
-                <FaCheckCircle className="text-green-600" />
-                <span className="font-medium">100% Organic</span>
+            {/* Right Content - Image */}
+            <div className="relative">
+              <div className="relative rounded-3xl overflow-hidden shadow-2xl">
+                <img 
+                  src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6?w=800&h=900&fit=crop" 
+                  alt="Happy Farmer with Fresh Produce"
+                  className="w-full h-[600px] object-cover"
+                />
+                {/* Overlay Badge */}
+                <div className="absolute bottom-8 left-8 bg-white/95 backdrop-blur-sm rounded-2xl p-6 shadow-xl">
+                  <div className="flex items-center gap-4">
+                    <div className="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center">
+                      <FaHandshake className="text-green-600 text-2xl" />
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-green-600">2.5L+</div>
+                      <div className="text-sm text-gray-600 font-medium">Successful Deals</div>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div className="flex items-center gap-2">
-                <FaTruck className="text-green-600" />
-                <span className="font-medium">Fast Delivery</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <FaShieldAlt className="text-green-600" />
-                <span className="font-medium">Quality Assured</span>
-              </div>
+              
+              {/* Decorative Elements */}
+              <div className="absolute -top-6 -right-6 w-32 h-32 bg-green-200 rounded-full blur-2xl opacity-50"></div>
+              <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-emerald-200 rounded-full blur-2xl opacity-50"></div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Farmers Section */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center bg-green-50 text-green-700 text-sm font-semibold rounded-full px-6 py-2.5 mb-4">
+              <FaTractor className="mr-2" />
+              <span>Meet Our Trusted Farmers</span>
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-800">
+              Featured Farmers
+            </h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              Connect with experienced farmers from Andhra Pradesh and Telangana
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+            {farmerLoading ? (
+              <div className="col-span-full flex justify-center py-12">
+                <Loader />
+              </div>
+            ) : farmers.length > 0 ? (
+              farmers.slice(0, 4).map((farmer) => (
+                <FarmerCard key={farmer._id} farmer={farmer} />
+              ))
+            ) : (
+              <div className="col-span-full text-center py-12">
+                <FaTractor className="text-6xl text-gray-300 mx-auto mb-4" />
+                <h3 className="text-2xl font-semibold text-gray-700 mb-2">
+                  Farmers Coming Soon
+                </h3>
+                <p className="text-gray-500">
+                  We're onboarding local farmers to serve you better
+                </p>
+              </div>
+            )}
+          </div>
+
+          <div className="text-center">
+            <Link
+              to="/farmers"
+              className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-white bg-gradient-to-r from-green-600 to-emerald-600 rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300"
+            >
+              <FaUsers className="mr-2" />
+              View All Farmers
+              <FaArrowRight className="ml-2" />
+            </Link>
           </div>
         </div>
       </section>

@@ -32,6 +32,35 @@ const MessageSchema = new mongoose.Schema(
     readAt: {
       type: Date,
     },
+    // AI-related fields
+    originalLanguage: {
+      type: String,
+      enum: ['en', 'te', 'hi'],
+      default: 'en'
+    },
+    translations: {
+      en: String,
+      te: String,
+      hi: String
+    },
+    sentiment: {
+      label: {
+        type: String,
+        enum: ['positive', 'neutral', 'urgent', 'angry']
+      },
+      confidence: Number,
+      emoji: String,
+      analyzedAt: Date
+    },
+    smartReplies: [{
+      text: String,
+      category: {
+        type: String,
+        enum: ['pricing', 'quantity', 'delivery', 'general']
+      },
+      confidence: Number,
+      generatedAt: Date
+    }]
   },
   {
     timestamps: true,
@@ -51,5 +80,35 @@ MessageSchema.pre('validate', function(next) {
     next();
   }
 });
+
+// Cascade deletion for AI data (Requirement 7.4)
+MessageSchema.pre('remove', async function(next) {
+  try {
+    const DealSummary = mongoose.model('DealSummary');
+    
+    // Delete deal summaries associated with this conversation
+    await DealSummary.deleteMany({ conversationId: this.conversationId });
+    
+    // Note: Cached translations and sentiment data in Redis will expire naturally via TTL
+    // No need to manually delete from Redis as it's temporary cache
+    
+    next();
+  } catch (error) {
+    next(error);
+  }
+});
+
+// Cascade deletion for conversation (static method)
+MessageSchema.statics.deleteConversation = async function(conversationId) {
+  const DealSummary = mongoose.model('DealSummary');
+  
+  // Delete all messages in conversation
+  await this.deleteMany({ conversationId });
+  
+  // Delete deal summaries
+  await DealSummary.deleteMany({ conversationId });
+  
+  return { success: true, conversationId };
+};
 
 module.exports = mongoose.model("Message", MessageSchema);

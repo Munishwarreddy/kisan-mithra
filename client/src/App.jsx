@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { loadUser } from "./redux/slices/authSlice";
 import { fetchWishlist } from "./redux/slices/wishlistSlice";
 import { fetchSavedFarmers } from "./redux/slices/savedFarmersSlice";
+import socketService from "./services/socketService";
 import Layout from "./components/Layout";
 import PrivateRoute from "./components/PrivateRoute";
 import AdminRoute from "./components/AdminRoute";
@@ -62,7 +63,7 @@ const AdminReviewsPage = lazy(() => import("./pages/admin/ReviewsPage"));
 
 function App() {
   const dispatch = useDispatch();
-  const { isAuthenticated, user } = useSelector((state) => state.auth);
+  const { isAuthenticated, user, token } = useSelector((state) => state.auth);
 
   useEffect(() => {
     dispatch(loadUser());
@@ -75,6 +76,19 @@ function App() {
       dispatch(fetchSavedFarmers());
     }
   }, [isAuthenticated, user, dispatch]);
+
+  // Initialize Socket.IO connection when user is authenticated
+  useEffect(() => {
+    if (isAuthenticated && token) {
+      socketService.connect(token);
+    }
+
+    return () => {
+      if (!isAuthenticated) {
+        socketService.disconnect();
+      }
+    };
+  }, [isAuthenticated, token]);
 
   return (
     <>

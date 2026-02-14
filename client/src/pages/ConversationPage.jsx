@@ -11,6 +11,11 @@ import {
 } from "../redux/slices/messageSlice";
 import Loader from "../components/Loader";
 import { FaArrowLeft, FaPaperPlane } from "react-icons/fa";
+import DealSummaryCard from "../components/DealSummaryCard";
+import SmartReplyPanel from "../components/SmartReplyPanel";
+import SentimentIndicator from "../components/SentimentIndicator";
+import TranslatedMessage from "../components/TranslatedMessage";
+import { socketService } from "../services/socketService";
 
 const ConversationPage = () => {
   const { userId } = useParams();
@@ -20,13 +25,30 @@ const ConversationPage = () => {
   const [newMessage, setNewMessage] = useState("");
   const { messages, loading } = useSelector((state) => state.messages);
   const { user } = useSelector((state) => state.auth);
+  const { dealSummaries, sentiments, smartReplies } = useSelector((state) => state.ai);
 
   const conversationMessages = messages[userId] || [];
+  
+  // Generate conversation ID
+  const conversationId = [user._id, userId].sort().join('_');
+  const dealSummary = dealSummaries[conversationId];
 
   useEffect(() => {
     dispatch(getConversationMessages(userId));
     dispatch(markMessagesAsRead(userId));
-  }, [dispatch, userId]);
+    
+    // Join conversation room for real-time updates
+    if (socketService.isConnected()) {
+      socketService.joinConversation(conversationId);
+    }
+    
+    return () => {
+      // Leave conversation room on unmount
+      if (socketService.isConnected()) {
+        socketService.leaveConversation(conversationId);
+      }
+    };
+  }, [dispatch, userId, conversationId]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -76,37 +98,70 @@ const ConversationPage = () => {
         </div>
 
         <div className="p-4 h-[60vh] overflow-y-auto bg-gray-50">
+          {/* Deal Summary Card - Display prominently at top if exists */}
+          {dealSummary && (
+            <div className="mb-4">
+              <DealSummaryCard 
+                dealSummary={dealSummary} 
+                conversationId={conversationId}
+              />
+            </div>
+          )}
+          
           {conversationMessages.length > 0 ? (
             <div className="space-y-4">
-              {conversationMessages.map((message) => (
-                <div
-                  key={message._id}
-                  className={`flex ${
-                    message.sender._id === user._id
-                      ? "justify-end"
-                      : "justify-start"
-                  }`}
-                >
+              {conversationMessages.map((message) => {
+                const sentiment = sentiments[message._id];
+                const isFromCurrentUser = message.sender._id === user._id;
+                
+                return (
                   <div
-                    className={`max-w-[70%] rounded-lg p-3 ${
-                      message.sender._id === user._id
-                        ? "bg-green-500 text-white rounded-tr-none"
-                        : "bg-white border border-gray-200 rounded-tl-none"
+                    key={message._id}
+                    className={`flex ${
+                      isFromCurrentUser
+                        ? "justify-end"
+                        : "justify-start"
                     }`}
                   >
-                    <p className="mb-1">{message.content}</p>
-                    <p
-                      className={`text-xs ${
-                        message.sender._id === user._id
-                          ? "text-green-100"
-                          : "text-gray-500"
-                      } text-right`}
+                    <div
+                      className={`max-w-[70%] rounded-lg p-3 ${
+                        isFromCurrentUser
+                          ? "bg-green-500 text-white rounded-tr-none"
+                          : `bg-white border rounded-tl-none ${
+                              sentiment?.isAngry 
+                                ? "border-red-500 border-2" 
+                                : sentiment?.isUrgent
+                                ? "border-yellow-500 border-2"
+                                : "border-gray-200"
+                            }`
+                      }`}
                     >
-                      {formatTime(message.createdAt)}
-                    </p>
+                      {/* Sentiment Indicator for incoming messages */}
+                      {!isFromCurrentUser && sentiment && (
+                        <div className="mb-2">
+                          <SentimentIndicator sentiment={sentiment} />
+                        </div>
+                      )}
+                      
+                      {/* Message Content with Translation Support */}
+                      <TranslatedMessage 
+                        message={message}
+                        isFromCurrentUser={isFromCurrentUser}
+                      />
+                      
+                      <p
+                        className={`text-xs ${
+                          isFromCurrentUser
+                            ? "text-green-100"
+                            : "text-gray-500"
+                        } text-right mt-1`}
+                      >
+                        {formatTime(message.createdAt)}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
               <div ref={messagesEndRef} />
             </div>
           ) : (
@@ -117,6 +172,15 @@ const ConversationPage = () => {
             </div>
           )}
         </div>
+
+        {/* Smart Reply Panel - Show for farmers when there are buyer messages */}
+        {user.role === 'farmer' && conversationMessages.length > 0 && (
+          <SmartReplyPanel 
+            conversationId={conversationId}
+            recipientId={userId}
+            lastMessage={conversationMessages[conversationMessages.length - 1]}
+          />
+        )}
 
         <div className="p-4 border-t border-gray-200">
           <form onSubmit={handleSendMessage} className="flex space-x-2">

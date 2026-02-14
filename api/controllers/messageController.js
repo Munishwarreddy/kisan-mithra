@@ -2,6 +2,9 @@ const Message = require("../models/MessageModel");
 const User = require("../models/UserModel");
 const Notification = require("../models/NotificationModel");
 const { emitToUser, emitToConversation, isUserOnline } = require("../services/socketService");
+const translationService = require("../services/ai/translationService");
+const sentimentAnalyzer = require("../services/ai/sentimentAnalyzer");
+const smartReplyEngine = require("../services/ai/smartReplyEngine");
 
 // Helper function to generate conversationId from two user IDs
 const generateConversationId = (userId1, userId2) => {
@@ -52,12 +55,55 @@ exports.sendMessage = async (req, res) => {
     // Generate conversationId
     const conversationId = generateConversationId(req.user._id, recipient);
 
-    // Create message
+    // Detect language and translate message asynchronously
+    let originalLanguage = 'en';
+    let translations = {};
+    
+    try {
+      // Detect source language
+      const detection = await translationService.detectLanguage(content.trim());
+      originalLanguage = detection.language;
+      
+      // Store original in translations
+      translations[originalLanguage] = content.trim();
+      
+      // Translate to recipient's preferred language if different
+      const recipientLanguage = recipientUser.preferences?.language || 'en';
+      if (recipientLanguage !== originalLanguage) {
+        const translation = await translationService.translateMessage(
+          content.trim(),
+          recipientLanguage
+        );
+        
+        if (translation.confidence >= 0.8) {
+          translations[recipientLanguage] = translation.translatedText;
+        }
+      }
+      
+      // Also translate to English if not already
+      if (originalLanguage !== 'en' && !translations['en']) {
+        const englishTranslation = await translationService.translateMessage(
+          content.trim(),
+          'en'
+        );
+        if (englishTranslation.confidence >= 0.8) {
+          translations['en'] = englishTranslation.translatedText;
+        }
+      }
+    } catch (translationError) {
+      console.error('Translation error:', translationError);
+      // Continue without translation if it fails
+      translations[originalLanguage] = content.trim();
+    }
+
+    // Create message with AI fields
     const message = await Message.create({
       conversationId,
       sender: req.user._id,
       recipient,
       content: content.trim(),
+      originalLanguage,
+      translations
     });
 
     // Populate sender and recipient details
@@ -82,6 +128,10 @@ exports.sendMessage = async (req, res) => {
     // Emit real-time notification if recipient is online
     const recipientOnline = isUserOnline(recipient);
     if (recipientOnline) {
+      // Get translated content for recipient
+      const recipientLanguage = recipientUser.preferences?.language || 'en';
+      const translatedContent = translations[recipientLanguage] || content.trim();
+      
       emitToUser(recipient, 'message:notification', {
         conversationId,
         sender: {
@@ -89,7 +139,7 @@ exports.sendMessage = async (req, res) => {
           name: req.user.name,
           role: req.user.role
         },
-        content: content.trim().substring(0, 50) + (content.trim().length > 50 ? '...' : ''),
+        content: translatedContent.substring(0, 50) + (translatedContent.length > 50 ? '...' : ''),
         messageId: message._id,
         createdAt: message.createdAt
       });
@@ -98,6 +148,142 @@ exports.sendMessage = async (req, res) => {
     res.status(201).json({
       success: true,
       data: message,
+    });
+
+    // Process AI features asynchronously (don't block response)
+    setImmediate(async () => {
+      try {
+        // Analyze sentiment if recipient is a farmer and sender is a buyer
+        if (recipientUser.role === 'farmer' && req.user.role === 'consumer') {
+          if (recipientUser.preferences?.enableSentimentAnalysis !== false) {
+            const sentiment = await sentimentAnalyzer.analyzeSentiment(content.trim());
+            
+            // Update message with sentiment
+            await Message.findByIdAndUpdate(message._id, {
+              sentiment: {
+                label: sentiment.label,
+                confidence: sentiment.confidence,
+                emoji: sentiment.emoji,
+                analyzedAt: sentiment.analyzedAt
+              }
+            });
+
+            // Emit sentiment to farmer if online
+            if (recipientOnline) {
+              emitToUser(recipient, 'message:sentiment', {
+                messageId: message._id,
+                sentiment: {
+                  label: sentiment.label,
+                  emoji: sentiment.emoji
+                }
+              });
+            }
+          }
+
+          // Generate smart replies for farmer
+          if (recipientUser.preferences?.enableSmartReplies !== false) {
+            // Get recent conversation history
+            const recentMessages = await Message.find({ conversationId })
+              .sort('-createdAt')
+              .limit(5)
+              .populate('sender', 'role');
+
+            const history = recentMessages.reverse().map(m => ({
+              content: m.content,
+              senderRole: m.sender.role
+            }));
+
+            const smartReplies = await smartReplyEngine.generateSmartReplies(
+              content.trim(),
+              history,
+              null // Product info can be added later
+            );
+
+            // Update message with smart replies
+            await Message.findByIdAndUpdate(message._id, {
+              smartReplies: smartReplies.map(r => ({
+                text: r.text,
+                category: r.category,
+                confidence: r.confidence,
+                generatedAt: r.generatedAt
+              }))
+            });
+
+            // Emit smart replies to farmer if online
+            if (recipientOnline) {
+              emitToUser(recipient, 'message:smart-replies', {
+                messageId: message._id,
+                replies: smartReplies
+              });
+            }
+          }
+        }
+
+        // Check for deal summary generation (Requirement 4.1)
+        const dealSummarizer = require('../services/ai/dealSummarizer');
+        const DealSummary = require('../models/DealSummaryModel');
+        
+        // Get recent conversation messages
+        const conversationMessages = await Message.find({ conversationId })
+          .sort('-createdAt')
+          .limit(20)
+          .populate('sender', 'role');
+
+        // Check if conversation contains deal keywords
+        const messages = conversationMessages.reverse();
+        const dealSummary = await dealSummarizer.generateDealSummary(conversationId, messages);
+        
+        if (dealSummary) {
+          // Check if there's already an active deal summary for this conversation
+          const existingSummary = await DealSummary.findActiveByConversation(conversationId);
+          
+          if (!existingSummary || dealSummary.confidence > existingSummary.confidence) {
+            // Create or update deal summary
+            const summary = existingSummary || new DealSummary({
+              conversationId,
+              participants: [req.user._id, recipient]
+            });
+            
+            summary.product = {
+              name: dealSummary.product,
+              productId: dealSummary.productId
+            };
+            summary.quantity = dealSummary.quantity;
+            summary.agreedPrice = dealSummary.agreedPrice;
+            summary.deliveryDate = dealSummary.deliveryDate;
+            summary.confidence = dealSummary.confidence;
+            summary.extractedAt = new Date();
+            
+            await summary.save();
+            
+            // Emit deal summary to both participants (Requirement 4.3)
+            const summaryData = {
+              _id: summary._id,
+              conversationId: summary.conversationId,
+              product: summary.product,
+              quantity: summary.quantity,
+              agreedPrice: summary.agreedPrice,
+              deliveryDate: summary.deliveryDate,
+              confidence: summary.confidence,
+              status: summary.status,
+              extractedAt: summary.extractedAt
+            };
+            
+            // Emit to sender
+            emitToUser(req.user._id, 'deal:summary', summaryData);
+            
+            // Emit to recipient if online
+            if (recipientOnline) {
+              emitToUser(recipient, 'deal:summary', summaryData);
+            }
+            
+            console.log('Deal summary generated and emitted:', summary._id);
+          }
+        }
+      } catch (aiError) {
+        console.error('AI processing error:', aiError);
+        // Don't fail the message send if AI processing fails
+      }
     });
   } catch (error) {
     console.error("Error sending message:", error);

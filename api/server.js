@@ -6,6 +6,7 @@ const dotenv = require('dotenv');
 const { initializeSubscriptionAutomation } = require('./services/subscriptionService');
 const { initializeContractAutomation } = require('./services/contractService');
 const { initializeSocketIO, setSocketIO } = require('./services/socketService');
+const { initRedis } = require('./utils/redisClient');
 
 // Load environment variables
 dotenv.config();
@@ -26,6 +27,7 @@ const notificationRoutes = require('./routes/notificationRoutes');
 const searchRoutes = require('./routes/searchRoutes');
 const paymentRoutes = require('./routes/paymentRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+const aiRoutes = require('./routes/aiRoutes');
 
 const app = express();
 const server = http.createServer(app);
@@ -44,8 +46,17 @@ mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/kisanmithra
   useNewUrlParser: true,
   useUnifiedTopology: true,
 })
-.then(() => {
+.then(async () => {
   console.log('✅ MongoDB connected successfully');
+  
+  // Initialize Redis for AI caching
+  try {
+    await initRedis();
+    console.log('✅ Redis connected successfully');
+  } catch (error) {
+    console.warn('⚠️  Redis connection failed - AI caching disabled:', error.message);
+  }
+  
   // Initialize subscription automation after database connection
   initializeSubscriptionAutomation();
   // Initialize contract automation after database connection
@@ -90,6 +101,7 @@ app.use('/api/notifications', notificationRoutes);
 app.use('/api/search', searchRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/ai', aiRoutes);
 
 // Error handling middleware
 app.use((err, req, res, next) => {

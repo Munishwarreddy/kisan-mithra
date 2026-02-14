@@ -2,6 +2,7 @@ const Product = require("../models/ProductModel");
 const User = require("../models/UserModel");
 const SavedFarmer = require("../models/SavedFarmerModel");
 const Notification = require("../models/NotificationModel");
+const pricePredictor = require("../services/ai/pricePredictor");
 
 // @desc    Create a product
 // @route   POST /api/products
@@ -10,12 +11,29 @@ exports.createProduct = async (req, res) => {
   try {
     req.body.farmer = req.user._id;
 
+    // Get price prediction before creating product (Requirement 5.1)
+    let pricePrediction = null;
+    try {
+      const farmer = await User.findById(req.user._id).select('address');
+      const region = farmer?.address?.state || farmer?.address?.city || 'All Regions';
+      
+      pricePrediction = await pricePredictor.predictPrice(
+        req.body.name,
+        req.body.category,
+        region
+      );
+    } catch (predictionError) {
+      console.error('Price prediction error:', predictionError);
+      // Continue without prediction if it fails
+    }
+
     const product = await Product.create(req.body);
 
-    // Send response immediately without waiting for notifications
+    // Send response with price prediction included (Requirement 5.1)
     res.status(201).json({
       success: true,
       data: product,
+      pricePrediction: pricePrediction || null
     });
 
     // Handle notifications asynchronously (non-blocking)
@@ -224,6 +242,26 @@ exports.updateProduct = async (req, res) => {
       });
     }
 
+    // Get price prediction if product name or category is being updated (Requirement 5.1)
+    let pricePrediction = null;
+    if (req.body.name || req.body.category) {
+      try {
+        const farmer = await User.findById(req.user._id).select('address');
+        const region = farmer?.address?.state || farmer?.address?.city || 'All Regions';
+        const productName = req.body.name || product.name;
+        const category = req.body.category || product.category;
+        
+        pricePrediction = await pricePredictor.predictPrice(
+          productName,
+          category,
+          region
+        );
+      } catch (predictionError) {
+        console.error('Price prediction error:', predictionError);
+        // Continue without prediction if it fails
+      }
+    }
+
     product = await Product.findByIdAndUpdate(req.params.id, req.body, {
       new: true,
       runValidators: true,
@@ -232,6 +270,7 @@ exports.updateProduct = async (req, res) => {
     res.json({
       success: true,
       data: product,
+      pricePrediction: pricePrediction || null
     });
   } catch (error) {
     console.error(error);

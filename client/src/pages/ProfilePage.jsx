@@ -1,9 +1,8 @@
-"use client";
-
 import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { updateProfile } from "../redux/slices/authSlice";
 import { updateFarmerProfile } from "../redux/slices/farmerSlice";
+import LanguageSelector from "../components/LanguageSelector";
 import Loader from "../components/Loader";
 import {
   FaUser,
@@ -391,6 +390,16 @@ const ProfilePage = () => {
                   placeholder="ZIP / Postal code"
                 />
               </div>
+            </div>
+
+            <div className="mb-6">
+              <LanguageSelector
+                currentLanguage={user?.preferences?.language || "en"}
+                onUpdate={(language) => {
+                  // Language preference is updated via the LanguageSelector component
+                  console.log("Language updated to:", language);
+                }}
+              />
             </div>
 
             <button

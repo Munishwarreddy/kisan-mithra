@@ -12,6 +12,7 @@ import contractReducer from "./slices/contractSlice"
 import wishlistReducer from "./slices/wishlistSlice"
 import notificationReducer from "./slices/notificationSlice"
 import savedFarmersReducer from "./slices/savedFarmersSlice"
+import aiReducer from "./slices/aiSlice"
 
 export const store = configureStore({
   reducer: {
@@ -28,5 +29,6 @@ export const store = configureStore({
     wishlist: wishlistReducer,
     notifications: notificationReducer,
     savedFarmers: savedFarmersReducer,
+    ai: aiReducer,
   },
 })
