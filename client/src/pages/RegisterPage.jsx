@@ -16,6 +16,7 @@ import {
   FaCheckCircle,
 } from "react-icons/fa";
 import Loader from "../components/Loader";
+import AnimatedBackground from "../components/AnimatedBackground";
 import GoogleSignInButton from "../components/GoogleSignInButton";
 
 const RegisterPage = () => {
@@ -103,7 +104,7 @@ const RegisterPage = () => {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-emerald-50 via-green-50 to-teal-50 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-emerald-100/60 via-green-50 to-teal-100/40 py-12 px-4 sm:px-6 lg:px-8">
       {/* 3D Animated Background Elements */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-20 left-10 w-96 h-96 bg-gradient-to-br from-green-200 to-emerald-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-float"></div>
@@ -135,7 +136,7 @@ const RegisterPage = () => {
                 </div>
               </div>
             </div>
-            
+
             <h2 className="text-4xl font-extrabold bg-gradient-to-r from-green-600 via-emerald-600 to-teal-600 bg-clip-text text-transparent mb-3">
               Join KisanMithra
             </h2>
@@ -181,11 +182,10 @@ const RegisterPage = () => {
                 <button
                   type="button"
                   onClick={() => setFormData({ ...formData, role: "consumer" })}
-                  className={`relative p-6 rounded-2xl border-2 transition-all duration-300 ${
-                    formData.role === "consumer"
-                      ? "border-green-500 bg-green-50 shadow-lg"
-                      : "border-gray-200 bg-white hover:border-green-300"
-                  }`}
+                  className={`relative p-6 rounded-2xl border-2 transition-all duration-300 ${formData.role === "consumer"
+                    ? "border-green-500 bg-green-50 shadow-lg"
+                    : "border-gray-200 bg-white hover:border-green-300"
+                    }`}
                 >
                   <div className="flex flex-col items-center">
                     <FaShoppingCart className={`text-4xl mb-3 ${formData.role === "consumer" ? "text-green-600" : "text-gray-400"}`} />
@@ -204,11 +204,10 @@ const RegisterPage = () => {
                 <button
                   type="button"
                   onClick={() => setFormData({ ...formData, role: "farmer" })}
-                  className={`relative p-6 rounded-2xl border-2 transition-all duration-300 ${
-                    formData.role === "farmer"
-                      ? "border-green-500 bg-green-50 shadow-lg"
-                      : "border-gray-200 bg-white hover:border-green-300"
-                  }`}
+                  className={`relative p-6 rounded-2xl border-2 transition-all duration-300 ${formData.role === "farmer"
+                    ? "border-green-500 bg-green-50 shadow-lg"
+                    : "border-gray-200 bg-white hover:border-green-300"
+                    }`}
                 >
                   <div className="flex flex-col items-center">
                     <FaTractor className={`text-4xl mb-3 ${formData.role === "farmer" ? "text-green-600" : "text-gray-400"}`} />

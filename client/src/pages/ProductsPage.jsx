@@ -8,6 +8,7 @@ import { getCategories } from "../redux/slices/categorySlice";
 import ProductCard from "../components/ProductCard";
 import Loader from "../components/Loader";
 import { FaFilter, FaSearch, FaLeaf, FaSeedling, FaShoppingBasket, FaTimes } from "react-icons/fa";
+import AnimatedBackground from "../components/AnimatedBackground";
 import "../styles/animations.css";
 
 const ProductsPage = () => {
@@ -87,9 +88,9 @@ const ProductsPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-green-50 via-white to-emerald-50">
+    <div className="min-h-screen bg-gradient-to-b from-green-50 via-emerald-50 to-amber-50 relative">
       {/* Hero Section */}
-      <section className="relative py-20 overflow-hidden bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50">
+      <section className="relative py-20 overflow-hidden bg-gradient-to-br from-green-100/60 via-emerald-50 to-amber-50/40">
         {/* Animated Background Blobs */}
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute top-10 left-10 w-72 h-72 bg-gradient-to-br from-green-200 to-emerald-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float"></div>
@@ -161,11 +162,10 @@ const ProductsPage = () => {
 
                   <button
                     onClick={toggleFilters}
-                    className={`flex items-center gap-3 px-6 py-4 rounded-2xl font-bold shadow-lg transform hover:-translate-y-1 transition-all duration-300 ${
-                      showFilters
-                        ? "bg-gradient-to-r from-red-500 to-orange-500 text-white hover:shadow-glow-green"
-                        : "bg-gradient-to-r from-green-500 to-emerald-600 text-white hover:shadow-glow-green"
-                    }`}
+                    className={`flex items-center gap-3 px-6 py-4 rounded-2xl font-bold shadow-lg transform hover:-translate-y-1 transition-all duration-300 ${showFilters
+                      ? "bg-gradient-to-r from-red-500 to-orange-500 text-white hover:shadow-glow-green"
+                      : "bg-gradient-to-r from-green-500 to-emerald-600 text-white hover:shadow-glow-green"
+                      }`}
                   >
                     {showFilters ? <FaTimes className="text-xl" /> : <FaFilter className="text-xl" />}
                     <span>{showFilters ? "Close" : "Filters"}</span>
@@ -232,7 +232,7 @@ const ProductsPage = () => {
                 Showing {sortedProducts.length} product{sortedProducts.length !== 1 ? "s" : ""}
               </p>
             </div>
-            
+
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
               {sortedProducts.map((product, index) => (
                 <div

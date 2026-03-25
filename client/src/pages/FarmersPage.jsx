@@ -6,6 +6,7 @@ import { getAllFarmers } from "../redux/slices/farmerSlice";
 import FarmerCard from "../components/FarmerCard";
 import Loader from "../components/Loader";
 import { FaSearch, FaLeaf, FaTractor, FaUsers, FaMapMarkerAlt, FaSeedling } from "react-icons/fa";
+import AnimatedBackground from "../components/AnimatedBackground";
 import "../styles/animations.css";
 
 const FarmersPage = () => {
@@ -38,9 +39,9 @@ const FarmersPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-green-50 via-white to-emerald-50">
+    <div className="min-h-screen bg-gradient-to-b from-emerald-50 via-green-50 to-teal-50 relative">
       {/* Hero Section */}
-      <section className="relative py-20 overflow-hidden bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50">
+      <section className="relative py-20 overflow-hidden bg-gradient-to-br from-emerald-100/60 via-green-50 to-teal-100/40">
         {/* Animated Background Blobs */}
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute top-10 left-10 w-72 h-72 bg-gradient-to-br from-green-200 to-emerald-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float"></div>
@@ -132,7 +133,7 @@ const FarmersPage = () => {
                 Showing {filteredFarmers.length} farmer{filteredFarmers.length !== 1 ? "s" : ""}
               </p>
             </div>
-            
+
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {filteredFarmers.map((farmer, index) => (
                 <div

@@ -23,6 +23,7 @@ import {
   FaArrowRight,
 } from "react-icons/fa";
 import { member1, member2, member3, member4 } from "../assets";
+import AnimatedBackground from "../components/AnimatedBackground";
 import "../styles/animations.css";
 
 const teamMembers = [
@@ -174,9 +175,9 @@ const AboutPage = () => {
   ];
 
   return (
-    <div className="overflow-hidden">
+    <div className="overflow-hidden relative">
       {/* Hero Section with 3D Effects */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50">
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-teal-50/70 via-emerald-50 to-cyan-50/40">
         {/* Animated Background Blobs */}
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute top-20 left-10 w-96 h-96 bg-gradient-to-br from-green-200 to-emerald-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-float"></div>
@@ -216,7 +217,7 @@ const AboutPage = () => {
 
             {/* Subheading */}
             <p className="text-xl md:text-2xl text-gray-600 mb-12 max-w-4xl mx-auto leading-relaxed animate-slide-up animation-delay-1000">
-              Revolutionizing agriculture by connecting local farmers directly with consumers, 
+              Revolutionizing agriculture by connecting local farmers directly with consumers,
               promoting sustainable farming, and building stronger communities through technology.
             </p>
 
@@ -231,7 +232,7 @@ const AboutPage = () => {
                   <FaArrowRight className="ml-3 group-hover:translate-x-1 transition-transform" />
                 </span>
               </Link>
-              
+
               <Link
                 to="/products"
                 className="group inline-flex items-center justify-center px-10 py-4 text-lg font-bold text-green-600 bg-white border-2 border-green-200 rounded-2xl shadow-xl hover:shadow-2xl hover:border-green-300 hover:bg-green-50 transform hover:-translate-y-1 transition-all duration-300"
@@ -347,6 +348,16 @@ const AboutPage = () => {
       {/* Mission & Vision Section */}
       <section className="py-24 bg-gradient-to-b from-green-50 to-white">
         <div className="container mx-auto px-4">
+          {/* Section Heading */}
+          <div className="text-center mb-14">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">
+              Our Mission &amp; Vision
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Driving the future of agriculture with purpose, transparency, and innovation
+            </p>
+          </div>
+
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
             {/* Mission */}
             <div className="bg-white/80 backdrop-blur-xl p-10 rounded-3xl shadow-3d hover:shadow-3d-hover transition-all duration-500 border border-white/20">
@@ -357,12 +368,12 @@ const AboutPage = () => {
                 <h2 className="text-3xl font-bold text-gray-800">Our Mission</h2>
               </div>
               <p className="text-gray-700 text-lg leading-relaxed mb-4">
-                To create a direct, transparent, and sustainable connection between local farmers and consumers, 
-                eliminating middlemen and ensuring fair compensation for farmers while providing fresh, 
+                To create a direct, transparent, and sustainable connection between local farmers and consumers,
+                eliminating middlemen and ensuring fair compensation for farmers while providing fresh,
                 quality produce to consumers.
               </p>
               <p className="text-gray-700 text-lg leading-relaxed">
-                We believe in empowering farmers with technology, building trust through transparency, 
+                We believe in empowering farmers with technology, building trust through transparency,
                 and creating a sustainable food ecosystem that benefits everyone.
               </p>
             </div>
@@ -376,12 +387,12 @@ const AboutPage = () => {
                 <h2 className="text-3xl font-bold text-gray-800">Our Vision</h2>
               </div>
               <p className="text-gray-700 text-lg leading-relaxed mb-4">
-                To become the leading platform for farm-to-table connections across India, 
-                revolutionizing the agricultural supply chain and creating a sustainable, 
+                To become the leading platform for farm-to-table connections across India,
+                revolutionizing the agricultural supply chain and creating a sustainable,
                 technology-driven farming ecosystem.
               </p>
               <p className="text-gray-700 text-lg leading-relaxed">
-                We envision a future where every farmer has a digital presence, every consumer knows 
+                We envision a future where every farmer has a digital presence, every consumer knows
                 their food's origin, and communities thrive through local, sustainable agriculture.
               </p>
             </div>
@@ -500,7 +511,7 @@ const AboutPage = () => {
                 </div>
                 <h3 className="text-xl font-bold mb-4 text-gray-800">Connect</h3>
                 <p className="text-gray-600 leading-relaxed">
-                  Farmers create detailed profiles showcasing their farms, growing practices, and available produce. 
+                  Farmers create detailed profiles showcasing their farms, growing practices, and available produce.
                   Consumers browse and discover local farms in their area with advanced search filters.
                 </p>
               </div>
@@ -519,7 +530,7 @@ const AboutPage = () => {
                 </div>
                 <h3 className="text-xl font-bold mb-4 text-gray-800">Order</h3>
                 <p className="text-gray-600 leading-relaxed">
-                  Browse available products by category, farm, or location. Select items, communicate with farmers, 
+                  Browse available products by category, farm, or location. Select items, communicate with farmers,
                   and place orders directly. Choose between pickup or delivery options.
                 </p>
               </div>
@@ -538,7 +549,7 @@ const AboutPage = () => {
                 </div>
                 <h3 className="text-xl font-bold mb-4 text-gray-800">Enjoy</h3>
                 <p className="text-gray-600 leading-relaxed">
-                  Receive fresh, locally grown produce directly from farmers. Build lasting relationships, 
+                  Receive fresh, locally grown produce directly from farmers. Build lasting relationships,
                   provide feedback, and support your local agricultural community.
                 </p>
               </div>
@@ -660,7 +671,7 @@ const AboutPage = () => {
               <span className="text-yellow-300"> Agricultural Revolution?</span>
             </h2>
             <p className="text-xl md:text-2xl mb-12 max-w-3xl mx-auto leading-relaxed opacity-90">
-              Whether you're a farmer looking to expand your reach or a consumer seeking fresh, 
+              Whether you're a farmer looking to expand your reach or a consumer seeking fresh,
               local produce, KisanMithra is your gateway to a sustainable food future.
             </p>
 
@@ -716,7 +727,7 @@ const AboutPage = () => {
             <span className="text-2xl font-bold">KisanMithra</span>
           </div>
           <p className="text-gray-400 max-w-2xl mx-auto">
-            Empowering farmers, connecting communities, and revolutionizing agriculture through technology. 
+            Empowering farmers, connecting communities, and revolutionizing agriculture through technology.
             Together, we're building a sustainable food future.
           </p>
           <div className="mt-6 flex justify-center items-center space-x-2 text-gray-400">
