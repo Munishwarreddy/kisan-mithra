@@ -85,6 +85,9 @@ exports.verifyToken = async (req, res, next) => {
   }
 };
 
+// Alias for backward compatibility
+exports.protect = exports.verifyToken;
+
 // Middleware to check if user is admin
 exports.isAdmin = (req, res, next) => {
   if (req.user && req.user.role === "admin") {

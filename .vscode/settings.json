@@ -1,4 +1,10 @@
 {
     "kiroAgent.configureMCP": "Disabled",
-    "javascript.autoClosingTags": false
+    "javascript.autoClosingTags": false,
+    "css.validate": false,
+    "less.validate": false,
+    "scss.validate": false,
+    "files.associations": {
+        "*.css": "tailwindcss"
+    }
 }
