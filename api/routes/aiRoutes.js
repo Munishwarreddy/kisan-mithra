@@ -10,6 +10,7 @@ const sentimentAnalyzer = require('../services/ai/sentimentAnalyzer');
 const smartReplyEngine = require('../services/ai/smartReplyEngine');
 const dealSummarizer = require('../services/ai/dealSummarizer');
 const pricePredictor = require('../services/ai/pricePredictor');
+const chatbotService = require('../services/ai/chatbotService');
 const Message = require('../models/MessageModel');
 const Product = require('../models/ProductModel');
 
@@ -321,6 +322,45 @@ router.post('/price-prediction', protect, async (req, res) => {
     res.status(500).json({
       success: false,
       message: 'Failed to generate price prediction',
+      error: error.message
+    });
+  }
+});
+
+/**
+ * @route   POST /api/ai/chat
+ * @desc    Chat with the AI Assistant
+ * @access  Public
+ */
+router.post('/chat', async (req, res) => {
+  try {
+    const { message, history } = req.body;
+
+    if (!message) {
+      return res.status(400).json({
+        success: false,
+        message: 'Message is required'
+      });
+    }
+
+    const response = await chatbotService.processChat(message, history);
+
+    if (!response.success) {
+      return res.status(500).json({
+        success: false,
+        message: response.error
+      });
+    }
+
+    res.json({
+      success: true,
+      data: response.text
+    });
+  } catch (error) {
+    console.error('Chatbot route error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to process chat',
       error: error.message
     });
   }

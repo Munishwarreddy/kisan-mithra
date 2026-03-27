@@ -10,6 +10,7 @@ import ProductCard from "../components/ProductCard";
 import FarmerCard from "../components/FarmerCard";
 import Loader from "../components/Loader";
 import AnimatedBackground from "../components/AnimatedBackground";
+import FloatingChatbot from "../components/FloatingChatbot";
 import "../styles/animations.css";
 import {
   FaLeaf,
@@ -1421,6 +1422,9 @@ const HomePage = () => {
           </Link>
         </div>
       </section>
+      <footer></footer>
+
+      <FloatingChatbot />
     </div>
   );
 };

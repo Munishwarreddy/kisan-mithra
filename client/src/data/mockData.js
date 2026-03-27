@@ -401,334 +401,60 @@ export const categories = [
 ];
 
 // 20 Products across all categories
-export const products = [
-  // Vegetables (5 products)
-  {
-    _id: "prod1",
-    name: "Fresh Tomatoes",
-    description: "Farm-fresh red tomatoes, rich in vitamins and perfect for salads and cooking",
-    price: 35,
-    unit: "kg",
-    category: "cat1",
-    categoryName: "Vegetables",
-    farmer: "ap7",
-    farmerName: "Narasimha Murthy",
-    stock: 500,
-    isOrganic: true,
-    image: "https://images.unsplash.com/photo-1546470427-227a1e3b0b5f?w=400&h=300&fit=crop",
-    rating: 4.7,
-    reviewCount: 45
-  },
-  {
-    _id: "prod2",
-    name: "Green Chillies",
-    description: "Spicy green chillies from Andhra Pradesh, perfect for adding heat to your dishes",
-    price: 60,
-    unit: "kg",
-    category: "cat1",
-    categoryName: "Vegetables",
-    farmer: "ap2",
-    farmerName: "Lakshmi Narayana",
-    stock: 300,
-    isOrganic: true,
-    image: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400&h=300&fit=crop",
-    rating: 4.8,
-    reviewCount: 38
-  },
-  {
-    _id: "prod3",
-    name: "Brinjal (Eggplant)",
-    description: "Fresh purple brinjal, perfect for curries and traditional Indian dishes",
-    price: 40,
-    unit: "kg",
-    category: "cat1",
-    categoryName: "Vegetables",
-    farmer: "tg5",
-    farmerName: "Ravi Teja",
-    stock: 400,
-    isOrganic: false,
-    image: "https://images.unsplash.com/photo-1659261200833-ec8761558af7?w=400&h=300&fit=crop",
-    rating: 4.5,
-    reviewCount: 32
-  },
-  {
-    _id: "prod4",
-    name: "Onions",
-    description: "Premium red onions from local farms, essential for every kitchen",
-    price: 45,
-    unit: "kg",
-    category: "cat1",
-    categoryName: "Vegetables",
-    farmer: "tg5",
-    farmerName: "Ravi Teja",
-    stock: 600,
-    isOrganic: false,
-    image: "https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=400&h=300&fit=crop",
-    rating: 4.6,
-    reviewCount: 52
-  },
-  {
-    _id: "prod5",
-    name: "Potatoes",
-    description: "Fresh farm potatoes, versatile vegetable for various dishes",
-    price: 25,
-    unit: "kg",
-    category: "cat1",
-    categoryName: "Vegetables",
-    farmer: "tg5",
-    farmerName: "Ravi Teja",
-    stock: 800,
-    isOrganic: false,
-    image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400&h=300&fit=crop",
-    rating: 4.4,
-    reviewCount: 48
-  },
 
-  // Fruits (5 products)
-  {
-    _id: "prod6",
-    name: "Alphonso Mangoes",
-    description: "King of mangoes from Andhra Pradesh, sweet and aromatic",
-    price: 600,
-    unit: "dozen",
-    category: "cat2",
-    categoryName: "Fruits",
-    farmer: "ap6",
-    farmerName: "Venkateswara Rao",
-    stock: 200,
-    isOrganic: true,
-    image: "https://images.unsplash.com/photo-1601493700631-2b16ec4b4716?w=400&h=300&fit=crop",
-    rating: 4.9,
-    reviewCount: 67
-  },
-  {
-    _id: "prod7",
-    name: "Bananas",
-    description: "Fresh ripe bananas from Telangana, rich in potassium",
-    price: 50,
-    unit: "dozen",
-    category: "cat2",
-    categoryName: "Fruits",
-    farmer: "ap8",
-    farmerName: "Prasad Reddy",
-    stock: 500,
-    isOrganic: false,
-    image: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=400&h=300&fit=crop",
-    rating: 4.6,
-    reviewCount: 54
-  },
-  {
-    _id: "prod8",
-    name: "Pomegranate",
-    description: "Juicy pomegranates rich in antioxidants and vitamins",
-    price: 140,
-    unit: "kg",
-    category: "cat2",
-    categoryName: "Fruits",
-    farmer: "tg8",
-    farmerName: "Anand Kumar",
-    stock: 250,
-    isOrganic: true,
-    image: "https://images.unsplash.com/photo-1547514701-42782101795e?w=400&h=300&fit=crop",
-    rating: 4.8,
-    reviewCount: 41
-  },
-  {
-    _id: "prod9",
-    name: "Grapes",
-    description: "Sweet seedless grapes from Telangana, perfect for snacking",
-    price: 90,
-    unit: "kg",
-    category: "cat2",
-    categoryName: "Fruits",
-    farmer: "tg10",
-    farmerName: "Sai Kumar",
-    stock: 300,
-    isOrganic: true,
-    image: "https://images.unsplash.com/photo-1599819177626-c2f9c9ca6f68?w=400&h=300&fit=crop",
-    rating: 4.7,
-    reviewCount: 36
-  },
-  {
-    _id: "prod10",
-    name: "Guava",
-    description: "Fresh guavas, vitamin C rich and delicious",
-    price: 60,
-    unit: "kg",
-    category: "cat2",
-    categoryName: "Fruits",
-    farmer: "tg8",
-    farmerName: "Anand Kumar",
-    stock: 350,
-    isOrganic: false,
-    image: "https://images.unsplash.com/photo-1536511132770-e5058c7e8c46?w=400&h=300&fit=crop",
-    rating: 4.5,
-    reviewCount: 29
-  },
 
-  // Grains (4 products)
-  {
-    _id: "prod11",
-    name: "Basmati Rice",
-    description: "Premium long-grain aromatic rice, perfect for biryanis",
-    price: 120,
-    unit: "kg",
-    category: "cat3",
-    categoryName: "Grains",
-    farmer: "ap1",
-    farmerName: "Venkata Ramana",
-    stock: 1000,
-    isOrganic: true,
-    image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&h=300&fit=crop",
-    rating: 4.9,
-    reviewCount: 78
-  },
-  {
-    _id: "prod12",
-    name: "Sona Masoori Rice",
-    description: "Popular medium-grain rice from Andhra, ideal for daily meals",
-    price: 65,
-    unit: "kg",
-    category: "cat3",
-    categoryName: "Grains",
-    farmer: "tg1",
-    farmerName: "Krishna Reddy",
-    stock: 1200,
-    isOrganic: false,
-    image: "https://images.unsplash.com/photo-1516684732162-798a0062be99?w=400&h=300&fit=crop",
-    rating: 4.7,
-    reviewCount: 65
-  },
-  {
-    _id: "prod13",
-    name: "Maize (Corn)",
-    description: "Fresh yellow maize from Telangana farms, nutritious and versatile",
-    price: 30,
-    unit: "kg",
-    category: "cat3",
-    categoryName: "Grains",
-    farmer: "tg2",
-    farmerName: "Rajesh Kumar",
-    stock: 700,
-    isOrganic: false,
-    image: "https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=400&h=300&fit=crop",
-    rating: 4.5,
-    reviewCount: 42
-  },
-  {
-    _id: "prod14",
-    name: "Jowar (Sorghum)",
-    description: "Nutritious millet grain, gluten-free and healthy",
-    price: 50,
-    unit: "kg",
-    category: "cat3",
-    categoryName: "Grains",
-    farmer: "ap1",
-    farmerName: "Venkata Ramana",
-    stock: 400,
-    isOrganic: true,
-    image: "https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=400&h=300&fit=crop",
-    rating: 4.6,
-    reviewCount: 34
-  },
 
-  // Pulses (3 products)
-  {
-    _id: "prod15",
-    name: "Toor Dal",
-    description: "Premium pigeon pea lentils, protein-rich and delicious",
-    price: 120,
-    unit: "kg",
-    category: "cat4",
-    categoryName: "Pulses",
-    farmer: "ap10",
-    farmerName: "Satya Narayana",
-    stock: 600,
-    isOrganic: false,
-    image: "https://images.unsplash.com/photo-1596797038530-2c107229654b?w=400&h=300&fit=crop",
-    rating: 4.7,
-    reviewCount: 51
-  },
-  {
-    _id: "prod16",
-    name: "Moong Dal",
-    description: "Green gram lentils, protein-rich and easy to digest",
-    price: 110,
-    unit: "kg",
-    category: "cat4",
-    categoryName: "Pulses",
-    farmer: "ap10",
-    farmerName: "Satya Narayana",
-    stock: 500,
-    isOrganic: true,
-    image: "https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?w=400&h=300&fit=crop",
-    rating: 4.8,
-    reviewCount: 46
-  },
-  {
-    _id: "prod17",
-    name: "Chana Dal",
-    description: "Split chickpeas, popular in Indian cuisine",
-    price: 100,
-    unit: "kg",
-    category: "cat4",
-    categoryName: "Pulses",
-    farmer: "ap10",
-    farmerName: "Satya Narayana",
-    stock: 550,
-    isOrganic: false,
-    image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=400&h=300&fit=crop",
-    rating: 4.6,
-    reviewCount: 39
-  },
-
-  // Spices (3 products)
-  {
-    _id: "prod18",
-    name: "Turmeric Powder",
-    description: "Pure turmeric from Nizamabad, anti-inflammatory and aromatic",
-    price: 180,
-    unit: "kg",
-    category: "cat5",
-    categoryName: "Spices",
-    farmer: "ap3",
-    farmerName: "Srinivasa Rao",
-    stock: 300,
-    isOrganic: true,
-    image: "https://images.unsplash.com/photo-1615485500704-8e990f9900f7?w=400&h=300&fit=crop",
-    rating: 4.9,
-    reviewCount: 72
-  },
-  {
-    _id: "prod19",
-    name: "Red Chilli Powder",
-    description: "Spicy red chilli powder from Guntur, adds heat to any dish",
-    price: 200,
-    unit: "kg",
-    category: "cat5",
-    categoryName: "Spices",
-    farmer: "tg7",
-    farmerName: "Venkat Swamy",
-    stock: 350,
-    isOrganic: true,
-    image: "https://images.unsplash.com/photo-1599639957043-f3aa5c986398?w=400&h=300&fit=crop",
-    rating: 4.8,
-    reviewCount: 58
-  },
-  {
-    _id: "prod20",
-    name: "Fresh Ginger",
-    description: "Fresh ginger root, aromatic and spicy, great for health",
-    price: 120,
-    unit: "kg",
-    category: "cat5",
-    categoryName: "Spices",
-    farmer: "tg6",
-    farmerName: "Balaji Rao",
-    stock: 400,
-    isOrganic: false,
-    image: "https://images.unsplash.com/photo-1599639957043-f3aa5c986398?w=400&h=300&fit=crop",
-    rating: 4.7,
-    reviewCount: 44
+// Auto-generated products explicitly matching ONLY the natively defined specialtyProducts
+export const products = [...andhraFarmers, ...telanganaFarmers].flatMap((farmer) => {
+  if (!farmer.specialtyProducts) return [];
+  
+  const generatedProducts = [];
+  const targetCount = farmer.totalProducts || farmer.specialtyProducts.length || 0;
+  
+  for (let i = 0; i < targetCount; i++) {
+    if (i < farmer.specialtyProducts.length) {
+      // Direct physical product map
+      const sp = farmer.specialtyProducts[i];
+      generatedProducts.push({
+        _id: `auto_prod_${farmer._id}_${i}`,
+        name: sp.name,
+        description: `Farm-fresh ${sp.name} directly from ${farmer.name}'s farm located in ${farmer.farmLocation}.`,
+        price: sp.price,
+        unit: sp.unit,
+        category: "cat1", 
+        categoryName: farmer.specialization || "General",
+        farmer: farmer._id,
+        farmerName: farmer.name,
+        stock: Math.floor(Math.random() * 500) + 100,
+        isOrganic: Math.random() > 0.5,
+        image: sp.image || "https://images.unsplash.com/photo-1546470427-227a1e3b0b5f?w=400&h=300&fit=crop",
+        rating: (Math.random() * 1.5 + 3.5).toFixed(1),
+        reviewCount: Math.floor(Math.random() * 100) + 10
+      });
+    } else {
+      // Synthesize missing premium padding to exactly match their arbitrary totalProducts!
+      const variationPrefixes = ["Premium", "Fresh", "Export Quality", "Raw", "Natural", "Hand-picked"];
+      const prefix = variationPrefixes[i % variationPrefixes.length];
+      const fallbackName = farmer.specialization || "Produce";
+      
+      generatedProducts.push({
+        _id: `auto_prod_${farmer._id}_${i}`,
+        name: `${prefix} ${fallbackName}`,
+        description: `${prefix} ${fallbackName} safely sourced from ${farmer.farmLocation}.`,
+        price: Math.floor(Math.random() * 100) + 50,
+        unit: "kg",
+        category: "cat1", 
+        categoryName: farmer.specialization || "General",
+        farmer: farmer._id,
+        farmerName: farmer.name,
+        stock: Math.floor(Math.random() * 300) + 50,
+        isOrganic: Math.random() > 0.5,
+        image: "https://images.unsplash.com/photo-1546470427-227a1e3b0b5f?w=400&h=300&fit=crop",
+        rating: (Math.random() * 1.5 + 3.5).toFixed(1),
+        reviewCount: Math.floor(Math.random() * 50) + 5
+      });
+    }
   }
-];
+
+  return generatedProducts;
+});

@@ -286,6 +286,7 @@ exports.sendMessage = async (req, res) => {
       }
     });
   } catch (error) {
+    require('fs').appendFileSync('api_error.txt', new Date().toISOString() + '\\n' + error.stack + '\n\n');
     console.error("Error sending message:", error);
     res.status(500).json({
       success: false,

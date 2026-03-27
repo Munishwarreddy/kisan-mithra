@@ -52,7 +52,7 @@ export const register = createAsyncThunk(
   async (userData, { rejectWithValue }) => {
     try {
       const { data } = await axios.post(`${API_URL}/auth/register`, userData);
-      localStorage.setItem("token", data.token);
+      // We no longer automatically set the token so the user must sign in manually
       return data;
     } catch (error) {
       return rejectWithValue(
@@ -165,9 +165,8 @@ const authSlice = createSlice({
       })
       .addCase(register.fulfilled, (state, action) => {
         state.loading = false;
-        state.isAuthenticated = true;
-        state.user = action.payload.user;
-        state.token = action.payload.token;
+        // User must explicitly log in after registration per requirement
+        state.isAuthenticated = false;
         state.error = null;
       })
       .addCase(register.rejected, (state, action) => {

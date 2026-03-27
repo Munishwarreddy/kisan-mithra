@@ -21,8 +21,9 @@ export const sendMessage = createAsyncThunk(
       const { data } = await axios.post(`${API_URL}/messages`, messageData, config)
       return data
     } catch (error) {
-      const message = error.response && error.response.data.message ? error.response.data.message : error.message
-      return rejectWithValue(message)
+      const message = error.response?.data?.error || error.response?.data?.message || error.message;
+      console.error('Send Message Error:', error.response?.data);
+      return rejectWithValue(message);
     }
   },
 )
@@ -122,14 +123,14 @@ const messageSlice = createSlice({
       .addCase(sendMessage.fulfilled, (state, action) => {
         state.loading = false
 
-        const { receiver } = action.payload.data
-        const receiverId = receiver._id || receiver
+        const { recipient } = action.payload.data
+        const recipientId = recipient._id || recipient
 
         // Add message to conversation
-        if (state.messages[receiverId]) {
-          state.messages[receiverId].push(action.payload.data)
+        if (state.messages[recipientId]) {
+          state.messages[recipientId].push(action.payload.data)
         } else {
-          state.messages[receiverId] = [action.payload.data]
+          state.messages[recipientId] = [action.payload.data]
         }
       })
       .addCase(sendMessage.rejected, (state, action) => {

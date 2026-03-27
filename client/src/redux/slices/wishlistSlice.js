@@ -68,17 +68,17 @@ const wishlistSlice = createSlice({
       })
       .addCase(fetchWishlist.fulfilled, (state, action) => {
         state.loading = false;
-        state.items = action.payload;
+        state.items = action.payload?.data?.products || [];
       })
       .addCase(fetchWishlist.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })
       .addCase(addToWishlist.fulfilled, (state, action) => {
-        state.items = action.payload;
+        state.items = action.payload?.data?.products || [];
       })
       .addCase(removeFromWishlist.fulfilled, (state, action) => {
-        state.items = state.items.filter(item => item.product._id !== action.payload);
+        state.items = state.items.filter(item => item.product?._id !== action.payload);
       });
   },
 });

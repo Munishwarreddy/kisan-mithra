@@ -60,7 +60,7 @@ const ConversationPage = () => {
 
     dispatch(
       sendMessage({
-        receiver: userId,
+        recipient: userId,
         content: newMessage,
       })
     );

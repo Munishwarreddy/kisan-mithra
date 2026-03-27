@@ -100,7 +100,7 @@ const ProductDetailPage = () => {
 
     dispatch(
       sendMessage({
-        receiver: product.farmer._id,
+        recipient: product.farmer._id || product.farmer,
         content: message,
       })
     );

@@ -41,9 +41,8 @@ const OrderDetailPage = () => {
 
     dispatch(
       sendMessage({
-        receiver: receiverId,
+        recipient: order.farmer._id,
         content: message,
-        relatedOrder: id,
       })
     );
 

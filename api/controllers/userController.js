@@ -1,12 +1,26 @@
 const User = require("../models/UserModel");
 const FarmerProfile = require("../models/FarmerProfileModel");
 
+const Product = require("../models/ProductModel");
+
 // @desc    Get all farmers
 // @route   GET /api/users/farmers
 // @access  Public
 exports.getAllFarmers = async (req, res) => {
   try {
-    const farmers = await User.find({ role: "farmer" }).select("-password");
+    let farmers = await User.find({ role: "farmer" }).select("-password").lean();
+
+    // Fetch products and attach as specialtyProducts
+    for (let farmer of farmers) {
+      // Get the count of total products
+      const count = await Product.countDocuments({ farmer: farmer._id });
+      farmer.totalProducts = count;
+      farmer.productsCount = count;
+
+      // Get up to 3 products to display
+      const products = await Product.find({ farmer: farmer._id }).limit(3).lean();
+      farmer.specialtyProducts = products || [];
+    }
 
     res.json({
       success: true,
@@ -37,13 +51,17 @@ exports.getFarmerProfile = async (req, res) => {
         .json({ success: false, message: "Farmer not found" });
     }
 
-    const farmerProfile = await FarmerProfile.findOne({ user: req.params.id });
+    const farmerProfile = await FarmerProfile.findOne({ user: req.params.id }).lean();
+    
+    // Fetch products belonging to this farmer
+    const products = await Product.find({ farmer: req.params.id }).lean();
 
     res.json({
       success: true,
       data: {
         farmer,
         profile: farmerProfile || {},
+        products: products || [],
       },
     });
   } catch (error) {

@@ -68,17 +68,17 @@ const savedFarmersSlice = createSlice({
       })
       .addCase(fetchSavedFarmers.fulfilled, (state, action) => {
         state.loading = false;
-        state.farmers = action.payload;
+        state.farmers = action.payload?.data?.farmers || [];
       })
       .addCase(fetchSavedFarmers.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })
       .addCase(saveFarmer.fulfilled, (state, action) => {
-        state.farmers = action.payload;
+        state.farmers = action.payload?.data?.farmers || [];
       })
       .addCase(unsaveFarmer.fulfilled, (state, action) => {
-        state.farmers = state.farmers.filter(farmer => farmer.farmer._id !== action.payload);
+        state.farmers = state.farmers.filter(farmer => farmer.farmer?._id !== action.payload);
       });
   },
 });

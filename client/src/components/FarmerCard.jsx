@@ -96,7 +96,7 @@ const FarmerCard = ({ farmer }) => {
               <span className="text-xs text-gray-600">Products</span>
             </div>
             <div className="text-lg font-bold text-green-600">
-              {farmer.totalProducts || farmer.productsCount || 0}
+              {farmer.totalProducts || 0}
             </div>
           </div>
 

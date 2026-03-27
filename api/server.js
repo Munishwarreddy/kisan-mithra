@@ -41,31 +41,42 @@ app.use(cors({
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Database connection
-mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/kisanmithra', {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-})
-.then(async () => {
-  console.log('✅ MongoDB connected successfully');
-  
-  // Initialize Redis for AI caching
+// Database connection function with fallback to Memory Server
+const connectDatabase = async () => {
+  const uri = process.env.MONGO_URI || 'mongodb://localhost:27017/kisanmithra';
   try {
-    await initRedis();
-    console.log('✅ Redis connected successfully');
-  } catch (error) {
-    console.warn('⚠️  Redis connection failed - AI caching disabled:', error.message);
+    // Attempt standard connection first with a brief 3s timeout to fail fast if no local db
+    await mongoose.connect(uri, {
+      useNewUrlParser: true,
+      useUnifiedTopology: true,
+      serverSelectionTimeoutMS: 3000
+    });
+    console.log('✅ MongoDB connected successfully to primary database');
+  } catch (err) {
+    if (uri.includes('localhost') || uri.includes('127.0.0.1')) {
+      console.warn('⚠️ Primary MongoDB connection failed. Starting fallback in-memory database for project demonstration...');
+      const { MongoMemoryServer } = require('mongodb-memory-server');
+      const memoryServer = await MongoMemoryServer.create();
+      const memoryUri = memoryServer.getUri();
+      await mongoose.connect(memoryUri, {
+        useNewUrlParser: true,
+        useUnifiedTopology: true,
+      });
+      console.log('✅ Connected to MongoDB Memory Server successfully!');
+    } else {
+      console.error('❌ MongoDB connection error:', err);
+      process.exit(1);
+    }
   }
-  
-  // Initialize subscription automation after database connection
+
+  // Initialize automation after database connection
   initializeSubscriptionAutomation();
-  // Initialize contract automation after database connection
   initializeContractAutomation();
-  // Initialize Socket.io after database connection
   const io = initializeSocketIO(server);
   setSocketIO(io);
-})
-.catch((err) => console.error('❌ MongoDB connection error:', err));
+};
+
+connectDatabase().catch((err) => console.error('❌ Database initialization error:', err));
 
 // Basic routes
 app.get('/', (req, res) => {

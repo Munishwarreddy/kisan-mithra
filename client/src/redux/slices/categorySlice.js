@@ -4,7 +4,7 @@ import { toast } from "react-toastify";
 import { categories as mockCategories } from "../../data/mockData";
 
 const API_URL = import.meta.env.VITE_API_URL;
-const USE_MOCK_DATA = true; // Set to false when API is ready
+const USE_MOCK_DATA = false; // Set to false when API is ready
 
 // Get all categories
 export const getCategories = createAsyncThunk(

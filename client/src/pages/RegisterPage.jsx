@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { register, clearError } from "../redux/slices/authSlice";
+import { toast } from "react-toastify";
 import {
   FaUser,
   FaEnvelope,
@@ -78,7 +79,7 @@ const RegisterPage = () => {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (formData.password !== formData.confirmPassword) {
@@ -87,16 +88,34 @@ const RegisterPage = () => {
     }
 
     setPasswordError("");
+    const addressString = [
+      formData.address.street,
+      formData.address.city,
+      formData.address.state,
+      formData.address.zipCode
+    ].filter(Boolean).join(", ");
+
     const userData = {
       name: formData.name,
       email: formData.email,
       password: formData.password,
       role: formData.role,
-      phone: formData.phone,
-      address: formData.address,
+      address: addressString,
     };
 
-    dispatch(register(userData));
+    if (formData.phone) {
+      userData.phone = formData.phone;
+    }
+
+    try {
+      await dispatch(register(userData)).unwrap();
+      toast.success("Account created successfully! Redirecting to login...");
+      setTimeout(() => {
+        navigate("/login");
+      }, 2000);
+    } catch (err) {
+      toast.error(err || "Registration failed. Please check the form.");
+    }
   };
 
   if (loading) {

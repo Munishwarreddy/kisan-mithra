@@ -121,12 +121,17 @@ const seedDatabase = async () => {
 
       await FarmerProfile.create({
         user: farmer._id,
+        farmName: `${farmerData.name}'s Farm`,
         farmSize: farmerData.farmSize,
-        farmLocation: farmerData.location,
-        experience: farmerData.experience,
-        specialization: farmerData.specialization,
-        certifications: farmerData.isOrganic ? ["Organic Certified"] : [],
-        bio: `Experienced ${farmerData.specialization} farmer from ${farmerData.location} with ${farmerData.experience} years of expertise in sustainable farming practices.`,
+        location: {
+          address: farmerData.location,
+          city: farmerData.location.split(', ')[0],
+          state: farmerData.location.split(', ')[1] || 'Andhra Pradesh'
+        },
+        yearsOfExperience: farmerData.experience,
+        specialties: [farmerData.specialization],
+        certifications: [],
+        description: `Experienced ${farmerData.specialization} farmer from ${farmerData.location} with ${farmerData.experience} years of expertise in sustainable farming practices.`,
       });
 
       andhraFarmersCreated.push(farmer);
@@ -147,12 +152,17 @@ const seedDatabase = async () => {
 
       await FarmerProfile.create({
         user: farmer._id,
+        farmName: `${farmerData.name}'s Farm`,
         farmSize: farmerData.farmSize,
-        farmLocation: farmerData.location,
-        experience: farmerData.experience,
-        specialization: farmerData.specialization,
-        certifications: farmerData.isOrganic ? ["Organic Certified"] : [],
-        bio: `Dedicated ${farmerData.specialization} farmer from ${farmerData.location} with ${farmerData.experience} years of experience in modern agricultural techniques.`,
+        location: {
+          address: farmerData.location,
+          city: farmerData.location.split(', ')[0],
+          state: farmerData.location.split(', ')[1] || 'Telangana'
+        },
+        yearsOfExperience: farmerData.experience,
+        specialties: [farmerData.specialization],
+        certifications: [],
+        description: `Dedicated ${farmerData.specialization} farmer from ${farmerData.location} with ${farmerData.experience} years of experience in modern agricultural techniques.`,
       });
 
       telanganaFarmersCreated.push(farmer);
@@ -161,30 +171,72 @@ const seedDatabase = async () => {
 
     // Combine all farmers
     const allFarmers = [...andhraFarmersCreated, ...telanganaFarmersCreated];
+    const allFarmersData = [...andhraFarmers, ...telanganaFarmers];
 
-    // Create 20 products
-    console.log("🌾 Creating 20 products across all categories...");
+    // Create a pool of products for each and every farmer
+    console.log("🌾 Creating products so that EACH and EVERY farmer has at least 2 or 3 products...");
     const products = [];
 
-    for (const productData of productsData) {
-      const randomFarmer = allFarmers[Math.floor(Math.random() * allFarmers.length)];
-      const category = categories.find(c => c.name === productData.category);
+    // Loop through each farmer and assign them 2 or 3 products
+    for (let i = 0; i < allFarmers.length; i++) {
+      const farmer = allFarmers[i];
+      const farmerData = allFarmersData[i];
+      const specialization = farmerData.specialization;
 
-      const product = await Product.create({
-        name: productData.name,
-        description: productData.description,
-        price: productData.price,
-        unit: productData.unit,
-        category: category._id,
-        farmer: randomFarmer._id,
-        stock: productData.stock,
-        isOrganic: productData.isOrganic,
-        image: `https://images.unsplash.com/photo-${Math.floor(Math.random() * 1000000000000)}?w=400&h=300&fit=crop`,
-        rating: (Math.random() * 1.5 + 3.5).toFixed(1), // 3.5 to 5.0
-        reviewCount: Math.floor(Math.random() * 50) + 10,
-      });
+      // 1) Assign 2 or 3 specialization products
+      const numSpecProducts = Math.floor(Math.random() * 2) + 2; // 2 or 3
+      
+      // Look for products matching the specialization
+      let matchingProductPrototypes = productsData.filter(p => 
+        p.name.toLowerCase().includes(specialization.toLowerCase()) || 
+        p.description.toLowerCase().includes(specialization.toLowerCase()) ||
+        p.category.toLowerCase().includes(specialization.toLowerCase())
+      );
 
-      products.push(product);
+      // If we don't have prototypes for this specialization (e.g., Cotton), formulate on the fly!
+      if (matchingProductPrototypes.length === 0) {
+        matchingProductPrototypes = [
+          { name: `Fresh ${specialization}`, description: `High quality ${specialization} directly from the farm`, category: "Vegetables", price: 50, unit: "kg", stock: 100, isOrganic: true },
+          { name: `Premium ${specialization}`, description: `Export quality ${specialization}`, category: "Vegetables", price: 75, unit: "kg", stock: 50, isOrganic: false },
+          { name: `Raw ${specialization}`, description: `100% natural ${specialization}`, category: "Vegetables", price: 60, unit: "kg", stock: 200, isOrganic: true }
+        ];
+      }
+
+      // Fill exactly numSpecProducts
+      let selectedSpecProducts = [];
+      for (let j = 0; j < numSpecProducts; j++) {
+        // Just take them circularly if we run out
+        selectedSpecProducts.push(matchingProductPrototypes[j % matchingProductPrototypes.length]);
+      }
+
+      // 2) Assign 2 other random products
+      let shuffledProductsData = [...productsData].sort(() => 0.5 - Math.random());
+      let selectedRandomProducts = shuffledProductsData.slice(0, 2);
+
+      // Combine them
+      const totalSelectedProducts = [...selectedSpecProducts, ...selectedRandomProducts];
+
+      for (const productData of totalSelectedProducts) {
+        // Find category (fallback to first if not exactly matching)
+        let category = categories.find(c => c.name === productData.category);
+        if (!category) category = categories[0];
+
+        const product = await Product.create({
+          name: productData.name,
+          description: productData.description,
+          price: productData.price,
+          unit: productData.unit,
+          category: category._id,
+          farmer: farmer._id,
+          quantityAvailable: productData.stock,
+          isOrganic: productData.isOrganic,
+          images: [`https://images.unsplash.com/photo-${Math.floor(Math.random() * 1000000000000)}?w=400&h=300&fit=crop`],
+          rating: (Math.random() * 1.5 + 3.5).toFixed(1), // 3.5 to 5.0
+          totalReviews: Math.floor(Math.random() * 50) + 10,
+        });
+
+        products.push(product);
+      }
     }
     console.log(`✅ Created ${products.length} products`);
 

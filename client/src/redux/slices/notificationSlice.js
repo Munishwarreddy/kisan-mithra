@@ -90,30 +90,33 @@ const notificationSlice = createSlice({
       })
       .addCase(fetchNotifications.fulfilled, (state, action) => {
         state.loading = false;
-        state.notifications = action.payload;
-        state.unreadCount = action.payload.filter(n => !n.isRead).length;
+        const notificationsData = action.payload?.data || [];
+        state.notifications = notificationsData;
+        state.unreadCount = notificationsData.filter(n => !n.isRead).length;
       })
       .addCase(fetchNotifications.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })
       .addCase(markAsRead.fulfilled, (state, action) => {
-        const index = state.notifications.findIndex(n => n._id === action.payload._id);
+        const notification = action.payload?.data || action.payload;
+        const index = state.notifications.findIndex(n => n._id === notification._id);
         if (index !== -1 && !state.notifications[index].isRead) {
-          state.notifications[index] = action.payload;
+          state.notifications[index] = notification;
           state.unreadCount = Math.max(0, state.unreadCount - 1);
         }
       })
-      .addCase(markAllAsRead.fulfilled, (state, action) => {
-        state.notifications = action.payload;
+      .addCase(markAllAsRead.fulfilled, (state) => {
+        state.notifications = state.notifications.map(n => ({ ...n, isRead: true }));
         state.unreadCount = 0;
       })
       .addCase(deleteNotification.fulfilled, (state, action) => {
-        const notification = state.notifications.find(n => n._id === action.payload);
+        const notificationId = action.payload;
+        const notification = state.notifications.find(n => n._id === notificationId);
         if (notification && !notification.isRead) {
           state.unreadCount = Math.max(0, state.unreadCount - 1);
         }
-        state.notifications = state.notifications.filter(n => n._id !== action.payload);
+        state.notifications = state.notifications.filter(n => n._id !== notificationId);
       });
   },
 });

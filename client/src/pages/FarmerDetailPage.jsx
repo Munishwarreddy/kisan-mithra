@@ -118,9 +118,22 @@ const FarmerDetailPage = () => {
   }
 
   const { farmer, profile } = farmerProfile;
+  const displayFarmer = { ...farmerProfile };
+  if (farmer) {
+    displayFarmer.name = farmer.name;
+    displayFarmer.email = farmer.email;
+    displayFarmer.phone = farmer.phone;
+    displayFarmer.image = profile?.image || farmer.image || (profile?.farmImages && profile.farmImages[0]);
+    displayFarmer.specialization = (profile?.specialties && profile.specialties[0]) || farmer.specialization || "Mixed Crops";
+    displayFarmer.rating = profile?.rating || farmer.rating || "4.8";
+    displayFarmer.bio = profile?.description || farmer.bio;
+    displayFarmer.farmLocation = (profile?.location && profile.location.address) ? profile.location.address + ', ' + (profile.location.state || '') : farmer.farmLocation || 'India';
+    displayFarmer.farmSize = profile?.farmSize || farmer.farmSize || 10;
+    displayFarmer.experience = profile?.yearsOfExperience || farmer.experience || 5;
+  }
 
   // Get farmer's products for this farmer
-  const farmerProducts = products.filter(p => p.farmer === id || p.farmer === farmer?._id);
+  const farmerProducts = products.filter(p => p.farmer === id || p.farmer?._id === id || p.farmer === farmer?._id || p.farmer?._id === farmer?._id);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 to-emerald-50 py-8">
@@ -139,10 +152,10 @@ const FarmerDetailPage = () => {
           <div className="bg-gradient-to-r from-green-500 to-emerald-600 p-8 text-white">
             <div className="flex flex-col md:flex-row items-center gap-6">
               <div className="w-32 h-32 bg-white rounded-full flex items-center justify-center shadow-2xl">
-                {farmerProfile.image ? (
+                {displayFarmer.image ? (
                   <img 
-                    src={farmerProfile.image} 
-                    alt={farmerProfile.name}
+                    src={displayFarmer.image} 
+                    alt={displayFarmer.name}
                     className="w-full h-full rounded-full object-cover"
                   />
                 ) : (
@@ -151,15 +164,15 @@ const FarmerDetailPage = () => {
               </div>
               
               <div className="flex-1 text-center md:text-left">
-                <h1 className="text-4xl font-bold mb-2">{farmerProfile.name}</h1>
+                <h1 className="text-4xl font-bold mb-2">{displayFarmer.name}</h1>
                 <div className="flex items-center justify-center md:justify-start gap-2 mb-3">
                   <FaSeedling className="text-xl" />
-                  <span className="text-xl font-semibold">{farmerProfile.specialization} Specialist</span>
+                  <span className="text-xl font-semibold">{displayFarmer.specialization} Specialist</span>
                 </div>
-                {farmerProfile.rating && (
+                {displayFarmer.rating && (
                   <div className="flex items-center justify-center md:justify-start gap-2 bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full inline-flex">
                     <span className="text-yellow-300 text-xl">★</span>
-                    <span className="font-bold">{farmerProfile.rating}</span>
+                    <span className="font-bold">{displayFarmer.rating}</span>
                     <span className="text-sm">Rating</span>
                   </div>
                 )}
@@ -190,7 +203,7 @@ const FarmerDetailPage = () => {
               Contact Information
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {farmerProfile.phone && (
+              {displayFarmer.phone && (
                 <div className="bg-white p-4 rounded-xl shadow-md">
                   <div className="flex items-center gap-3">
                     <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
@@ -199,10 +212,10 @@ const FarmerDetailPage = () => {
                     <div>
                       <div className="text-sm text-gray-500 font-medium">Phone Number</div>
                       <a 
-                        href={`tel:${farmerProfile.phone}`}
+                        href={`tel:${displayFarmer.phone}`}
                         className="text-lg font-bold text-green-600 hover:text-green-700"
                       >
-                        {farmerProfile.phone}
+                        {displayFarmer.phone}
                       </a>
                     </div>
                   </div>
@@ -217,10 +230,10 @@ const FarmerDetailPage = () => {
                   <div>
                     <div className="text-sm text-gray-500 font-medium">Email Address</div>
                     <a 
-                      href={`mailto:${farmerProfile.email}`}
+                      href={`mailto:${displayFarmer.email}`}
                       className="text-lg font-bold text-blue-600 hover:text-blue-700 break-all"
                     >
-                      {farmerProfile.email}
+                      {displayFarmer.email}
                     </a>
                   </div>
                 </div>
@@ -283,7 +296,7 @@ const FarmerDetailPage = () => {
                   </div>
                   <div className="text-sm text-gray-600 font-medium">Location</div>
                 </div>
-                <div className="text-lg font-bold text-gray-800">{farmerProfile.farmLocation}</div>
+                <div className="text-lg font-bold text-gray-800">{displayFarmer.farmLocation}</div>
               </div>
               
               <div className="bg-gradient-to-br from-blue-50 to-cyan-50 p-5 rounded-xl border-2 border-blue-100">
@@ -293,7 +306,7 @@ const FarmerDetailPage = () => {
                   </div>
                   <div className="text-sm text-gray-600 font-medium">Farm Size</div>
                 </div>
-                <div className="text-lg font-bold text-gray-800">{farmerProfile.farmSize} Acres</div>
+                <div className="text-lg font-bold text-gray-800">{displayFarmer.farmSize} Acres</div>
               </div>
               
               <div className="bg-gradient-to-br from-purple-50 to-pink-50 p-5 rounded-xl border-2 border-purple-100">
@@ -303,7 +316,7 @@ const FarmerDetailPage = () => {
                   </div>
                   <div className="text-sm text-gray-600 font-medium">Experience</div>
                 </div>
-                <div className="text-lg font-bold text-gray-800">{farmerProfile.experience} Years</div>
+                <div className="text-lg font-bold text-gray-800">{displayFarmer.experience} Years</div>
               </div>
               
               <div className="bg-gradient-to-br from-yellow-50 to-orange-50 p-5 rounded-xl border-2 border-yellow-100">
@@ -313,17 +326,17 @@ const FarmerDetailPage = () => {
                   </div>
                   <div className="text-sm text-gray-600 font-medium">Specialization</div>
                 </div>
-                <div className="text-lg font-bold text-gray-800">{farmerProfile.specialization}</div>
+                <div className="text-lg font-bold text-gray-800">{displayFarmer.specialization}</div>
               </div>
             </div>
 
-            {farmerProfile.bio && (
+            {displayFarmer.bio && (
               <div className="bg-gradient-to-r from-green-50 to-emerald-50 p-6 rounded-xl border-2 border-green-100 mb-6">
                 <h3 className="font-bold text-gray-800 mb-3 text-lg flex items-center gap-2">
                   <FaLeaf className="text-green-600" />
                   About the Farmer
                 </h3>
-                <p className="text-gray-700 leading-relaxed">{farmerProfile.bio}</p>
+                <p className="text-gray-700 leading-relaxed">{displayFarmer.bio}</p>
               </div>
             )}
 

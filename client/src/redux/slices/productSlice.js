@@ -4,7 +4,7 @@ import { toast } from "react-toastify";
 import { products as mockProducts } from "../../data/mockData";
 
 const API_URL = import.meta.env.VITE_API_URL;
-const USE_MOCK_DATA = true; // Set to false when API is ready
+const USE_MOCK_DATA = true; // Use mock data for perfect product specializations
 
 export const getProducts = createAsyncThunk(
   "products/getProducts",

@@ -1,19 +1,19 @@
-import React from 'react';
+import { Navigate, Outlet } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import { Navigate } from 'react-router-dom';
+import Loader from './Loader';
 
-const FarmerRoute = ({ children }) => {
-  const { user } = useSelector((state) => state.auth);
+const FarmerRoute = () => {
+  const { isAuthenticated, loading, user } = useSelector((state) => state.auth);
 
-  if (!user) {
+  if (loading) {
+    return <Loader />;
+  }
+
+  if (!isAuthenticated || user?.role !== 'farmer') {
     return <Navigate to="/login" replace />;
   }
 
-  if (user.role !== 'farmer') {
-    return <Navigate to="/dashboard" replace />;
-  }
-
-  return children;
+  return <Outlet />;
 };
 
 export default FarmerRoute;
