@@ -187,7 +187,7 @@ const seedDatabase = async () => {
         farmer: randomFarmer._id,
         stock: Math.floor(Math.random() * 500) + 50,
         isOrganic: productInfo.isOrganic,
-        image: `https://via.placeholder.com/400x300?text=${encodeURIComponent(productInfo.name)}`,
+        images: [`https://placehold.co/400x300/4ade80/ffffff?text=${encodeURIComponent(productInfo.name)}`],
         rating: (Math.random() * 2 + 3).toFixed(1), // 3.0 to 5.0
         reviewCount: Math.floor(Math.random() * 100) + 10,
       });
